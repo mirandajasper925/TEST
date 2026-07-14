@@ -1,0 +1,2027 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>About – Maria Theresa Commercial Inc.</title>
+    <link rel="icon" type="image/x-icon" href="Assets/MTC LOGO.ico">
+    <!-- Critical dark mode CSS - MUST be before any external resources -->
+    <style id="dark-mode-critical">
+        html.dark-mode, html.dark-mode body { background: #0f172a !important; color: #e2e8f0 !important; margin: 0 !important; padding: 0 !important; }
+        html.dark-mode header { background: rgba(30,41,59,0.95) !important; }
+        html.dark-mode .bg-white { background: #1e293b !important; }
+        html.dark-mode .bg-gray-50, html.dark-mode .bg-gray-100, html.dark-mode .bg-slate-50, html.dark-mode .bg-slate-100 { background: #0f172a !important; }
+        html.dark-mode .dark-mode-toggle, html.dark-mode .dark-mode-toggle-mobile { background: #334155 !important; border-color: #475569 !important; }
+        html.dark-mode .mobile-menu-bg, html.dark-mode #mobileMenu, html.dark-mode #tabletMenu { background: #1e293b !important; }
+        html.dark-mode .page-loader { background: rgba(15,23,42,0.95) !important; }
+    </style>
+    <!-- Dark mode pre-load -->
+    <script>
+        if (localStorage.getItem('darkMode') === 'true') {
+            document.documentElement.classList.add('dark-mode');
+            document.body.classList.add('dark-mode');
+        }
+    </script>
+    <!-- Tailwind CSS v3 + Font Awesome Icons + Google Fonts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome 6 (free icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 CSS + Icons (loaded after Tailwind to prevent override conflicts) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        /* ================= RESET & GLOBAL ================= */
+        html {
+            width: 100%;
+            max-width: 100vw;
+        }
+* {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+        }
+        body {
+            min-width: 0;
+        }
+        /* Smooth Page Transition Animation for Mobile/Tablet */
+        @media (max-width: 1024px) {
+            body {
+                animation: pageFadeIn 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+            }
+            @keyframes pageFadeIn {
+                from { opacity: 0; }
+                to { opacity: 1; }
+            }
+            body > main {
+                animation: pageSlideUp 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.1s both;
+            }
+            @keyframes pageSlideUp {
+                from { opacity: 0; transform: translateY(20px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+        }
+        
+body {
+            min-width: 0;
+        }
+        /* Dark Mode Styles - no transition for instant switch */
+        body.dark-mode,
+        body.dark-mode main,
+        body.dark-mode header,
+        body.dark-mode footer,
+        body.dark-mode section,
+        body.dark-mode nav,
+        body.dark-mode div {
+            transition: none !important;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+         ::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+         ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        
+         ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        /* ================= MEGA MENU STYLES ================= */
+        
+        .products-dropdown {
+            position: static;
+        }
+        
+        .products-trigger {
+            text-decoration: none;
+            font-weight: 500;
+            padding-bottom: 4px;
+            border-bottom: none !important;
+            background: none;
+            font-size: 1rem;
+            color: #4a5568 !important;
+            transition: color 0.2s ease;
+        }
+        
+        .products-trigger:hover {
+            color: #164487 !important;
+        }
+        
+        .mega-menu-wrapper {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: #ffffff;
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.12), 0 4px 12px rgba(0, 0, 0, 0.05);
+            padding: 2rem 2rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.25s ease;
+            z-index: 1000;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .products-dropdown:hover .mega-menu-wrapper,
+        .products-dropdown.active .mega-menu-wrapper,
+        .mega-menu-wrapper:hover {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .mega-grid {
+            display: flex;
+            gap: 2.5rem;
+            justify-content: center;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+        
+        .mega-column {
+            min-width: 190px;
+        }
+        
+        .mega-column h4 {
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 1.2rem;
+            color: #1a2c3e;
+            letter-spacing: -0.2px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .mega-column h4::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 30px;
+            height: 2px;
+            background: #2c7da0;
+            border-radius: 2px;
+        }
+        
+        .mega-column h4 a {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #1a2c3e;
+            text-decoration: none;
+        }
+        
+        .mega-column ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .mega-column ul li {
+            margin-bottom: 0.7rem;
+            position: relative;
+        }
+        
+        .mega-column ul li a {
+            font-size: 0.85rem;
+            color: #4a5568;
+            text-decoration: none;
+            transition: all 0.2s;
+            white-space: nowrap;
+            display: block;
+            padding: 4px 0;
+            font-weight: 450;
+            cursor: pointer;
+        }
+        
+        .mega-column ul li a:hover {
+            color: #2c7da0;
+            transform: translateX(4px);
+        }
+        /* Secondary Flyout Panel */
+        
+        .has-flyout {
+            position: relative;
+        }
+        
+        .flyout-panel {
+            position: absolute;
+            top: -12px;
+            left: 100%;
+            margin-left: 12px;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.1);
+            padding: 0.9rem 1.2rem;
+            min-width: 210px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            transform: translateX(-6px);
+            z-index: 1002;
+            border: 1px solid rgba(44, 125, 160, 0.15);
+        }
+        
+        .has-flyout:hover .flyout-panel {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(0);
+        }
+        
+        .flyout-panel ul li a {
+            font-size: 0.8rem;
+            color: #2d3748;
+            text-decoration: none;
+            display: block;
+            padding: 6px 10px;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+        
+        .flyout-panel ul li a:hover {
+            background: rgba(44, 125, 160, 0.08);
+            color: #2c7da0;
+            transform: translateX(3px);
+        }
+        /* ================= DARK MODE MEGA MENU ================= */
+        
+        body.dark-mode .products-trigger {
+            color: #cbd5e1 !important;
+        }
+        
+        body.dark-mode .products-trigger:hover {
+            color: #60a5fa !important;
+        }
+        
+        body.dark-mode .mega-menu-wrapper {
+            background: #1e293b !important;
+            border-top-color: #334155 !important;
+            border-bottom-color: #334155 !important;
+        }
+        
+        body.dark-mode .mega-column h4,
+        body.dark-mode .mega-column h4 a {
+            color: #e2e8f0 !important;
+        }
+        
+        body.dark-mode .mega-column h4::after {
+            background: #60a5fa !important;
+        }
+        
+        body.dark-mode .mega-column ul li a {
+            color: #94a3b8 !important;
+        }
+        
+        body.dark-mode .mega-column ul li a:hover {
+            color: #60a5fa !important;
+        }
+        
+        body.dark-mode .flyout-panel {
+            background: #1e293b !important;
+            border-color: #334155 !important;
+        }
+        
+        body.dark-mode .flyout-panel ul li a {
+            color: #94a3b8 !important;
+        }
+        
+        body.dark-mode .flyout-panel ul li a:hover {
+            background: rgba(96, 165, 250, 0.1) !important;
+            color: #60a5fa !important;
+        }
+        /* Mobile Menu Dark Mode Hover */
+        body.dark-mode #mobileMenu nav a:hover,
+        body.dark-mode #tabletMenu nav a:hover {
+            background: rgba(96, 165, 250, 0.1) !important;
+            color: #60a5fa !important;
+        }
+        body.dark-mode #mobileProductsTrigger:hover,
+        body.dark-mode #tabletProductsTrigger:hover {
+            background: rgba(96, 165, 250, 0.1) !important;
+            color: #60a5fa !important;
+        }
+        /* ================= FOOTER STYLES ================= */
+        
+        .footer {
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 4rem 0 2rem 0;
+        }
+        
+        .footer a {
+            text-decoration: none;
+        }
+        
+        body.dark-mode .footer {
+            background: #020617 !important;
+        }
+        
+        body.dark-mode .footer h6 {
+            color: #ffffff !important;
+        }
+        
+        body.dark-mode .footer a {
+            color: #94a3b8 !important;
+        }
+        
+        body.dark-mode .footer a:hover {
+            color: #87ADD0 !important;
+        }
+        
+        body.dark-mode .footer p,
+        body.dark-mode .footer span,
+        body.dark-mode .footer li {
+            color: #ffffff !important;
+        }
+
+        .dark-mode-toggle i {
+            font-size: 1.1rem;
+            transition: transform 0.3s ease;
+        }
+        /* ================= DARK MODE TOGGLE BUTTONS ================= */
+        
+        .dark-mode-toggle,
+        .dark-mode-toggle-mobile {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .dark-mode-toggle:hover,
+        .dark-mode-toggle-mobile:hover {
+            background: #e2e8f0;
+            transform: scale(1.05);
+        }
+        
+        .dark-mode-toggle i {
+            font-size: 1.1rem;
+            transition: transform 0.3s ease;
+        }
+        .dark-mode-toggle:hover i {
+            transform: rotate(15deg);
+        }
+        
+        .dark-mode-toggle-fixed {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 9998;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: #ffffff;
+            border: 2px solid #e2e8f0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .dark-mode-toggle-fixed:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.2);
+        }
+        
+        .dark-mode-toggle-fixed i {
+            font-size: 1.1rem;
+        }
+        
+        @media (max-width: 768px) {
+            .dark-mode-toggle-fixed {
+                display: none !important;
+            }
+        }
+        
+        body.dark-mode .dark-mode-toggle,
+        body.dark-mode .dark-mode-toggle-mobile {
+            background: #334155 !important;
+            border-color: #475569 !important;
+        }
+        
+        body.dark-mode .dark-mode-toggle:hover,
+        body.dark-mode .dark-mode-toggle-mobile:hover {
+            background: #475569 !important;
+        }
+        
+        body.dark-mode .dark-mode-toggle-fixed {
+            background: #1e293b !important;
+            border-color: #475569 !important;
+        }
+        
+        body.dark-mode .dark-mode-toggle-fixed:hover {
+            background: #334155 !important;
+        }
+        /* Icon visibility */
+        
+        .sun-icon,
+        .moon-icon {
+            font-size: 1rem;
+        }
+        
+        .dark-mode-toggle .moon-icon,
+        .dark-mode-toggle-mobile .moon-icon,
+        .dark-mode-toggle-fixed .moon-icon {
+            display: none;
+        }
+        
+        body.dark-mode .dark-mode-toggle .sun-icon,
+        body.dark-mode .dark-mode-toggle-mobile .sun-icon,
+        body.dark-mode .dark-mode-toggle-fixed .sun-icon {
+            display: none;
+        }
+        
+        body.dark-mode .dark-mode-toggle .moon-icon,
+        body.dark-mode .dark-mode-toggle-mobile .moon-icon,
+        body.dark-mode .dark-mode-toggle-fixed .moon-icon {
+            display: block;
+        }
+        /* ================= NAVBAR DARK MODE ================= */
+        
+        body.dark-mode header {
+            background: rgba(30, 41, 59, 0.95) !important;
+            border-bottom-color: #334155 !important;
+        }
+        body.dark-mode header .text-gray-800{
+            color: #e2e8f0 !important;
+        }
+        body.dark-mode header .text-gray-600,
+        body.dark-mode header .text-gray-500 {
+            color: #e2e8f0 !important;
+        }
+        body.dark-mode header a,
+        body.dark-mode header nav a,
+        body.dark-mode .products-dropdown > a {
+            color: #cbd5e1 !important;
+        }
+        body.dark-mode header a:hover,
+        body.dark-mode header nav a:hover,
+        body.dark-mode .products-dropdown > a:hover {
+            color: #87ADD0 !important;
+        }
+        body.dark-mode header .fa-chevron-down,
+        body.dark-mode header .fa-chevron-up,
+        body.dark-mode #mobileProductsTrigger .fa-chevron-down,
+        body.dark-mode #tabletProductsTrigger .fa-chevron-down {
+            color: #94a3b8 !important;
+        }
+        
+        body.dark-mode .mobile-menu-bg {
+            background: #1e293b !important;
+            border-top-color: #334155 !important;
+        }
+        
+        body.dark-mode .mobile-menu-bg a {
+            color: #cbd5e1 !important;
+        }
+        
+        body.dark-mode .mobile-menu-bg a:hover {
+            background: rgba(96, 165, 250, 0.1) !important;
+        }
+
+        body.dark-mode #tabletMenu {
+            background: #1e293b !important;
+            border-top-color: #334155 !important;
+        }
+
+        body.dark-mode #tabletMenu a {
+            color: #cbd5e1 !important;
+        }
+
+        body.dark-mode #tabletMenu a:hover {
+            background: rgba(96, 165, 250, 0.1) !important;
+        }
+
+         body.dark-mode .bg-\[\#164487\]\/10 {                               /* MOBILE NAVBAR BACKGROUND COLOR */
+            background: rgba(96, 165, 250, 0.15) !important;
+        }
+
+        /* ================= MEGA MENU STYLES (from navbar) ================= */
+
+        .products-dropdown {
+            position: static;
+        }
+
+        .products-trigger {
+            text-decoration: none;
+            color: #4a5568 !important;
+            font-weight: 500;
+            padding-bottom: 4px;
+            border-bottom: none !important;
+            transition: color 0.2s ease;
+            cursor: pointer;
+        }
+
+        .products-trigger:hover {
+            color: #164487 !important;
+        }
+
+        body.dark-mode .products-trigger {
+            color: #cbd5e1 !important;
+        }
+
+        body.dark-mode .products-trigger:hover {
+            color: #60a5fa !important;
+        }
+
+        .mega-menu-wrapper {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: #ffffff;
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.12), 0 4px 12px rgba(0, 0, 0, 0.05);
+            padding: 2rem 2rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.25s ease;
+            z-index: 1000;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .products-dropdown:hover .mega-menu-wrapper {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .mega-grid {
+            display: flex;
+            gap: 2.5rem;
+            justify-content: center;
+            max-width: 1280px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+        }
+
+        .mega-column {
+            min-width: 190px;
+        }
+
+        .mega-column h4 {
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 1.2rem;
+            color: #1a2c3e;
+            letter-spacing: -0.2px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .mega-column h4::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 30px;
+            height: 2px;
+            background: #2c7da0;
+            border-radius: 2px;
+        }
+
+        .mega-column h4 a {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #1a2c3e;
+            text-decoration: none;
+        }
+
+        body.dark-mode .mega-column h4,
+        body.dark-mode .mega-column h4 a {
+            color: #e2e8f0 !important;
+        }
+
+        body.dark-mode .mega-column h4::after {
+            background: #2c7da0;
+        }
+
+        body.dark-mode .mega-column h4 a:hover {
+            color: #2c7da0 !important;
+        }
+
+        .mega-column ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .mega-column ul li {
+            margin-bottom: 0.7rem;
+            position: relative;
+        }
+
+        .mega-column ul li a {
+            font-size: 0.85rem;
+            color: #4a5568;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            display: block;
+            padding: 4px 0;
+            font-weight: 450;
+            cursor: pointer;
+        }
+
+        .mega-column ul li a:hover {
+            color: #2c7da0;
+            transform: translateX(4px);
+        }
+
+        body.dark-mode .mega-column ul li a {
+            color: #94a3b8 !important;
+        }
+
+        body.dark-mode .mega-column ul li a:hover {
+            color: #2c7da0 !important;
+            background: transparent;
+        }
+
+        .has-flyout {
+            position: relative;
+        }
+
+        .flyout-panel {
+            position: absolute;
+            top: -12px;
+            left: 100%;
+            margin-left: 12px;
+            background: rgba(255,255,255,0.98);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1);
+            padding: 0.9rem 1.2rem;
+            min-width: 210px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.2s cubic-bezier(0.2,0.9,0.4,1.1);
+            transform: translateX(-6px);
+            z-index: 1002;
+            border: 1px solid rgba(44,125,160,0.15);
+        }
+
+        body.dark-mode .flyout-panel {
+            background: #1e293b !important;
+            border-color: #334155 !important;
+        }
+
+        .has-flyout:hover .flyout-panel {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(0);
+        }
+
+        .flyout-panel ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .flyout-panel ul li {
+            margin-bottom: 0.6rem;
+        }
+
+        .flyout-panel ul li:last-child {
+            margin-bottom: 0;
+        }
+
+        .flyout-panel ul li a {
+            font-size: 0.8rem;
+            color: #2d3748;
+            text-decoration: none;
+            display: block;
+            padding: 6px 10px;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .flyout-panel ul li a:hover {
+            background: rgba(44,125,160,0.08);
+            color: #2c7da0;
+            transform: translateX(3px);
+        }
+
+        body.dark-mode .flyout-panel ul li a {
+            color: #94a3b8 !important;
+        }
+
+        body.dark-mode .flyout-panel ul li a:hover {
+            background: rgba(44,125,160,0.08);
+            color: #2c7da0 !important;
+        }
+        /* Mobile Menu Dark Mode Hover */
+        body.dark-mode #mobileMenu nav a:hover,
+        body.dark-mode #tabletMenu nav a:hover {
+            background: rgba(96, 165, 250, 0.1) !important;
+            color: #60a5fa !important;
+        }
+        body.dark-mode #mobileProductsTrigger:hover,
+        body.dark-mode #tabletProductsTrigger:hover {
+            background: rgba(96, 165, 250, 0.1) !important;
+            color: #60a5fa !important;
+        }
+
+        /* Responsive Mega Menu */
+
+        @media (max-width: 1023px) {
+            .products-dropdown {
+                position: static;
+            }
+            .mega-menu-wrapper {
+                position: static;
+                flex-direction: column;
+                padding: 1rem;
+                margin-top: 0.5rem;
+                box-shadow: none;
+                background: #f8fafc;
+                display: none;
+                width: 100%;
+                border: 1px solid #e2e8f0;
+                border-radius: 8px;
+                opacity: 1;
+                visibility: visible;
+                max-height: 60vh;
+                overflow-y: auto;
+            }
+            body.dark-mode .mega-menu-wrapper {
+                background: #1e293b !important;
+                border-color: #334155 !important;
+            }
+            .products-dropdown.active .mega-menu-wrapper {
+                display: block;
+            }
+            .mega-grid {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .mega-column {
+                min-width: auto;
+            }
+            .has-flyout {
+                position: relative;
+            }
+            .flyout-panel {
+                position: static;
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+                box-shadow: none;
+                background: transparent;
+                backdrop-filter: none;
+                padding-left: 1rem;
+                margin-top: 0.3rem;
+                margin-left: 0;
+                display: none;
+                min-width: auto;
+                border-radius: 0;
+                border: none;
+            }
+            body.dark-mode .flyout-panel {
+                background: transparent !important;
+            }
+            .has-flyout.active .flyout-panel {
+                display: block;
+            }
+            .has-flyout>a::after {
+                content: " \25bc";
+                font-size: 10px;
+            }
+        }
+        /* ================= GLOBAL & CUSTOM STYLES ================= */
+        
+        .main-content {
+            min-height: calc(100vh - 140px);
+        }
+        
+        @media (min-width: 768px) {
+            .main-content {
+                min-height: calc(100vh - 160px);
+            }
+        }
+        
+        .hexagon-element {
+            clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+        }
+        /* Page Loader */
+        
+        .page-loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 99999;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+        .page-loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+            display: none !important;
+        }
+        body.dark-mode .page-loader {
+            background: rgba(15, 23, 42, 0.95);
+        }
+        @media (max-width: 1024px) {
+            .page-loader {
+                display: none !important;
+            }
+        }
+        .loader {
+            --c: no-repeat linear-gradient(#164487 0 0);
+            background: var(--c), var(--c), var(--c), var(--c), var(--c), var(--c), var(--c), var(--c), var(--c);
+            background-size: 16px 16px;
+            animation: l32-1 1s infinite, l32-2 1s infinite;
+        }
+        body.dark-mode .loader {
+            --c: no-repeat linear-gradient(#87ADD0 0 0);
+        }
+        @keyframes l32-1 {
+            0%,100% {width:45px;height: 45px}
+            35%,65% {width:65px;height: 65px}
+        }
+        @keyframes l32-2 {
+            0%,40%  {background-position: 0 0,0 50%, 0 100%,50% 100%,100% 100%,100% 50%,100% 0,50% 0,  50% 50% }
+            60%,100%{background-position: 0 50%, 0 100%,50% 100%,100% 100%,100% 50%,100% 0,50% 0,0 0,  50% 50% }
+        }
+        /* Custom color utilities for MTC branding */
+        
+        .text-primary {
+            color: #001c3d;
+        }
+        
+        .bg-primary {
+            background-color: #001c3d;
+        }
+        
+        .bg-primary-container {
+            background-color: #003162;
+        }
+        
+        .bg-secondary {
+            background-color: #006399;
+        }
+        
+        .text-secondary {
+            color: #006399;
+        }
+        
+        .bg-secondary-fixed {
+            background-color: #cde5ff;
+        }
+        
+        .border-secondary {
+            border-color: #006399;
+        }
+        
+        .bg-surface-container-low {
+            background-color: #f2f4f6;
+        }
+        
+        .bg-surface-container-lowest {
+            background-color: #ffffff;
+        }
+        
+        .bg-surface-container-high {
+            background-color: #e6e8ea;
+        }
+        
+        .text-on-surface-variant {
+            color: #131519;
+        }
+        
+        .border-outline-variant {
+            border-color: #282b35;
+        }
+        /* Darker borders for Historical Background cards */
+        
+        .historical-card-border-primary {
+            border-top: 4px solid #001c3d !important;
+        }
+
+        .historical-card-border-secondary {
+            border-top: 4px solid #001c3d !important;
+        }
+        /* Justified text */
+        
+        .main-content p,
+        .main-content .leading-relaxed,
+        .bg-surface-container-lowest p,
+        .bg-white p,
+        .historical-card-border-primary p,
+        .historical-card-border-secondary p {
+            text-align: justify !important;
+        }
+        /* ================= BUTTON HOVER EFFECTS ================= */
+        
+        .btn-hover-effect {
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-hover-effect::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s ease;
+        }
+        .btn-hover-effect:hover::before {
+            left: 100%;
+        }
+        .btn-hover-effect:hover {
+            transform: translateY(-2px);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #164487 0%, #1a5f8a 100%);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.75rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #1a5f8a 0%, #164487 100%);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(22, 68, 135, 0.4);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: #164487;
+            border: 2px solid #164487;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.75rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .btn-secondary:hover {
+            background: #164487;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(22, 68, 135, 0.3);
+        }
+        
+        /* General transitions */
+        a, button {
+            transition: all 0.2s ease;
+        }
+        /* ================= DARK MODE FIXES ================= */
+        
+        body.dark-mode {
+            background: #0f172a !important;
+            color: #e2e8f0 !important;
+        }
+        /* Fix Mission & Vision Section Dark Mode */
+        .mission-box {
+            background-color: #001c3d;
+        }
+        .vision-box {
+            background-color: #e6e8ea;
+            border: 1px solid rgba(40, 43, 53, 0.1);
+        }
+        body.dark-mode .mission-box {
+            background-color: #0f2b4f !important;
+        }
+        body.dark-mode .vision-box {
+            background-color: #1e293b !important;
+            border-color: #334155 !important;
+        }
+        body.dark-mode .vision-box h3 {
+            color: #a7c8ff !important;
+        }
+        body.dark-mode .vision-box p {
+            color: #cbd5e6 !important;
+        }
+        /* Healthcare Products Section */
+        .healthcare-section {
+            background-color: #001c3d;
+        }
+        .healthcare-item {
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        body.dark-mode .healthcare-section {
+            background-color: #0f2b4f !important;
+        }
+        body.dark-mode .healthcare-section h2 {
+            color: #ffffff !important;
+        }
+        body.dark-mode .healthcare-section p {
+            color: #94ccff !important;
+        }
+        body.dark-mode .healthcare-section span {
+            color: #e2e8f0 !important;
+        }
+        body.dark-mode .healthcare-item {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-color: rgba(96, 165, 250, 0.2);
+        }
+        body.dark-mode .healthcare-item:hover {
+            background-color: rgba(96, 165, 250, 0.15) !important;
+        }
+        /* Legacy Section */
+        .legacy-section-bg {
+            background-color: #f2f4f6;
+        }
+        .legacy-card {
+            background-color: #ffffff;
+            border: 1px solid rgba(40, 43, 53, 0.1);
+        }
+        .legacy-title {
+            color: #001c3d;
+        }
+        .legacy-text {
+            color: #131519;
+        }
+        .legacy-stat {
+            color: #001c3d;
+        }
+        .legacy-label {
+            color: #006399;
+        }
+        body.dark-mode .legacy-section-bg {
+            background-color: #0f172a !important;
+        }
+        body.dark-mode .legacy-card {
+            background-color: #1e293b !important;
+            border-color: #334155 !important;
+        }
+        body.dark-mode .legacy-title {
+            color: #a7c8ff !important;
+        }
+        body.dark-mode .legacy-text {
+            color: #cbd5e6 !important;
+        }
+        body.dark-mode .legacy-stat {
+            color: #ffffff !important;
+        }
+        body.dark-mode .legacy-label {
+            color: #94ccff !important;
+        }
+        /* Historical Background Section */
+        .historical-bg {
+            background-color: #f2f4f6;
+        }
+        .historical-title {
+            color: #001c3d;
+        }
+        .historical-card {
+            background-color: #ffffff;
+            border: 1px solid rgba(40, 43, 53, 0.1);
+        }
+        .historical-card-primary {
+            border-top: 4px solid #006399;
+        }
+        .historical-card-secondary {
+            border-top: 4px solid #006399;
+        }
+        .historical-year {
+            color: #006399;
+        }
+        .historical-text {
+            color: #131519;
+        }
+        body.dark-mode .historical-bg {
+            background-color: #0f172a !important;
+        }
+        body.dark-mode .historical-title {
+            color: #a7c8ff !important;
+        }
+        body.dark-mode .historical-card {
+            background-color: #1e293b !important;
+            border-color: #334155 !important;
+        }
+        body.dark-mode .historical-card-primary {
+            border-top: 4px solid #94ccff !important;
+        }
+        body.dark-mode .historical-card-secondary {
+            border-top: 4px solid #94ccff !important;
+        }
+        body.dark-mode .historical-year {
+            color: #94ccff !important;
+        }
+        body.dark-mode .historical-text {
+            color: #cbd5e6 !important;
+        }
+        /* CTA Section */
+        .cta-heading {
+            color: #001c3d;
+        }
+        .partner-quote-box {
+            border: 1px solid rgba(0, 99, 153, 0.3);
+        }
+        .cta-hexagon-dark {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 800px;
+            height: 800px;
+            background-color: #0f2b4f;
+            opacity: 0.1;
+            z-index: 0;
+        }
+        body.dark-mode .cta-heading {
+            color: #a7c8ff !important;
+        }
+        body.dark-mode .partner-quote-box {
+            border-color: rgba(96, 165, 250, 0.3) !important;
+        }
+        body.dark-mode .partner-quote-box p {
+            color: #ffffff !important;
+        }
+        body.dark-mode .cta-hexagon-dark {
+            display: block !important;
+        }
+        /* Fix white backgrounds in dark mode */
+        
+        body.dark-mode .bg-surface-container-low {
+            background-color: #0f172a !important;
+        }
+        
+        body.dark-mode .bg-surface-container-lowest {
+            background-color: #1e293b !important;
+        }
+        
+        body.dark-mode .bg-surface-container-high {
+            background-color: #1e293b !important;
+        }
+        
+        body.dark-mode .bg-white {
+            background-color: #1e293b !important;
+        }
+        /* Fix card backgrounds */
+        
+        body.dark-mode .historical-card-border-primary,
+        body.dark-mode .historical-card-border-secondary {
+            background-color: #1e293b !important;
+        }
+        /* Fix text colors */
+        
+        body.dark-mode .text-primary {
+            color: #a7c8ff !important;
+        }
+        
+        body.dark-mode .text-secondary {
+            color: #94ccff !important;
+        }
+        
+        body.dark-mode .text-on-surface-variant {
+            color: #cbd5e6 !important;
+        }
+        
+        body.dark-mode .bg-primary {
+            background-color: #0f2b4f !important;
+        }
+        
+        body.dark-mode .bg-primary-container {
+            background-color: #1a3a62 !important;
+        }
+        
+        body.dark-mode .bg-secondary {
+            background-color: #1e6b99 !important;
+        }
+        
+        body.dark-mode .border-secondary {
+            border-color: #94ccff !important;
+        }
+        
+        body.dark-mode .bg-secondary-fixed {
+            background-color: #2d4a6e !important;
+        }
+        
+        body.dark-mode .historical-card-border-primary {
+            border-top-color: #a7c8ff !important;
+        }
+        
+        body.dark-mode .historical-card-border-secondary {
+            border-top-color: #94ccff !important;
+        }
+        /* Dark mode button styling */
+        
+        body.dark-mode #learnHistoryBtn {
+            background-color: #1e293b !important;
+            color: #94ccff !important;
+            border: 1px solid #334155 !important;
+        }
+        
+        body.dark-mode #learnHistoryBtn:hover {
+            background-color: #334155 !important;
+            color: #ffffff !important;
+        }
+        /* Fix CTA section dark mode */
+        
+        body.dark-mode .bg-primary\/5 {
+            background-color: rgba(167, 200, 255, 0.1) !important;
+        }
+        /* Responsive Mega Menu */
+        
+        @media (max-width: 1024px) {
+            .products-dropdown {
+                position: static;
+            }
+            .mega-menu-wrapper {
+                position: static;
+                flex-direction: column;
+                padding: 1.2rem;
+                margin-top: 0.8rem;
+                box-shadow: none;
+                background: #f8fafc;
+                display: none;
+                width: 100%;
+                border: 1px solid #e2e8f0;
+            }
+            .products-dropdown.active .mega-menu-wrapper {
+                display: block;
+            }
+            .mega-grid {
+                flex-direction: column;
+                gap: 1.2rem;
+            }
+            .has-flyout {
+                position: relative;
+            }
+            .flyout-panel {
+                position: static;
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+                box-shadow: none;
+                background: transparent;
+                backdrop-filter: none;
+                padding-left: 1rem;
+                margin-top: 0.4rem;
+                margin-left: 0;
+                display: none;
+                min-width: auto;
+                border: none;
+            }
+            .has-flyout.active .flyout-panel {
+                display: block;
+            }
+            .has-flyout>a::after {
+                content: " ▼";
+                font-size: 10px;
+            }
+            body.dark-mode .mega-menu-wrapper {
+                background: #1e293b !important;
+            }
+            body.dark-mode .flyout-panel {
+                background: transparent !important;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-gradient-to-br from-slate-50 to-gray-100 antialiased flex flex-col min-h-screen">
+
+    <!-- Page Loader -->
+    <div class="page-loader" id="pageLoader">
+        <div class="loader"></div>
+    </div>
+
+    <!-- ==================== NAVBAR WITH MEGA MENU ==================== -->
+    <header class="bg-white/95 backdrop-blur-md shadow-sm sticky top-0 z-50 border-b border-gray-200/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 lg:h-20">
+                <a href="index.html" class="flex items-center gap-2 lg:gap-3">
+                    <img src="Assets/MTC%20LOGO.webp" alt="MTC Logo" class="h-9 sm:h-11 lg:h-14 w-auto object-contain">
+                    <div class="hidden sm:flex sm:flex-col">
+                        <span class="font-bold text-sm sm:text-base lg:text-xl tracking-tight leading-tight text-gray-800">Maria Theresa Commercial Inc.</span>
+                        <span class="text-[8px] sm:text-[9px] lg:text-[10px] text-gray-500 uppercase tracking-wider"> MTC Opto-Medic Inc.</span>
+                    </div>
+                </a>
+
+                <nav class="hidden lg:flex items-center gap-8">
+                    <a href="index.html" class="text-base font-medium text-gray-600 hover:text-[#164487] transition-colors">Home</a>
+                    <a href="about.html" class="text-base font-medium text-[#164487] border-b-2 border-[#164487] pb-1">About</a>
+                    <a href="partners.html" class="text-base font-medium text-gray-600 hover:text-[#164487] transition-colors">Partners</a>
+
+                    <!-- MEGA MENU DROPDOWN -->
+                    <div class="products-dropdown">
+                        <a href="products.html" class="products-trigger text-base font-medium text-gray-600 hover:text-[#164487] transition-colors">Products</a>
+                        <div class="mega-menu-wrapper">
+                            <div class="mega-grid">
+                                <div class="mega-column">
+                                    <h4><a href="products.html#ophthalmology">Ophthalmology Equipment</a></h4>
+                                    <ul>
+                                        <li class="has-flyout">
+                                            <a href="products.html#diagnostics" data-category="diagnostics">Diagnostics</a>
+                                            <div class="flyout-panel">
+                                                <ul>
+                                                    <li><a href="products.html#posterior" data-subcat="posterior">Posterior/Anterior Imaging</a></li>
+                                                    <li><a href="products.html#ultrasound" data-subcat="ultrasound">Diagnostics Ultrasound</a></li>
+                                                    <li><a href="products.html#slitlamp" data-subcat="slitlamp">Slit Lamp</a></li>
+                                                </ul>
+                                            </div>
+                                        </li>
+                                        <li class="has-flyout">
+                                            <a href="products.html#lasers" data-category="lasers">Lasers</a>
+                                            <div class="flyout-panel">
+                                                <ul>
+                                                    <li><a href="products.html#yag" data-subcat="yag">YAG/SLT Lasers</a></li>
+                                                    <li><a href="products.html#retina" data-subcat="retina">Retina Lasers</a></li>
+                                                </ul>
+                                            </div>
+                                        </li>
+                                        <li class="has-flyout">
+                                            <a href="products.html#surgery" data-category="surgery">Surgery</a>
+                                            <div class="flyout-panel">
+                                                <ul>
+                                                    <li><a href="products.html#microscopes" data-subcat="microscopes">Surgical Microscopes</a></li>
+                                                    <li><a href="products.html#equipment" data-subcat="equipment">Surgical Equipment</a></li>
+                                                </ul>
+                                            </div>
+                                        </li>
+                                        <li class="has-flyout">
+                                            <a href="products.html#basic" data-category="basic">Basic Equipment</a>
+                                            <div class="flyout-panel">
+                                                <ul>
+                                                    <li><a href="products.html#basicautorefractors" data-subcat="autorefractors1">Autorefractors</a></li>
+                                                    <li><a href="products.html#basicslitlamps" data-subcat="slitlamps1">Slit Lamps</a></li>
+                                                    <li><a href="products.html#basicperimeters" data-subcat="perimeters1">Perimeters</a></li>
+                                                    <li><a href="products.html#basictonometers" data-subcat="tonometers1">Tonometers</a></li>
+                                                    <li><a href="products.html#basicloupes" data-subcat="loupes1">Loupes/Ophthalmoscope</a></li>
+                                                    <li><a href="products.html#eyewear" data-subcat="lenses1">Lenses</a></li>
+                                                </ul>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="mega-column">
+                                    <h4><a href="products.html#ent">ENT Instruments</a></h4>
+                                    <ul>
+                                        <li><a href="products.html#ent">PENTAX</a></li>
+                                        <li><a href="products.html#ent">CHAMMED</a></li>
+                                        <li><a href="products.html#ent">KAPS</a></li>
+                                        <li><a href="products.html#ent">OUMAN</a></li>
+                                    </ul>
+                                </div>
+                                <div class="mega-column">
+                                    <h4><a href="products.html#optical">Optical Instruments</a></h4>
+                                    <ul>
+                                        <li><a href="products.html#optautorefractors" data-optfilter="autorefractors2">AutoRefractors</a></li>
+                                        <li><a href="products.html#optslitlamps" data-optfilter="slitlamps2">Slit Lamps</a></li>
+                                        <li><a href="products.html#optperimeters" data-optfilter="perimeters2">Perimeters</a></li>
+                                        <li><a href="products.html#opttonometers" data-optfilter="tonometers2">Tonometers</a></li>
+                                        <li><a href="products.html#optloupes" data-optfilter="loupes2">Loupes/Ophthalmoscope</a></li>
+                                        <li><a href="products.html#optrefraction" data-optfilter="refraction">Refraction</a></li>
+                                        <li><a href="products.html#optedging" data-optfilter="edging">Edging Center</a></li>
+                                    </ul>
+                                </div>
+                                <div class="mega-column">
+                                    <h4><a href="products.html#hospital">Hospital Equipment</a></h4>
+                                    <ul>
+                                        <li><a href="products.html#hospital">Endoscope</a></li>
+                                        <li><a href="products.html#hospital">OR Lamps</a></li>
+                                        <li><a href="products.html#hospital">Vein Detector</a></li>
+                                        <li><a href="products.html#hospital">Anesthesia Machine</a></li>
+                                        <li><a href="products.html#hospital">Hospital Beds</a></li>
+                                        <li><a href="products.html#hospital">Blood Gas Analyzer</a></li>
+                                        <li><a href="products.html#hospital">Operating Tables</a></li>
+                                    </ul>
+                                </div>
+                                <div class="mega-column">
+                                    <h4><a href="products.html#eyewear">Ophthalmic Lenses & Eyewear</a></h4>
+                                    <ul>
+                                        <li><a href="products.html#eyewear">Ophthalmic Lenses</a></li>
+                                        <li><a href="products.html#eyewear">Eyewear</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="location.html" class="text-base font-medium text-gray-600 hover:text-[#164487] transition-colors">Branches</a>
+                    <a href="contact_us.html" class="text-base font-medium text-gray-600 hover:text-[#164487] transition-colors">Contact</a>
+                </nav>
+
+                <!-- Tablet View: Hamburger Menu + Dark Mode Toggle -->
+                <div class="hidden md:flex lg:hidden items-center gap-2">
+                    <!-- Dark Mode Toggle (tablet) -->
+                    <button class="dark-mode-toggle-mobile flex items-center justify-center w-10 h-10 text-gray-600 hover:text-[#164487] transition-colors" id="darkModeToggleTablet" title="Toggle Dark Mode">
+                        <i class="fas fa-sun sun-icon text-amber-500"></i>
+                        <i class="fas fa-moon moon-icon text-yellow-400"></i>
+                    </button>
+
+                    <!-- Tablet Menu Button (Hamburger) -->
+                    <button class="flex items-center justify-center w-10 h-10 text-gray-600 hover:text-[#164487] transition-colors" id="tabletMenuBtn" aria-label="Toggle menu">
+                        <i class="fas fa-bars text-xl" id="tabletMenuIcon"></i>
+                    </button>
+                </div>
+
+                <!-- Mobile View: Text Menu + Dark Mode Toggle -->
+                <div class="md:hidden flex items-center gap-2 pr-2">
+                    <!-- Dark Mode Toggle (mobile) -->
+                    <button class="dark-mode-toggle-mobile flex items-center justify-center w-10 h-10 text-gray-600 hover:text-[#164487] transition-colors" id="darkModeToggleMobile" title="Toggle Dark Mode">
+                        <i class="fas fa-sun sun-icon text-amber-500"></i>
+                        <i class="fas fa-moon moon-icon text-yellow-400"></i>
+                    </button>
+
+                    <!-- Mobile Menu Button (Text) -->
+                    <button class="flex items-center justify-center h-10 text-gray-600 hover:text-[#164487] transition-colors text-sm font-medium" id="mobileMenuBtn" aria-label="Toggle menu">
+                        <i class="fas fa-bars text-xl" id="mobileMenuIcon"></i>
+                    </button>
+                </div>
+
+                <!-- Desktop Dark Mode Toggle (lg and up only) -->
+                <button class="dark-mode-toggle ml-2 hidden lg:block" id="darkModeToggle" title="Toggle Dark Mode">
+                    <i class="fas fa-sun sun-icon text-amber-500"></i>
+                    <i class="fas fa-moon moon-icon text-yellow-400"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="md:hidden hidden bg-white border-t border-gray-100 shadow-lg mobile-menu-bg" id="mobileMenu">
+            <nav class="flex flex-col py-3 px-4 max-w-7xl mx-auto">
+                <a href="index.html" class="py-3 px-3 text-base font-medium text-gray-600 hover:text-[#164487] hover:bg-[#164487]/5 rounded-lg transition-colors">
+                    Home
+                </a>
+                <a href="about.html" class="py-3 px-3 text-base font-medium text-[#164487] border-l-4 border-[#164487] bg-[#164487]/5 rounded-lg transition-colors">
+                    About
+                </a>
+                <a href="partners.html" class="py-3 px-3 text-base font-medium text-gray-600 hover:text-[#164487] hover:bg-[#164487]/5 rounded-lg transition-colors">
+                    Partners
+                </a>
+                <div class="products-dropdown-mobile">
+                    <button type="button" class="w-full text-left py-3 px-3 text-base font-medium text-gray-600 hover:text-[#164487] hover:bg-[#164487]/5 rounded-lg transition-colors flex justify-between items-center" id="mobileProductsTrigger"><span>Products</span> <i class="fas fa-chevron-down text-xs"></i></button>
+                    <div id="mobileMegaMenu" class="hidden py-2 pl-4">
+                        <div class="py-2"><a href="products.html#ophthalmology" class="block py-3 px-3 text-sm font-medium text-gray-600 hover:text-white hover:bg-[#164487] rounded-lg transition-colors">Ophthalmology Equipment</a></div>
+                        <div class="py-2"><a href="products.html#ent" class="block py-3 px-3 text-sm font-medium text-gray-600 hover:text-white hover:bg-[#164487] rounded-lg transition-colors">ENT Instruments</a></div>
+                        <div class="py-2"><a href="products.html#optical" class="block py-3 px-3 text-sm font-medium text-gray-600 hover:text-white hover:bg-[#164487] rounded-lg transition-colors">Optical Instruments</a></div>
+                        <div class="py-2"><a href="products.html#hospital" class="block py-3 px-3 text-sm font-medium text-gray-600 hover:text-white hover:bg-[#164487] rounded-lg transition-colors">Hospital Equipment</a></div>
+                        <div class="py-2"><a href="products.html#eyewear" class="block py-3 px-3 text-sm font-medium text-gray-600 hover:text-white hover:bg-[#164487] rounded-lg transition-colors">Ophthalmic Lenses & Eyewear</a></div>
+                    </div>
+                </div>
+                <a href="location.html" class="py-3 px-3 text-base font-medium text-gray-600 hover:text-[#164487] hover:bg-[#164487]/5 rounded-lg transition-colors">
+                    Branches
+                </a>
+                <a href="contact_us.html" class="py-3 px-3 text-base font-medium text-gray-600 hover:text-[#164487] hover:bg-[#164487]/5 rounded-lg transition-colors">
+                    Contact
+                </a>
+            </nav>
+        </div>
+
+        <!-- Tablet Navigation Dropdown -->
+        <div class="hidden lg:hidden bg-white border-t border-gray-100 shadow-lg" id="tabletMenu">
+            <nav class="flex flex-col py-3 px-4 max-w-7xl mx-auto">
+                <a href="index.html" class="py-3 px-3 text-base font-medium text-gray-600 hover:text-[#164487] hover:bg-[#164487]/5 rounded-lg transition-colors">Home</a>
+                <a href="about.html" class="py-3 px-3 text-base font-medium text-[#164487] border-l-4 border-[#164487] bg-[#164487]/5 rounded-lg transition-colors">About</a>
+                <a href="partners.html" class="py-3 px-3 text-base font-medium text-gray-600 hover:text-[#164487] hover:bg-[#164487]/5 rounded-lg transition-colors">Partners</a>
+                <div class="products-dropdown-mobile">
+                    <button type="button" class="w-full text-left py-3 px-3 text-base font-medium text-gray-600 hover:text-[#164487] hover:bg-[#164487]/5 rounded-lg transition-colors flex justify-between items-center" id="tabletProductsTrigger"><span>Products</span> <i class="fas fa-chevron-down text-xs"></i></button>
+                    <div id="tabletMegaMenu" class="hidden py-2 pl-4">
+                        <div class="py-2"><a href="products.html#ophthalmology" class="block py-3 px-3 text-sm font-medium text-gray-600 hover:text-white hover:bg-[#164487] rounded-lg transition-colors">Ophthalmology Equipment</a></div>
+                        <div class="py-2"><a href="products.html#ent" class="block py-3 px-3 text-sm font-medium text-gray-600 hover:text-white hover:bg-[#164487] rounded-lg transition-colors">ENT Instruments</a></div>
+                        <div class="py-2"><a href="products.html#optical" class="block py-3 px-3 text-sm font-medium text-gray-600 hover:text-white hover:bg-[#164487] rounded-lg transition-colors">Optical Instruments</a></div>
+                        <div class="py-2"><a href="products.html#hospital" class="block py-3 px-3 text-sm font-medium text-gray-600 hover:text-white hover:bg-[#164487] rounded-lg transition-colors">Hospital Equipment</a></div>
+                        <div class="py-2"><a href="products.html#eyewear" class="block py-3 px-3 text-sm font-medium text-gray-600 hover:text-white hover:bg-[#164487] rounded-lg transition-colors">Ophthalmic Lenses & Eyewear</a></div>
+                    </div>
+                </div>
+                <a href="location.html" class="py-3 px-3 text-base font-medium text-gray-600 hover:text-[#164487] hover:bg-[#164487]/5 rounded-lg transition-colors">Branches</a>
+                <a href="contact_us.html" class="py-3 px-3 text-base font-medium text-gray-600 hover:text-[#164487] hover:bg-[#164487]/5 rounded-lg transition-colors">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="main-content w-full flex-1">
+        <!-- Hero Section -->
+        <section class="relative min-h-[600px] flex items-center overflow-hidden bg-primary-container">
+            <div class="absolute inset-0 z-0 opacity-30">
+                <img class="w-full h-full object-cover" alt="Modern medical laboratory" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAYC3doX_tY8zEOF_sutVZ4kAKMPQsjATFUs5HTUQajLDdIkTiH4WOBvMf-UjLdMeuQIK5IBEZJ9QcyuHA5LXgWYIueQmfoWrO21QF1Q7RP1HndIIip9I91BD9V2fSZU4dyfpuzNUA7h9soeqmZOr5iHIPz4xswN6knqVmqiwBHS-v_96Rsy69vCxd9ZnHkUCarnbm1P5kitcgWewCnLgbdBzC_hwA08a5TEHZGcUrSC9HuLnDu2LEuqPXHn6SrnwYR-Bo-a3jheXQ">
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-r from-[#001c3d] via-[#001c3d]/80 to-transparent z-10"></div>
+            <div class="relative z-20 max-w-7xl mx-auto px-8 w-full">
+                <div class="max-w-2xl">
+                    <span class="inline-block py-1 px-4 rounded-full bg-[#006399] text-white text-xs font-bold tracking-widest uppercase mb-6">Established 1969</span>
+                    <h1 class="text-5xl md:text-7xl font-extrabold text-white leading-[1.1] tracking-tighter mb-8">Your Partner for <br/><span class="text-[#94ccff]">Better Vision</span> since 1969</h1>
+                    <p class="text-xl text-blue-100/80 leading-relaxed font-light mb-10 max-w-lg">Decades of experience in healthcare, providing reliable and quality solutions for accurate diagnosis.</p>
+                    <div class="flex gap-4">
+                        <button id="learnHistoryBtn" class="btn-hover-effect bg-white text-[#001c3d] px-8 py-4 rounded-lg font-bold hover:bg-blue-50 transition-colors cursor-pointer">Learn Our History</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Legacy Section -->
+        <section class="py-24 legacy-section-bg relative">
+            <div class="max-w-7xl mx-auto px-8 relative z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                    <div class="lg:col-span-7 legacy-card p-12 rounded-xl flex flex-col justify-center shadow-md">
+                        <h2 class="text-4xl font-bold legacy-title mb-6 tracking-tight">Our Legacy of Care</h2>
+                        <p class="text-lg legacy-text leading-relaxed mb-8">MTC has been in the healthcare business since 1969. With more than 50 years of experience, MTC is dedicated to serve its partners in the field of Optical, Ophthalmology, ENT, Pulmonology and Hospital Care. With 17 laboratory branches
+                            strategically located nationwide to cater your optical needs.</p>
+                        <div class="grid grid-cols-2 gap-8 border-t pt-8">
+                            <div><span class="block text-5xl font-black legacy-stat mb-2">55+</span><span class="text-sm font-semibold uppercase tracking-widest legacy-label">Years of Service</span></div>
+                            <div><span class="block text-5xl font-black legacy-stat mb-2">17</span><span class="text-sm font-semibold uppercase tracking-widest legacy-label">Laboratory Branches</span></div>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-5 relative overflow-hidden ">
+                        <img class="absolute inset-0 w-full h-full object-scale-down" alt="50th Anniversary" src="assets/logo/50th.webp">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mission & Vision Section -->
+        <section class="py-24 bg-white relative overflow-hidden">
+            <div class="max-w-7xl mx-auto px-8 relative z-10">
+                <div class="flex flex-col lg:flex-row gap-12 items-start">
+                    <div class="lg:w-2/3 p-12 mission-box text-white rounded-xl shadow-xl relative">
+                        <div class="absolute -top-6 -right-6 w-24 h-24 bg-[#94ccff] hexagon-element opacity-20"></div>
+                        <div class="w-12 h-12 bg-[#006399] rounded-lg flex items-center justify-center mb-8 hexagon-element"><i class="fas fa-rocket text-white text-xl"></i></div>
+                        <h3 class="text-3xl font-bold mb-8">Our Mission</h3>
+                        <div class="space-y-8">
+                            <div class="border-l-4 border-[#94ccff] pl-6">
+                                <h4 class="font-bold text-[#94ccff] uppercase tracking-wider text-sm mb-2">To Our Customers</h4>
+                                <p class="text-blue-100 font-light leading-relaxed">We shall provide them with excellent products and services at all time. We shall continuously seek new products and services that will maximize their practice.</p>
+                            </div>
+                            <div class="border-l-4 border-[#94ccff] pl-6">
+                                <h4 class="font-bold text-[#94ccff] uppercase tracking-wider text-sm mb-2">To Our Employees</h4>
+                                <p class="text-blue-100 font-light leading-relaxed">We shall provide opportunities for our employees to develop themselves to the fullest and to improve their quality of life while recognizing that they are accountable for their growth. We shall instill in our employees
+                                    the value of trust, integrity, respect and teamwork.</p>
+                            </div>
+                            <div class="border-l-4 border-[#94ccff] pl-6">
+                                <h4 class="font-bold text-[#94ccff] uppercase tracking-wider text-sm mb-2">To Our Business Partners</h4>
+                                <p class="text-blue-100 font-light leading-relaxed">We shall develop strong and long-lasting relationships in our business dealings by focusing on each other's strengths.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lg:w-1/3 p-12 vision-box rounded-xl border h-full flex flex-col justify-center shadow-md">
+                        <div class="w-12 h-12 bg-[#001c3d] rounded-lg flex items-center justify-center mb-8 hexagon-element"><i class="fas fa-eye text-white text-xl"></i></div>
+                        <h3 class="text-3xl font-bold text-[#001c3d] mb-6">Our Vision</h3>
+                        <p class="text-2xl text-[#131519] font-medium">To be the Reliable Partner in the Eyecare and Healthcare Industry.</p>
+                        <div class="mt-12 w-32 h-32 bg-[#001c3d]/10 hexagon-element self-center"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Historical Background Section -->
+        <section id="historicalBackground" class="py-24 historical-bg relative scroll-mt-24">
+            <div class="max-w-7xl mx-auto px-8 relative z-10">
+                <h2 class="text-4xl font-bold historical-title mb-16 tracking-tight text-center">Historical Background</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="historical-card historical-card-secondary p-8 rounded-xl shadow-sm transition-all hover:-translate-y-1">
+                        <div class="historical-year font-black text-2xl mb-4">1969</div>
+                        <p class="historical-text leading-relaxed">Maria Theresa Commercial (MTC) has a rich history in the optical industry, with a legacy dating back to 1969. Over the years, MTC has built a reputation as a trusted partner to prestigious and renowned manufacturers of optical
+                            frames, lenses, and equipment across the United States, Europe, Japan, Korea, India, and China.</p>
+                    </div>
+                    <div class="historical-card historical-card-primary p-8 rounded-xl shadow-sm transition-all hover:-translate-y-1">
+                        <div class="historical-year font-black text-2xl mb-4">Operations</div>
+                        <p class="historical-text leading-relaxed">As part of its commitment to excellence, MTC has established a fully equipped optical lens laboratory, along with multiple satellite edging centers strategically located nationwide. These facilities enable MTC to provide comprehensive
+                            processing services for optical lenses.</p>
+                    </div>
+                    <div class="historical-card historical-card-secondary p-8 rounded-xl shadow-sm transition-all hover:-translate-y-1">
+                        <div class="historical-year font-black text-2xl mb-4">1990</div>
+                        <p class="historical-text leading-relaxed">MTC Opto-Medic Inc. was established with a primary focus on servicing the optometric and ophthalmological community, offering the best quality instruments and equipment at reasonable prices with a focus on patient outcomes over
+                            margins.
+                        </p>
+                    </div>
+                    <div class="historical-card historical-card-primary p-8 rounded-xl shadow-sm transition-all hover:-translate-y-1">
+                        <div class="historical-year font-black text-2xl mb-4">50+ Years</div>
+                        <p class="historical-text leading-relaxed">With over 50 years of unwavering commitment, MTC serves partners in Optical, Ophthalmology, ENT, Pulmonology, and Hospital Care, providing comprehensive solutions to meet the evolving needs of our valued healthcare partners.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Leadership/Expertise Section -->
+        <section class="py-24 healthcare-section text-white overflow-hidden relative">
+            <div class="absolute -right-20 top-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-white/5 hexagon-element z-0"></div>
+            <div class="max-w-7xl mx-auto px-8 relative z-10">
+                <div class="grid lg:grid-cols-2 gap-16 items-center">
+                    <div>
+                        <h2 class="text-4xl font-bold mb-8 tracking-tight">Our Healthcare Products</h2>
+                        <p class="text-blue-100/70 text-lg mb-12">We provide quality and reliable healthcare products across healthcare fields, backed by decades of experience and trusted partnerships.</p>
+                        <div class="space-y-6">
+                            <a href="products.html#ophthalmology" class="btn-hover-effect flex items-center gap-4 p-4 rounded-lg healthcare-item hover:bg-[#006399]/20 transition-colors">
+                                <div class="w-10 h-10 flex items-center justify-center bg-[#94ccff]/20 hexagon-element"><i class="fas fa-eye text-[#94ccff] text-xl"></i></div><span class="text-lg font-medium">Ophthalmology Equipment</span>
+                            </a>
+                            <a href="products.html#ent" class="btn-hover-effect flex items-center gap-4 p-4 rounded-lg healthcare-item hover:bg-[#006399]/20 transition-colors">
+                                <div class="w-10 h-10 flex items-center justify-center bg-[#94ccff]/20 hexagon-element"><i class="fas fa-ear-deaf text-[#94ccff] text-xl"></i></div><span class="text-lg font-medium">ENT Instruments</span>
+                            </a>
+                            <a href="products.html#optical" class="btn-hover-effect flex items-center gap-4 p-4 rounded-lg healthcare-item hover:bg-[#006399]/20 transition-colors">
+                                <div class="w-10 h-10 flex items-center justify-center bg-[#94ccff]/20 hexagon-element"><i class="fas fa-microscope text-[#94ccff] text-xl"></i></div><span class="text-lg font-medium">Optical Equipment</span>
+                            </a>
+                            <a href="products.html#hospital" class="btn-hover-effect flex items-center gap-4 p-4 rounded-lg healthcare-item hover:bg-[#006399]/20 transition-colors">
+                                <div class="w-10 h-10 flex items-center justify-center bg-[#94ccff]/20 hexagon-element"><i class="fas fa-hospital-user text-[#94ccff] text-xl"></i></div><span class="text-lg font-medium">Hospital Equipment</span>
+                            </a>
+                            <a href="products.html#eyewear" class="btn-hover-effect flex items-center gap-4 p-4 rounded-lg healthcare-item hover:bg-[#006399]/20 transition-colors">
+                                <div class="w-10 h-10 flex items-center justify-center bg-[#94ccff]/20 hexagon-element"><i class="fas fa-glasses text-[#94ccff] text-xl"></i></div><span class="text-lg font-medium">Ophthalmic Lenses and Eyewear</span>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="relative">
+                        <div class="hexagon-element overflow-hidden shadow-2xl">
+                            <img class="w-full h-full object-cover" alt="Ophthalmic equipment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVk9e3LJ3_KwicCafKjzOkpxRtJFOIh-8lxaRfHKwfvWnCz4EwlLuyjrgs1OxNL9rPi2api8omNeQb9NiykErGV8JqfCLH-fTrOk7Un2n8sjOer93WsLaGx25qgCbSORwzVDNG6l--tIYJunBsKwz8KI5uD9UiNcm7h4lZRIa7vbBbV20PbG9sTqkiy-qGy_g9f7SZFNJDhzl_OEDxHG_w0uVMatIIANgYSRWkb5kLG_V3RNyhJXAyT6OFgV_x-1k3zGeo_mmPHWQ">
+                        </div>
+                        <div class="absolute -bottom-6 -right-6 bg-[#006399] p-8 rounded-xl shadow-xl max-w-xs partner-quote-box">
+                            <p class="text-white font-bold italic">"Your Partner for Better Vision."</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section class="py-32 bg-white text-center relative overflow-hidden">
+            <div class="cta-hexagon-dark hidden"></div>
+            <div class="max-w-3xl mx-auto px-8 relative z-10">
+                <h2 class="text-4xl md:text-5xl font-extrabold cta-heading mb-8 tracking-tighter">Partner with a trusted provider of healthcare solutions?</h2>
+                <p class="text-lg text-on-surface-variant mb-12 text-center" style="text-align: center !important;">Connect with us or visit the nearest MTC branch for your equipment and solution needs.</p>
+                <div class="flex flex-col sm:flex-row justify-center gap-6">
+                    <a href="contact_us.html" class="btn-hover-effect bg-[#001c3d] text-white px-8 py-4 rounded-xl font-bold shadow-lg hover:bg-[#001c3d]/90 transition-all">Contact Us</a>
+                    <a href="location.html" class="btn-hover-effect bg-[#cde5ff] text-[#001c3d] px-8 py-4 rounded-xl font-bold hover:bg-[#cde5ff]/80 transition-all">Find a Branch</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <a href="index.html" class="flex items-center gap-2 mb-4">
+                        <img src="Assets/MTC%20LOGO.webp" alt="MTC Logo" class="h-10 w-auto object-contain">
+                        <span class="font-bold text-lg text-white">Maria Theresa Commercial Inc.</span>
+                    </a>
+                    <p class="text-sm text-white/80 leading-relaxed">Your Partner for Better Vision. Serving healthcare providers since 1969 with quality optical and medical equipment.</p>
+                    <div class="flex gap-4 mt-4">
+                        <a href="https://www.facebook.com/mtcoptomedicinc" target="_blank" rel="noopener noreferrer" class="text-[#87ADD0] hover:text-white transition"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-[#87ADD0] hover:text-white transition"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="text-[#87ADD0] hover:text-white transition"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h6 class="text-white font-semibold mb-4">Quick Links</h6>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="index.html" class="text-white/70 hover:text-white transition">Home</a></li>
+                        <li><a href="about.html" class="text-white hover:text-rose-400 transition font-medium">About Us</a></li>
+                        <li><a href="partners.html" class="text-white/70 hover:text-white transition">Partners</a></li>
+                        <li><a href="products.html" class="text-white/70 hover:text-white transition">Products</a></li>
+                        <li><a href="location.html" class="text-white/70 hover:text-white transition">Branches</a></li>
+                        <li><a href="contact_us.html" class="text-white/70 hover:text-white transition">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h6 class="text-white font-semibold mb-4">Products</h6>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="products.html#ophthalmology" class="text-white/70 hover:text-white transition">Ophthalmology Equipments</a></li>
+                        <li><a href="products.html#ent" class="text-white/70 hover:text-white transition">ENT Instruments</a></li>
+                        <li><a href="products.html#optical" class="text-white/70 hover:text-white transition">Optical Instruments</a></li>
+                        <li><a href="products.html#hospital" class="text-white/70 hover:text-white transition">Hospital Equipments</a></li>
+                        <li><a href="products.html#eyewear" class="text-white/70 hover:text-white transition">Lenses & Eyewear</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h6 class="text-white font-semibold mb-4">Contact Us</h6>
+                    <ul class="space-y-2 text-sm text-white/70">
+                        <li class="flex items-center gap-2"><i class="fas fa-phone text-[#87ADD0]"></i> +632 8 813 1351</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-envelope text-[#87ADD0]"></i> sales@mtcph.com</li>
+                        <li class="flex items-start gap-2"><i class="fas fa-map-marker-alt text-[#87ADD0] mt-1"></i> <span>OHI Bldg., 179 Yakal St., Makati City</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-white/10 mt-8 pt-6 text-center">
+                <p class="text-xs text-white/50">© 2026 MTC Opto-Medic Inc., All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mega menu navigation handlers -->
+    <script>
+        document.querySelectorAll('.mega-column ul li a[data-category]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                const category = this.dataset.category;
+                if (window.location.pathname.includes('products.html')) {
+                    e.preventDefault();
+                    const targetSection = document.getElementById('ophthalmology');
+                    if (targetSection) {
+                        targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        setTimeout(() => {
+                            const tab = document.querySelector(`#ophthTabs .filter-tab[data-filter="${category}"]`);
+                            if (tab) tab.click();
+                        }, 300);
+                    }
+                }
+            });
+        });
+
+        document.querySelectorAll('.flyout-panel ul li a[data-subcat]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                const subcat = this.dataset.subcat;
+                if (window.location.pathname.includes('products.html')) {
+                    e.preventDefault();
+                    const targetSection = document.getElementById('ophthalmology');
+                    if (targetSection) {
+                        targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        setTimeout(() => {
+                            let parentCategory = 'diagnostics';
+                            if (subcat === 'yag' || subcat === 'retina') parentCategory = 'lasers';
+                            else if (subcat === 'microscopes' || subcat === 'equipment') parentCategory = 'surgery';
+                            else if (['autorefractors', 'slitlamps', 'perimeters', 'tonometers', 'loupes', 'lenses'].includes(subcat)) parentCategory = 'basic';
+                            const tab = document.querySelector(`#ophthTabs .filter-tab[data-filter="${parentCategory}"]`);
+                            if (tab) tab.click();
+                            setTimeout(() => {
+                                const subTab = document.querySelector(`#${parentCategory}SubTabs .sub-filter-tab[data-subfilter="${subcat}"]`);
+                                if (subTab) subTab.click();
+                            }, 150);
+                        }, 300);
+                    }
+                }
+            });
+        });
+
+        document.querySelectorAll('.mega-column ul li a[data-optfilter]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                const optFilter = this.dataset.optfilter;
+                if (window.location.pathname.includes('products.html')) {
+                    e.preventDefault();
+                    const targetSection = document.getElementById('optical');
+                    if (targetSection) {
+                        targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        setTimeout(() => {
+                            const optTab = document.querySelector(`#opticalTabs .filter-tab[data-optfilter="${optFilter}"]`);
+                            if (optTab) optTab.click();
+                        }, 300);
+                    }
+                }
+            });
+        });
+
+        // Mobile/Tablet flyout toggle
+        const flyoutItems = document.querySelectorAll('.has-flyout');
+        flyoutItems.forEach(item => {
+            const link = item.querySelector('a');
+            if (link) {
+                link.addEventListener('click', function(e) {
+                    if (window.location.pathname.includes('products.html')) {
+                        e.preventDefault();
+                        item.classList.toggle('active');
+                    }
+                });
+            }
+        });
+    </script>
+
+    <script src="AI/ai-assistant-loader.js"></script>
+
+    <script>
+        (function() {
+            // Dark Mode Toggle
+            const darkModeToggle = document.getElementById('darkModeToggle');
+            const darkModeToggleMobile = document.getElementById('darkModeToggleMobile');
+            const darkModeToggleFixed = document.getElementById('darkModeToggleFixed');
+            const darkModeToggleTablet = document.getElementById('darkModeToggleTablet');
+            const body = document.body;
+            const savedDarkMode = localStorage.getItem('darkMode');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+            if (savedDarkMode === 'true' || (savedDarkMode === null && prefersDark)) {
+                body.classList.add('dark-mode');
+                document.documentElement.classList.add('dark-mode');
+            }
+
+            function toggleDarkMode() {
+                body.classList.toggle('dark-mode');
+                document.documentElement.classList.toggle('dark-mode');
+                const isDark = body.classList.contains('dark-mode');
+                localStorage.setItem('darkMode', isDark);
+                updateDarkModeIcons(isDark);
+            }
+
+            function updateDarkModeIcons(isDark) {
+                document.querySelectorAll('.dark-mode-toggle, .dark-mode-toggle-mobile').forEach(toggle => {
+                    const sun = toggle.querySelector('.sun-icon');
+                    const moon = toggle.querySelector('.moon-icon');
+                    if (sun && moon) {
+                        if (isDark) {
+                            sun.style.display = 'none';
+                            moon.style.display = 'block';
+                        } else {
+                            sun.style.display = 'block';
+                            moon.style.display = 'none';
+                        }
+                    }
+                });
+            }
+
+            function updateCriticalStyles(isDark) {
+                const style = document.getElementById('dark-mode-critical');
+                if (!style) return;
+                if (isDark) {
+                    style.textContent = 'html.dark-mode body { background: #0f172a !important; color: #e2e8f0 !important; } html.dark-mode header { background: rgba(30,41,59,0.95) !important; } html.dark-mode .bg-white { background: #1e293b !important; }';
+                } else {
+                    style.textContent = '';
+                }
+            }
+
+            // Initialize dark mode icons
+            const isDarkInitial = body.classList.contains('dark-mode');
+            updateDarkModeIcons(isDarkInitial);
+            updateCriticalStyles(isDarkInitial);
+
+            if (darkModeToggle) darkModeToggle.addEventListener('click', toggleDarkMode);
+            if (darkModeToggleMobile) darkModeToggleMobile.addEventListener('click', toggleDarkMode);
+            if (darkModeToggleFixed) darkModeToggleFixed.addEventListener('click', toggleDarkMode);
+            if (darkModeToggleTablet) darkModeToggleTablet.addEventListener('click', toggleDarkMode);
+
+            // Mobile menu toggle
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const mobileMenuIcon = document.getElementById('mobileMenuIcon');
+
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                    if (mobileMenuIcon) {
+                        if (mobileMenu.classList.contains('hidden')) {
+                            mobileMenuIcon.classList.remove('fa-times');
+                            mobileMenuIcon.classList.add('fa-bars');
+                        } else {
+                            mobileMenuIcon.classList.remove('fa-bars');
+                            mobileMenuIcon.classList.add('fa-times');
+                        }
+                    }
+                });
+                mobileMenu.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', () => {
+                        mobileMenu.classList.add('hidden');
+                        if (mobileMenuIcon) {
+                            mobileMenuIcon.classList.remove('fa-times');
+                            mobileMenuIcon.classList.add('fa-bars');
+                        }
+                    });
+                });
+            }
+
+            // Tablet menu toggle
+            const tabletMenuBtn = document.getElementById('tabletMenuBtn');
+            const tabletMenu = document.getElementById('tabletMenu');
+            const tabletMenuIcon = document.getElementById('tabletMenuIcon');
+
+            if (tabletMenuBtn && tabletMenu) {
+                tabletMenuBtn.addEventListener('click', () => {
+                    tabletMenu.classList.toggle('hidden');
+                    if (tabletMenuIcon) {
+                        if (tabletMenu.classList.contains('hidden')) {
+                            tabletMenuIcon.classList.remove('fa-times');
+                            tabletMenuIcon.classList.add('fa-bars');
+                        } else {
+                            tabletMenuIcon.classList.remove('fa-bars');
+                            tabletMenuIcon.classList.add('fa-times');
+                        }
+                    }
+                });
+                tabletMenu.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', () => {
+                        tabletMenu.classList.add('hidden');
+                        if (tabletMenuIcon) {
+                            tabletMenuIcon.classList.remove('fa-times');
+                            tabletMenuIcon.classList.add('fa-bars');
+                        }
+                    });
+                });
+            }
+
+            // Mobile mega menu
+            const productsDropdown = document.querySelector('.products-dropdown');
+
+            function initMobileMegaMenu() {
+                if (window.innerWidth <= 1024 && productsDropdown) {
+                    const productsLink = productsDropdown.querySelector('.products-trigger');
+                    if (productsLink) {
+                        productsLink.removeEventListener('click', handleProductsClick);
+                        productsLink.addEventListener('click', handleProductsClick);
+                    }
+
+                    const flyoutItems = document.querySelectorAll('.has-flyout');
+                    flyoutItems.forEach(item => {
+                        const link = item.querySelector('a');
+                        if (link) {
+                            link.removeEventListener('click', handleFlyoutClick);
+                            link.addEventListener('click', handleFlyoutClick);
+                        }
+                    });
+                }
+            }
+
+            function handleProductsClick(e) {
+                e.preventDefault();
+                const dropdown = document.querySelector('.products-dropdown');
+                if (dropdown) dropdown.classList.toggle('active');
+            }
+
+            function handleFlyoutClick(e) {
+                e.preventDefault();
+                const parent = this.parentElement;
+                if (parent) parent.classList.toggle('active');
+            }
+
+            // Mobile Products Dropdown (button trigger)
+            const mobileTrigger = document.getElementById('mobileProductsTrigger');
+            const mobileMegaMenu = document.getElementById('mobileMegaMenu');
+            if (mobileTrigger && mobileMegaMenu) {
+                mobileTrigger.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    mobileMegaMenu.classList.toggle('hidden');
+                    const chevron = mobileTrigger.querySelector('.fa-chevron-down');
+                    if (chevron) {
+                        if (mobileMegaMenu.classList.contains('hidden')) chevron.style.transform = '';
+                        else chevron.style.transform = 'rotate(180deg)';
+                    }
+                });
+            }
+
+            // Tablet Products Dropdown (button trigger)
+            const tabletTrigger = document.getElementById('tabletProductsTrigger');
+            const tabletMegaMenu = document.getElementById('tabletMegaMenu');
+            if (tabletTrigger && tabletMegaMenu) {
+                tabletTrigger.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    tabletMegaMenu.classList.toggle('hidden');
+                    const chevron = tabletTrigger.querySelector('.fa-chevron-down');
+                    if (chevron) {
+                        if (tabletMegaMenu.classList.contains('hidden')) chevron.style.transform = '';
+                        else chevron.style.transform = 'rotate(180deg)';
+                    }
+                });
+            }
+
+            initMobileMegaMenu();
+
+            let resizeTimer;
+            window.addEventListener('resize', function() {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(initMobileMegaMenu, 250);
+            });
+
+            // Page loader - hide on load
+            window.addEventListener('load', function() {
+                setTimeout(function() {
+                    var loader = document.getElementById('pageLoader');
+                    if (loader) {
+                        loader.classList.add('hidden');
+                        setTimeout(function() {
+                            if (loader) loader.style.display = 'none';
+                        }, 500);
+                    }
+                }, 500);
+            });
+
+            // Fallback: Force hide loader after 3 seconds
+            setTimeout(function() {
+                var loader = document.getElementById('pageLoader');
+                if (loader && !loader.classList.contains('hidden')) {
+                    loader.classList.add('hidden');
+                    setTimeout(function() {
+                        if (loader) loader.style.display = 'none';
+                    }, 500);
+                }
+            }, 3000);
+
+            // Scroll to Historical Background
+            const learnHistoryBtn = document.getElementById('learnHistoryBtn');
+            const historicalSection = document.getElementById('historicalBackground');
+            if (learnHistoryBtn && historicalSection) {
+                learnHistoryBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    historicalSection.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                });
+            }
+        })();
+    </script>
+</body>
+
+</html>

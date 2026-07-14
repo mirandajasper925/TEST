@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>MTC | ENT Equipment - Modern Solutions for Ear, Nose & Throat</title>
+
+    <!-- Tailwind CSS v3 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* ================= RESET & GLOBAL ================= */
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            background: #f8fafc;
+            overflow-x: hidden;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+         ::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+         ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        
+         ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        /* ================= MEGA MENU STYLES ================= */
+        
+        .products-dropdown {
+            position: static;
+        }
+        
+        .products-trigger {
+            text-decoration: none;
+            color: #164487;
+            font-weight: 600;
+            padding-bottom: 4px;
+            border-bottom: 2px solid #164487;
+            transition: color 0.2s;
+            cursor: pointer;
+        }
+        
+        .products-trigger:hover {
+            color: #2c7da0;
+        }
+        
+        .mega-menu-wrapper {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: #ffffff;
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.12), 0 4px 12px rgba(0, 0, 0, 0.05);
+            padding: 2rem 2rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.25s ease;
+            z-index: 1000;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            border-radius: 0;
+        }
+        
+        .products-dropdown:hover .mega-menu-wrapper {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .mega-grid {
+            display: flex;
+            gap: 2.5rem;
+            justify-content: center;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+        
+        .mega-column {
+            min-width: 190px;
+        }
+        
+        .mega-column h4 {
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 1.2rem;
+            color: #1a2c3e;
+            letter-spacing: -0.2px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .mega-column h4::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 30px;
+            height: 2px;
+            background: #2c7da0;
+            border-radius: 2px;
+        }
+        
+        .mega-column h4 a {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #1a2c3e;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        
+        .mega-column h4 a:hover {
+            color: #2c7da0;
+        }
+        
+        .mega-column ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .mega-column ul li {
+            margin-bottom: 0.7rem;
+            position: relative;
+        }
+        
+        .mega-column ul li a {
+            font-size: 0.85rem;
+            color: #4a5568;
+            text-decoration: none;
+            transition: all 0.2s;
+            white-space: nowrap;
+            display: block;
+            padding: 4px 0;
+            font-weight: 450;
+            cursor: pointer;
+        }
+        
+        .mega-column ul li a:hover {
+            color: #2c7da0;
+            transform: translateX(4px);
+        }
+        /* Secondary Flyout Panel */
+        
+        .has-flyout {
+            position: relative;
+        }
+        
+        .flyout-panel {
+            position: absolute;
+            top: -12px;
+            left: 100%;
+            margin-left: 12px;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.1);
+            padding: 0.9rem 1.2rem;
+            min-width: 210px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            transform: translateX(-6px);
+            z-index: 1002;
+            border-radius: 0;
+            border: 1px solid rgba(44, 125, 160, 0.15);
+        }
+        
+        .has-flyout:hover .flyout-panel {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(0);
+        }
+        
+        .flyout-panel ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .flyout-panel ul li {
+            margin-bottom: 0.6rem;
+        }
+        
+        .flyout-panel ul li:last-child {
+            margin-bottom: 0;
+        }
+        
+        .flyout-panel ul li a {
+            font-size: 0.8rem;
+            color: #2d3748;
+            text-decoration: none;
+            display: block;
+            padding: 6px 10px;
+            transition: all 0.2s;
+            white-space: nowrap;
+            border-radius: 0;
+            font-weight: 450;
+            cursor: pointer;
+        }
+        
+        .flyout-panel ul li a:hover {
+            background: rgba(44, 125, 160, 0.08);
+            color: #2c7da0;
+            transform: translateX(3px);
+        }
+        /* ================= DARK MODE BODY STYLES ================= */
+        
+        body.dark-mode {
+            background: #0f172a !important;
+        }
+        /* ================= SOLID FOOTER STYLES ================= */
+        
+        .footer {
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 2rem 0 1.25rem 0;
+            margin-top: 80px;
+        }
+        
+        .footer a {
+            text-decoration: none;
+        }
+        
+        body.dark-mode .footer {
+            background: #020617 !important;
+        }
+        /* ================= DARK MODE TOGGLE BUTTONS ================= */
+        
+        .dark-mode-toggle {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .dark-mode-toggle:hover {
+            background: #e2e8f0;
+            transform: scale(1.05);
+        }
+        
+        .dark-mode-toggle-mobile {
+            border-radius: 8px;
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .dark-mode-toggle-mobile:hover {
+            background: #e2e8f0;
+        }
+        
+        .dark-mode-toggle-fixed {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 9998;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: #ffffff;
+            border: 2px solid #e2e8f0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .dark-mode-toggle-fixed:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.2);
+        }
+        
+        .dark-mode-toggle-fixed i {
+            font-size: 1.1rem;
+        }
+        
+        @media (max-width: 768px) {
+            .dark-mode-toggle-fixed {
+                display: none !important;
+            }
+        }
+        
+        body.dark-mode .dark-mode-toggle {
+            background: #334155 !important;
+            border-color: #475569 !important;
+        }
+        
+        body.dark-mode .dark-mode-toggle:hover {
+            background: #475569 !important;
+        }
+        
+        body.dark-mode .dark-mode-toggle-mobile {
+            background: #334155 !important;
+            border-color: #475569 !important;
+        }
+        
+        body.dark-mode .dark-mode-toggle-mobile:hover {
+            background: #475569 !important;
+        }
+        
+        body.dark-mode .dark-mode-toggle-fixed {
+            background: #1e293b !important;
+            border-color: #475569 !important;
+        }
+        
+        body.dark-mode .dark-mode-toggle-fixed:hover {
+            background: #334155 !important;
+        }
+        /* ================= ICON COLORS ================= */
+        
+        .sun-icon {
+            color: #fbbf24 !important;
+            font-size: 1rem;
+        }
+        
+        .moon-icon {
+            color: #4b5563 !important;
+            font-size: 1rem;
+        }
+        
+        body.dark-mode .sun-icon {
+            color: #fbbf24 !important;
+        }
+        
+        body.dark-mode .moon-icon {
+            color: #e5e7eb !important;
+        }
+        
+        .dark-mode-toggle .moon-icon,
+        .dark-mode-toggle-mobile .moon-icon,
+        .dark-mode-toggle-fixed .moon-icon {
+            display: none;
+        }
+        
+        body.dark-mode .dark-mode-toggle .sun-icon,
+        body.dark-mode .dark-mode-toggle-mobile .sun-icon,
+        body.dark-mode .dark-mode-toggle-fixed .sun-icon {
+            display: none;
+        }
+        
+        body.dark-mode .dark-mode-toggle .moon-icon,
+        body.dark-mode .dark-mode-toggle-mobile .moon-icon,
+        body.dark-mode .dark-mode-toggle-fixed .moon-icon {
+            display: block;
+        }
+        /* ================= NAVBAR DARK MODE ================= */
+        
+        body.dark-mode header {
+            background: rgba(30, 41, 59, 0.95) !important;
+            border-bottom-color: #334155 !important;
+        }
+        
+        body.dark-mode header .text-gray-800,
+        body.dark-mode header .text-gray-600,
+        body.dark-mode header .text-gray-500 {
+            color: #e2e8f0 !important;
+        }
+        
+        body.dark-mode header a {
+            color: #cbd5e1 !important;
+        }
+        
+        body.dark-mode header a:hover {
+            color: #60a5fa !important;
+        }
+        
+        body.dark-mode .mobile-menu-bg {
+            background: #1e293b !important;
+            border-top-color: #334155 !important;
+        }
+        
+        body.dark-mode .mobile-menu-bg a {
+            color: #cbd5e1 !important;
+        }
+        
+        body.dark-mode .mobile-menu-bg a:hover {
+            background: rgba(96, 165, 250, 0.1) !important;
+        }
+        
+        body.dark-mode .bg-white\/95 {
+            background: rgba(30, 41, 59, 0.95) !important;
+        }
+        /* Dark Mode Mega Menu */
+        
+        body.dark-mode .mega-menu-wrapper {
+            background: #1e293b !important;
+            border-top-color: #334155 !important;
+            border-bottom-color: #334155 !important;
+        }
+        
+        body.dark-mode .mega-column h4,
+        body.dark-mode .mega-column h4 a {
+            color: #e2e8f0 !important;
+        }
+        
+        body.dark-mode .mega-column ul li a {
+            color: #94a3b8 !important;
+        }
+        
+        body.dark-mode .mega-column ul li a:hover {
+            color: #60a5fa !important;
+        }
+        
+        body.dark-mode .flyout-panel {
+            background: #1e293b !important;
+            border-color: #334155 !important;
+        }
+        
+        body.dark-mode .flyout-panel ul li a {
+            color: #94a3b8 !important;
+        }
+        
+        body.dark-mode .flyout-panel ul li a:hover {
+            background: rgba(96, 165, 250, 0.1) !important;
+            color: #60a5fa !important;
+        }
+        /* Dark Mode Product Cards */
+        
+        body.dark-mode .group.bg-white {
+            background: #0f172a !important;
+            border-color: #334155 !important;
+        }
+        
+        body.dark-mode .text-gray-800 {
+            color: #e2e8f0 !important;
+        }
+        
+        body.dark-mode .bg-gradient-to-br {
+            background: #1e293b !important;
+        }
+        
+        body.dark-mode .download-btn {
+            background: rgba(96, 165, 250, 0.15) !important;
+            color: #93c5fd !important;
+        }
+        
+        body.dark-mode .download-btn:hover {
+            background: rgba(96, 165, 250, 0.25) !important;
+        }
+        
+        body.dark-mode .inline-flex.items-center.text-\[\#164487\] {
+            color: #93c5fd !important;
+        }
+        
+        body.dark-mode .mt-20.text-center.bg-gray-50 {
+            background: #0f172a !important;
+            border-color: #334155 !important;
+        }
+        
+        body.dark-mode .bg-white.px-4.py-1.rounded-full {
+            background: #1e293b !important;
+            color: #cbd5e1 !important;
+            border: 1px solid #334155;
+        }
+        
+        body.dark-mode .fa-shield-alt.text-3xl.text-\[\#164487\] {
+            color: #60a5fa !important;
+        }
+        
+        body.dark-mode .text-xl.font-semibold.text-gray-800 {
+            color: #e2e8f0 !important;
+        }
+        
+        body.dark-mode #heroSection {
+            background: #0f172a !important;
+        }
+        
+        body.dark-mode .text-gray-900 {
+            color: #f1f5f9 !important;
+        }
+        
+        body.dark-mode .border-gray-100,
+        body.dark-mode .border-gray-200 {
+            border-color: #334155 !important;
+        }
+        
+        body.dark-mode .bg-white {
+            background: #1e293b !important;
+        }
+        
+        body.dark-mode .bg-gray-50 {
+            background: #0f172a !important;
+        }
+        
+        body.dark-mode .inline-block.px-3.py-1.rounded-full.bg-\[\#164487\]\/10 {
+            background: rgba(96, 165, 250, 0.15) !important;
+            color: #93c5fd !important;
+        }
+        /* Smooth Transition */
+        
+        * {
+            transition: background-color 0.3s ease, border-color 0.3s ease, color 0.2s ease;
+        }
+        /* Responsive Mega Menu */
+        
+        @media (max-width: 1024px) {
+            .products-dropdown {
+                position: static;
+            }
+            .mega-menu-wrapper {
+                position: static;
+                flex-direction: column;
+                padding: 1.2rem;
+                margin-top: 0.8rem;
+                box-shadow: none;
+                background: #f8fafc;
+                display: none;
+                width: 100%;
+                border: 1px solid #e2e8f0;
+                border-radius: 0;
+            }
+            .products-dropdown.active .mega-menu-wrapper {
+                display: block;
+            }
+            .mega-grid {
+                flex-direction: column;
+                gap: 1.2rem;
+            }
+            .has-flyout {
+                position: relative;
+            }
+            .flyout-panel {
+                position: static;
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+                box-shadow: none;
+                background: transparent;
+                backdrop-filter: none;
+                padding-left: 1rem;
+                margin-top: 0.4rem;
+                margin-left: 0;
+                display: none;
+                min-width: auto;
+                border-radius: 0;
+                border: none;
+            }
+            .has-flyout.active .flyout-panel {
+                display: block;
+            }
+            .has-flyout>a::after {
+                content: " ▼";
+                font-size: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body class="font-sans antialiased bg-gray-50">
+
+    <!-- ==================== NAVBAR WITH MEGA MENU ==================== -->
+    <header class="bg-white/95 backdrop-blur-md shadow-sm sticky top-0 z-50 border-b border-gray-200/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 lg:h-20">
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center gap-2 lg:gap-3">
+                    <img src="assets/logo/MTC LOGO.webp" alt="MTC Logo" class="h-9 sm:h-11 lg:h-14 w-auto object-contain">
+                    <div class="hidden sm:flex sm:flex-col">
+                        <span class="font-bold text-sm sm:text-base lg:text-xl tracking-tight leading-tight text-gray-800">Maria Theresa Commercial Inc.</span>
+                        <span class="text-[8px] sm:text-[9px] lg:text-[10px] text-gray-500 uppercase tracking-wider">Opto-Medicine Inc.</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation with Mega Menu -->
+                <nav class="hidden lg:flex items-center gap-8">
+                    <a href="index.html" class="text-base font-medium text-gray-600 hover:text-[#164487] transition-colors">Home</a>
+                    <a href="about.html" class="text-base font-medium text-gray-600 hover:text-[#164487] transition-colors">About</a>
+                    <a href="partners.html" class="text-base font-medium text-gray-600 hover:text-[#164487] transition-colors">Partners</a>
+
+                    <!-- MEGA MENU DROPDOWN -->
+                    <div class="products-dropdown">
+                        <a href="#" class="products-trigger text-base font-medium">Products</a>
+                        <div class="mega-menu-wrapper">
+                            <div class="mega-grid">
+                                <!-- Column 1: Ophthalmology Equipment -->
+                                <div class="mega-column">
+                                    <h4><a href="ophthalmology.html">Ophthalmology Equipment</a></h4>
+                                    <ul>
+                                        <li class="has-flyout">
+                                            <a href="ophthalmology/diagnostics.html">Diagnostics</a>
+                                            <div class="flyout-panel">
+                                                <ul>
+                                                    <li><a href="ophthalmology/imaging.html">Posterior/Anterior Imaging</a></li>
+                                                    <li><a href="ophthalmology/ultrasound.html">Diagnostics Ultrasound</a></li>
+                                                    <li><a href="ophthalmology/slit-lamp.html">Slit Lamp</a></li>
+                                                </ul>
+                                            </div>
+                                        </li>
+                                        <li class="has-flyout">
+                                            <a href="ophthalmology/lasers.html">Lasers</a>
+                                            <div class="flyout-panel">
+                                                <ul>
+                                                    <li><a href="ophthalmology/yag-lasers.html">YAG/SLT Lasers</a></li>
+                                                    <li><a href="ophthalmology/retina-lasers.html">Retina Lasers</a></li>
+                                                </ul>
+                                            </div>
+                                        </li>
+                                        <li class="has-flyout">
+                                            <a href="ophthalmology/surgery.html">Surgery</a>
+                                            <div class="flyout-panel">
+                                                <ul>
+                                                    <li><a href="ophthalmology/surgical-microscopes.html">Surgical Microscopes</a></li>
+                                                    <li><a href="ophthalmology/surgical-equipment.html">Surgical Equipment</a></li>
+                                                </ul>
+                                            </div>
+                                        </li>
+                                        <li class="has-flyout">
+                                            <a href="ophthalmology/basic-equipment.html">Basic Equipment</a>
+                                            <div class="flyout-panel">
+                                                <ul>
+                                                    <li><a href="ophthalmology/autorefractors.html">Autorefractors</a></li>
+                                                    <li><a href="ophthalmology/slit-lamps.html">Slit Lamps</a></li>
+                                                    <li><a href="ophthalmology/perimeters.html">Perimeters</a></li>
+                                                    <li><a href="ophthalmology/tonometers.html">Tonometers</a></li>
+                                                    <li><a href="ophthalmology/loupes.html">Loupes/Ophthalmoscope</a></li>
+                                                    <li><a href="ophthalmology/lenses.html">Lenses</a></li>
+                                                </ul>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </div>
+
+                                <!-- Column 2: ENT Instruments -->
+                                <div class="mega-column">
+                                    <h4><a href="ent.html">ENT Instruments</a></h4>
+                                    <ul>
+                                        <li><a href="ent/pentax.html">PENTAX</a></li>
+                                        <li><a href="ent/chammed.html">CHAMMED</a></li>
+                                        <li><a href="ent/kaps.html">KAPS</a></li>
+                                        <li><a href="ent/ouman.html">OUMAN</a></li>
+                                    </ul>
+                                </div>
+
+                                <!-- Column 3: Optical Instruments -->
+                                <div class="mega-column">
+                                    <h4><a href="optical.html">Optical Instruments</a></h4>
+                                    <ul>
+                                        <li><a href="optical/autorefractors.html">AutoRefractors</a></li>
+                                        <li><a href="optical/slit-lamps.html">Slit Lamps</a></li>
+                                        <li><a href="optical/perimeters.html">Perimeters</a></li>
+                                        <li><a href="optical/tonometers.html">Tonometers</a></li>
+                                        <li><a href="optical/loupes.html">Loupes/Ophthalmoscope</a></li>
+                                        <li><a href="optical/refraction.html">Refraction</a></li>
+                                    </ul>
+                                </div>
+
+                                <div class="mega-column">
+                                    <h4><a href="optical-instruments.html">Hospital Equipment / PPEs </a></h4>
+                                </div>
+
+                                <!-- Column 4: Ophthalmic Lenses & Eyewear -->
+                                <div class="mega-column">
+                                    <h4><a href="lenses-eyewear.html">Ophthalmic Lenses & Eyewear</a></h4>
+                                    <ul>
+                                        <li><a href="lenses/ophthalmic-lenses.html">Ophthalmic Lenses</a></li>
+                                        <li><a href="lenses/eyewear.html">Eyewear</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="branches.html" class="text-base font-medium text-gray-600 hover:text-[#164487] transition-colors">Branches</a>
+                    <a href="contact.html" class="text-base font-medium text-gray-600 hover:text-[#164487] transition-colors">Contact</a>
+                </nav>
+
+                <!-- Tablet Navigation -->
+                <nav class="hidden md:flex lg:hidden items-center gap-4">
+                    <a href="index.html" class="text-sm font-medium text-gray-600 hover:text-[#164487]"><i class="fas fa-home"></i></a>
+                    <a href="about.html" class="text-sm font-medium text-gray-600 hover:text-[#164487]"><i class="fas fa-info-circle"></i></a>
+                    <a href="#" class="text-sm font-medium text-[#164487]"><i class="fas fa-box"></i></a>
+                    <a href="branches.html" class="text-sm font-medium text-gray-600 hover:text-[#164487]"><i class="fas fa-map-marker-alt"></i></a>
+                    <a href="contact.html" class="text-sm font-medium text-gray-600 hover:text-[#164487]"><i class="fas fa-phone"></i></a>
+                </nav>
+
+                <!-- Mobile Menu + Dark Mode -->
+                <div class="md:hidden flex items-center gap-2">
+                    <button class="dark-mode-toggle-mobile" id="darkModeToggleMobile">
+                        <i class="fas fa-sun sun-icon"></i>
+                        <i class="fas fa-moon moon-icon"></i>
+                    </button>
+                    <button class="mobile-menu-btn" id="mobileMenuBtn">
+                        <i class="fas fa-bars text-xl" id="menuIcon"></i>
+                    </button>
+                </div>
+
+                <!-- Desktop Dark Mode Toggle -->
+                <button class="dark-mode-toggle hidden md:flex" id="darkModeToggle">
+                    <i class="fas fa-sun sun-icon"></i>
+                    <i class="fas fa-moon moon-icon"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div class="md:hidden hidden mobile-menu-bg" id="mobileMenu">
+            <nav class="flex flex-col py-3 px-4">
+                <a href="index.html" class="py-3 px-3 text-base font-medium text-gray-600 hover:text-[#164487] hover:bg-[#164487]/5 rounded-lg">Home</a>
+                <a href="about.html" class="py-3 px-3 text-base font-medium text-gray-600 hover:text-[#164487] hover:bg-[#164487]/5 rounded-lg">About</a>
+                <a href="partners.html" class="py-3 px-3 text-base font-medium text-gray-600 hover:text-[#164487] hover:bg-[#164487]/5 rounded-lg">Partners</a>
+                <a href="#" class="py-3 px-3 text-base font-medium text-[#164487] bg-[#164487]/10 rounded-lg mobile-products-trigger" id="mobileProductsTrigger">Products <i class="fas fa-chevron-down text-xs ml-1"></i></a>
+                <div class="mobile-mega-menu hidden pl-4 space-y-2" id="mobileMegaMenu">
+                    <div class="py-2">
+                        <a href="ophthalmology.html" class="font-semibold text-[#164487] text-sm mb-2 block">Ophthalmology Equipment</a>
+                        <div class="pl-3 space-y-1">
+                            <a href="ophthalmology/diagnostics.html" class="text-xs text-gray-500 font-medium block py-1">Diagnostics</a>
+                            <div class="pl-4 space-y-1 text-xs text-gray-500">
+                                <a href="ophthalmology/imaging.html" class="block py-1">Posterior/Anterior Imaging</a>
+                                <a href="ophthalmology/ultrasound.html" class="block py-1">Diagnostics Ultrasound</a>
+                                <a href="ophthalmology/slit-lamp.html" class="block py-1">Slit Lamp</a>
+                            </div>
+                            <a href="ophthalmology/lasers.html" class="text-xs text-gray-500 font-medium block py-1 mt-2">Lasers</a>
+                            <div class="pl-4 space-y-1 text-xs text-gray-500">
+                                <a href="ophthalmology/yag-lasers.html" class="block py-1">YAG/SLT Lasers</a>
+                                <a href="ophthalmology/retina-lasers.html" class="block py-1">Retina Lasers</a>
+                            </div>
+                            <a href="ophthalmology/surgery.html" class="text-xs text-gray-500 font-medium block py-1 mt-2">Surgery</a>
+                            <div class="pl-4 space-y-1 text-xs text-gray-500">
+                                <a href="ophthalmology/surgical-microscopes.html" class="block py-1">Surgical Microscopes</a>
+                                <a href="ophthalmology/surgical-equipment.html" class="block py-1">Surgical Equipment</a>
+                            </div>
+                        </div>
+                        <a href="ent.html" class="font-semibold text-[#164487] text-sm mt-3 mb-1 block">ENT Instruments</a>
+                        <div class="pl-3 space-y-1 text-xs text-gray-500">
+                            <a href="ent/pentax.html" class="block py-1">PENTAX</a>
+                            <a href="ent/chammed.html" class="block py-1">CHAMMED</a>
+                            <a href="ent/kaps.html" class="block py-1">KAPS</a>
+                            <a href="ent/ouman.html" class="block py-1">OUMAN</a>
+                        </div>
+                        <a href="optical.html" class="font-semibold text-[#164487] text-sm mt-3 mb-1 block">Optical Instruments</a>
+                        <div class="pl-3 space-y-1 text-xs text-gray-500">
+                            <a href="optical/autorefractors.html" class="block py-1">AutoRefractors</a>
+                            <a href="optical/slit-lamps.html" class="block py-1">Slit Lamps</a>
+                            <a href="optical/perimeters.html" class="block py-1">Perimeters</a>
+                            <a href="optical/tonometers.html" class="block py-1">Tonometers</a>
+                        </div>
+                        <a href="lenses-eyewear.html" class="font-semibold text-[#164487] text-sm mt-3 mb-1 block">Ophthalmic Lenses & Eyewear</a>
+                        <div class="pl-3 space-y-1 text-xs text-gray-500">
+                            <a href="lenses/ophthalmic-lenses.html" class="block py-1">Ophthalmic Lenses</a>
+                            <a href="lenses/eyewear.html" class="block py-1">Eyewear</a>
+                        </div>
+                    </div>
+                </div>
+                <a href="branches.html" class="py-3 px-3 text-base font-medium text-gray-600 hover:text-[#164487] hover:bg-[#164487]/5 rounded-lg">Branches</a>
+                <a href="contact.html" class="py-3 px-3 text-base font-medium text-gray-600 hover:text-[#164487] hover:bg-[#164487]/5 rounded-lg">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Floating Dark Mode Button (only on mobile) -->
+    <button class="dark-mode-toggle-fixed" id="darkModeToggleFixed">
+        <i class="fas fa-sun sun-icon"></i>
+        <i class="fas fa-moon moon-icon"></i>
+    </button>
+
+    <!-- HERO SECTION -->
+    <section class="relative pt-24 md:pt-32 pb-12 md:pb-20 bg-gradient-to-br from-blue-50 via-white to-cyan-50" id="heroSection">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="inline-block px-3 py-1 rounded-full bg-[#164487]/10 text-[#164487] text-xs font-semibold tracking-wide mb-4">
+                <i class="fas fa-ear-deaf me-1"></i> Precision ENT Solutions
+            </div>
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-gray-900 leading-tight">
+                Advanced <span class="text-[#164487]">ENT Equipment</span><br> for Modern Clinics
+            </h1>
+            <p class="mt-6 text-lg text-gray-600 max-w-2xl mx-auto">
+                Trusted diagnostic and surgical instruments — from renowned global brands. Engineered for accuracy, durability, and patient comfort.
+            </p>
+            <div class="mt-8 flex flex-wrap justify-center gap-4">
+                <a href="#products" class="bg-[#164487] hover:bg-[#0f3368] text-white px-6 py-3 rounded-xl font-semibold shadow-md transition flex items-center gap-2" id="exploreBtn">
+                    <i class="fas fa-grid"></i> Explore Products
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCTS SECTION -->
+    <section id="products" class="py-16 md:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-14">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900">Featured ENT Equipment</h2>
+                <div class="w-20 h-1 bg-[#164487] mx-auto mt-4 rounded-full"></div>
+                <p class="text-gray-500 max-w-xl mx-auto mt-4">Precision instruments designed for otolaryngology excellence.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- PENTAX -->
+                <div class="group bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 border border-gray-100 overflow-hidden">
+                    <div class="h-48 bg-gradient-to-br from-slate-50 to-blue-50 flex items-center justify-center overflow-hidden">
+                        <img src="assets/ent/pentax.webp" alt="PENTAX Endoscope" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" onerror="this.src='https://via.placeholder.com/300x200/164487/ffffff?text=PENTAX'">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800">PENTAX</h3>
+                        <p class="text-gray-500 text-sm mt-1">High-definition video endoscopes & flexible rhino-laryngoscopes.</p>
+                        <div class="mt-5">
+                            <a href="ent/pentax.html" class="inline-flex items-center text-[#164487] font-semibold text-sm gap-1 hover:gap-2 transition">Learn More <i class="fas fa-arrow-right text-sm"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CHAMMED -->
+                <div class="group bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 border border-gray-100 overflow-hidden">
+                    <div class="h-48 bg-gradient-to-br from-slate-50 to-cyan-50 flex items-center justify-center overflow-hidden">
+                        <img src="assets/ent/chammed.webp" alt="CHAMMED Workstation" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" onerror="this.src='https://via.placeholder.com/300x200/0891b2/ffffff?text=CHAMMED'">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800">CHAMMED</h3>
+                        <p class="text-gray-500 text-sm mt-1">Medical-grade treatment units, ENT diagnostic workstations & microscopes.</p>
+                        <div class="mt-5">
+                            <a href="ent/chammed.html" class="inline-flex items-center text-[#164487] font-semibold text-sm gap-1 hover:gap-2 transition">Learn More <i class="fas fa-arrow-right text-sm"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- KAPS -->
+                <div class="group bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 border border-gray-100 overflow-hidden">
+                    <div class="h-48 bg-gradient-to-br from-slate-50 to-gray-100 flex items-center justify-center overflow-hidden">
+                        <img src="assets/ent/kaps.webp" alt="KAPS Surgical Instruments" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" onerror="this.src='https://via.placeholder.com/300x200/6b7280/ffffff?text=KAPS'">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800">KAPS</h3>
+                        <p class="text-gray-500 text-sm mt-1">Surgical micro-instruments, suction coagulators, and ENT procedure packs.</p>
+                        <div class="mt-5">
+                            <a href="#" class="download-btn inline-flex items-center bg-[#164487]/10 hover:bg-[#164487]/20 text-[#164487] px-4 py-2 rounded-lg text-sm font-medium gap-2 transition"><i class="fas fa-download"></i> Download Brochure</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- OUMAN -->
+                <div class="group bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 border border-gray-100 overflow-hidden">
+                    <div class="h-48 bg-gradient-to-br from-slate-50 to-indigo-50 flex items-center justify-center overflow-hidden">
+                        <img src="assets/ent/ouman.webp" alt="OUMAN Diagnostic Devices" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" onerror="this.src='https://via.placeholder.com/300x200/4f46e5/ffffff?text=OUMAN'">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800">OUMAN</h3>
+                        <p class="text-gray-500 text-sm mt-1">Cutting-edge ENT diagnostic devices, endoscopy cameras & digital workstations.</p>
+                        <div class="mt-5">
+                            <a href="#" class="download-btn inline-flex items-center bg-[#164487]/10 hover:bg-[#164487]/20 text-[#164487] px-4 py-2 rounded-lg text-sm font-medium gap-2 transition"><i class="fas fa-download"></i> Download Brochure</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Support Message -->
+            <div class="mt-20 text-center bg-gray-50 rounded-2xl p-6 md:p-8 border border-gray-200">
+                <i class="fas fa-shield-alt text-3xl text-[#164487]"></i>
+                <h3 class="text-xl font-semibold text-gray-800 mt-2">Globally Sourced, Locally Supported</h3>
+                <p class="text-gray-500 max-w-2xl mx-auto mt-1">All ENT products are ISO & CE certified. MTC provides full technical support and training across Philippines.</p>
+                <div class="mt-4 flex flex-wrap justify-center gap-4 text-sm">
+                    <span class="bg-white px-4 py-1 rounded-full shadow-sm"><i class="fas fa-check-circle text-[#164487] me-1"></i> Warranty included</span>
+                    <span class="bg-white px-4 py-1 rounded-full shadow-sm"><i class="fas fa-truck"></i> Nationwide delivery</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <a href="index.html" class="flex items-center gap-2 mb-4">
+                        <img src="assets/logo/MTC LOGO.webp" alt="MTC Logo" class="h-10 w-auto object-contain" onerror="this.style.display='none'">
+                        <span class="font-bold text-lg text-white">Maria Theresa Commercial Inc.</span>
+                    </a>
+                    <p class="text-sm text-white/80 leading-relaxed">
+                        Your Partner for Better Healthcare. Serving medical professionals since 1969 with quality ENT and medical equipment.
+                    </p>
+                    <div class="flex gap-4 mt-4">
+                        <a href="#" class="text-[#87ADD0] hover:text-white transition"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-[#87ADD0] hover:text-white transition"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="text-[#87ADD0] hover:text-white transition"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h6 class="text-white font-semibold mb-4">Quick Links</h6>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="index.html" class="text-white/70 hover:text-white transition">Home</a></li>
+                        <li><a href="about.html" class="text-white/70 hover:text-white transition">About Us</a></li>
+                        <li><a href="partners.html" class="text-white/70 hover:text-white transition">Partners</a></li>
+                        <li><a href="products.html" class="text-white/70 hover:text-white transition">Products</a></li>
+                        <li><a href="branches.html" class="text-white/70 hover:text-white transition">Branches</a></li>
+                        <li><a href="contact.html" class="text-white/70 hover:text-white transition">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h6 class="text-white font-semibold mb-4">Products</h6>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="ophthalmology.html" class="text-white/70 hover:text-white transition">Ophthalmology</a></li>
+                        <li><a href="optical.html" class="text-white/70 hover:text-white transition">Optical Instruments</a></li>
+                        <li><a href="ent.html" class="text-white/70 hover:text-white transition">ENT Equipment</a></li>
+                        <li><a href="#" class="text-white/70 hover:text-white transition">Hospital Supplies</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h6 class="text-white font-semibold mb-4">Contact Us</h6>
+                    <ul class="space-y-2 text-sm text-white/70">
+                        <li class="flex items-center gap-2"><i class="fas fa-phone text-[#87ADD0]"></i> (02) 8123 4567</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-envelope text-[#87ADD0]"></i> info@mtcph.com</li>
+                        <li class="flex items-start gap-2"><i class="fas fa-map-marker-alt text-[#87ADD0] mt-1"></i> <span>OHI Bldg., 179 Yakal St., Makati City</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <hr class="border-gray-700 my-8">
+
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-sm text-gray-500">
+                    &copy; 2026 Maria Theresa Commercial, Inc. All rights reserved.
+                </p>
+                <p class="text-xs text-gray-600">
+                    Developed by OJT Students | Pateros Technological College
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Complete JavaScript for Dark Mode, Mobile Menu, Mega Menu, etc.
+        document.addEventListener('DOMContentLoaded', function() {
+
+            // ================= DARK MODE TOGGLE =================
+            const darkModeToggle = document.getElementById('darkModeToggle');
+            const darkModeToggleMobile = document.getElementById('darkModeToggleMobile');
+            const darkModeToggleFixed = document.getElementById('darkModeToggleFixed');
+            const body = document.body;
+
+            function updateIcons(isDark) {
+                const allSunIcons = document.querySelectorAll('.sun-icon');
+                const allMoonIcons = document.querySelectorAll('.moon-icon');
+
+                allSunIcons.forEach(icon => {
+                    icon.style.display = isDark ? 'none' : 'block';
+                });
+
+                allMoonIcons.forEach(icon => {
+                    icon.style.display = isDark ? 'block' : 'none';
+                });
+            }
+
+            const savedDarkMode = localStorage.getItem('darkMode');
+
+            if (savedDarkMode === 'true') {
+                body.classList.add('dark-mode');
+                updateIcons(true);
+            } else if (savedDarkMode === 'false') {
+                body.classList.remove('dark-mode');
+                updateIcons(false);
+            } else {
+                if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                    body.classList.add('dark-mode');
+                    updateIcons(true);
+                } else {
+                    updateIcons(false);
+                }
+            }
+
+            function toggleDarkMode() {
+                body.classList.toggle('dark-mode');
+                const isDark = body.classList.contains('dark-mode');
+                localStorage.setItem('darkMode', isDark);
+                updateIcons(isDark);
+                console.log('Dark mode toggled:', isDark ? 'ON' : 'OFF');
+            }
+
+            if (darkModeToggle) darkModeToggle.addEventListener('click', toggleDarkMode);
+            if (darkModeToggleMobile) darkModeToggleMobile.addEventListener('click', toggleDarkMode);
+            if (darkModeToggleFixed) darkModeToggleFixed.addEventListener('click', toggleDarkMode);
+
+            // ================= MOBILE MENU TOGGLE =================
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const menuIcon = document.getElementById('menuIcon');
+
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    mobileMenu.classList.toggle('hidden');
+
+                    if (menuIcon) {
+                        if (mobileMenu.classList.contains('hidden')) {
+                            menuIcon.classList.remove('fa-times');
+                            menuIcon.classList.add('fa-bars');
+                        } else {
+                            menuIcon.classList.remove('fa-bars');
+                            menuIcon.classList.add('fa-times');
+                        }
+                    }
+                });
+
+                const mobileLinks = mobileMenu.querySelectorAll('a:not(.mobile-products-trigger)');
+                mobileLinks.forEach(link => {
+                    link.addEventListener('click', function() {
+                        mobileMenu.classList.add('hidden');
+                        if (menuIcon) {
+                            menuIcon.classList.remove('fa-times');
+                            menuIcon.classList.add('fa-bars');
+                        }
+                    });
+                });
+            }
+
+            // Mobile Mega Menu Toggle
+            const mobileProductsTrigger = document.getElementById('mobileProductsTrigger');
+            const mobileMegaMenu = document.getElementById('mobileMegaMenu');
+            if (mobileProductsTrigger && mobileMegaMenu) {
+                mobileProductsTrigger.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    mobileMegaMenu.classList.toggle('hidden');
+                    const icon = this.querySelector('i');
+                    if (icon) {
+                        if (mobileMegaMenu.classList.contains('hidden')) {
+                            icon.classList.remove('fa-chevron-up');
+                            icon.classList.add('fa-chevron-down');
+                        } else {
+                            icon.classList.remove('fa-chevron-down');
+                            icon.classList.add('fa-chevron-up');
+                        }
+                    }
+                });
+            }
+
+            // Close mobile menu when clicking outside
+            document.addEventListener('click', function(event) {
+                if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+                    const isClickInsideMenu = mobileMenu.contains(event.target);
+                    const isClickOnButton = mobileMenuBtn && mobileMenuBtn.contains(event.target);
+
+                    if (!isClickInsideMenu && !isClickOnButton) {
+                        mobileMenu.classList.add('hidden');
+                        if (menuIcon) {
+                            menuIcon.classList.remove('fa-times');
+                            menuIcon.classList.add('fa-bars');
+                        }
+                    }
+                }
+            });
+
+            // ================= MEGA MENU RESPONSIVE =================
+            const productsDropdown = document.querySelector('.products-dropdown');
+            if (window.innerWidth <= 1024 && productsDropdown) {
+                const productsLink = productsDropdown.querySelector('.products-trigger');
+                if (productsLink) {
+                    productsLink.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        productsDropdown.classList.toggle('active');
+                    });
+                }
+            }
+
+            const flyoutItems = document.querySelectorAll('.has-flyout');
+            if (window.innerWidth <= 1024) {
+                flyoutItems.forEach(item => {
+                    const link = item.querySelector('> a');
+                    if (link) {
+                        link.addEventListener('click', function(e) {
+                            e.preventDefault();
+                            item.classList.toggle('active');
+                        });
+                    }
+                });
+            }
+
+            // Handle window resize
+            window.addEventListener('resize', function() {
+                const isMobile = window.innerWidth <= 1024;
+                const productsDropdownEl = document.querySelector('.products-dropdown');
+                const flyoutItemsEl = document.querySelectorAll('.has-flyout');
+
+                if (isMobile && productsDropdownEl) {
+                    const productsLink = productsDropdownEl.querySelector('.products-trigger');
+                    if (productsLink) {
+                        productsLink.removeEventListener('click', function() {});
+                        productsLink.addEventListener('click', function(e) {
+                            e.preventDefault();
+                            productsDropdownEl.classList.toggle('active');
+                        });
+                    }
+
+                    flyoutItemsEl.forEach(item => {
+                        const link = item.querySelector('> a');
+                        if (link) {
+                            link.removeEventListener('click', function() {});
+                            link.addEventListener('click', function(e) {
+                                e.preventDefault();
+                                item.classList.toggle('active');
+                            });
+                        }
+                    });
+                }
+            });
+
+            // ================= SMOOTH SCROLL =================
+            const exploreBtn = document.getElementById('exploreBtn');
+            if (exploreBtn) {
+                exploreBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = document.getElementById('products');
+                    if (target) {
+                        const headerOffset = 80;
+                        const elementPosition = target.getBoundingClientRect().top;
+                        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+                        window.scrollTo({
+                            top: offsetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            }
+
+            // ================= BROCHURE DOWNLOAD =================
+            const downloadBtns = document.querySelectorAll('.download-btn');
+            downloadBtns.forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const productCard = this.closest('.group');
+                    let productName = 'ENT Equipment';
+                    if (productCard) {
+                        const titleElement = productCard.querySelector('h3');
+                        if (titleElement) productName = titleElement.innerText;
+                    }
+                    console.log(`📄 Brochure download requested for: ${productName}`);
+                    showNotification(`Downloading ${productName} brochure...`);
+                });
+            });
+
+            function showNotification(message) {
+                const notification = document.createElement('div');
+                notification.className = 'fixed bottom-6 right-6 z-50 px-5 py-3 rounded-xl shadow-lg text-sm font-medium transition-all duration-300';
+                notification.style.background = '#164487';
+                notification.style.color = 'white';
+                notification.style.zIndex = '9999';
+                notification.innerHTML = `<i class="fas fa-download mr-2"></i>${message}`;
+                document.body.appendChild(notification);
+                setTimeout(() => {
+                    notification.style.opacity = '0';
+                    notification.style.transform = 'translateY(10px)';
+                    setTimeout(() => {
+                        if (notification.parentNode) notification.parentNode.removeChild(notification);
+                    }, 300);
+                }, 3000);
+            }
+
+            function ensureCorrectIcons() {
+                const isDark = body.classList.contains('dark-mode');
+                updateIcons(isDark);
+            }
+            ensureCorrectIcons();
+
+            let resizeTimer;
+            window.addEventListener('resize', function() {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(function() {
+                    if (window.innerWidth >= 768 && mobileMenu && !mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                        if (menuIcon) {
+                            menuIcon.classList.remove('fa-times');
+                            menuIcon.classList.add('fa-bars');
+                        }
+                    }
+                }, 250);
+            });
+
+            console.log('✅ ENT Equipment page loaded - Dark mode ready!');
+            console.log('✅ Mega menu dropdown integrated with clickable links!');
+        });
+    </script>
+</body>
+
+</html>

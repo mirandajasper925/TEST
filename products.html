@@ -1,0 +1,2854 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Products – Maria Theresa Commercial Inc.</title> 
+    <link rel="icon" type="image/x-icon" href="assets/MTC LOGO.ico">
+<!-- Critical dark mode CSS - MUST be before any external resources -->
+    <style id="dark-mode-critical">
+        html.dark-mode, html.dark-mode body { background: #0f172a !important; color: #e2e8f0 !important; margin: 0 !important; padding: 0 !important; }
+        html.dark-mode header { background: rgba(30,41,59,0.95) !important; }
+        html.dark-mode .bg-white { background: #1e293b !important; }
+        html.dark-mode .bg-gray-50, html.dark-mode .bg-gray-100, html.dark-mode .bg-slate-50, html.dark-mode .bg-slate-100 { background: #0f172a !important; }
+        html.dark-mode .dark-mode-toggle, html.dark-mode .dark-mode-toggle-mobile { background: #334155 !important; border-color: #475569 !important; }
+        html.dark-mode .mobile-menu-bg, html.dark-mode #mobileMenu, html.dark-mode #tabletMenu { background: #1e293b !important; }
+        html.dark-mode .page-loader { background: rgba(15,23,42,0.95) !important; }
+    </style>
+    <!-- Dark mode pre-load -->
+    <script>
+        if (localStorage.getItem('darkMode') === 'true') {
+            document.documentElement.classList.add('dark-mode');
+            document.body.classList.add('dark-mode');
+        }
+    </script>
+
+    <!-- Tailwind CSS v3 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Bootstrap 5 CSS + Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#164487',
+                        'mtc-blue': '#164487',
+                        'mtc-light': '#e8eef5',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html { scroll-behavior: smooth; }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #f5f7fb;
+            overflow-x: hidden;
+            font-family: 'Inter', system-ui, sans-serif;
+        }
+        /* Smooth Page Transition Animation for Mobile/Tablet */
+        @media (max-width: 1024px) {
+            body {
+                animation: pageFadeIn 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+            }
+            @keyframes pageFadeIn {
+                from { opacity: 0; }
+                to { opacity: 1; }
+            }
+            body > main {
+                animation: pageSlideUp 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.1s both;
+            }
+            @keyframes pageSlideUp {
+                from { opacity: 0; transform: translateY(20px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+        }
+        
+        /* Smooth Dark Mode Transitions - only when dark mode is active */
+        body.dark-mode,
+        body.dark-mode main,
+        body.dark-mode header,
+        body.dark-mode footer,
+        body.dark-mode section,
+        body.dark-mode nav,
+        body.dark-mode div {
+            transition: none !important;
+        }
+        
+        body.dark-mode {
+            background: #0f172a !important;
+            color: #e2e8f0 !important;
+        }
+        
+        body.dark-mode .product-desc {
+            color: #cbd5e1 !important;
+        }
+        
+        body.dark-mode .product-name {
+            color: #f1f5f9 !important;
+        }
+        
+        body.dark-mode .section-sub {
+            color: #94a3b8 !important;
+        }
+        
+        body.dark-mode .hero-section p {
+            color: #cbd5e1 !important;
+        }
+        
+        body.dark-mode .modal-desc {
+            color: #cbd5e1 !important;
+        }
+        
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #e2e8f0;
+            border-radius: 10px;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        
+        body.dark-mode ::-webkit-scrollbar-track {
+            background: #1e293b;
+        }
+        
+        body.dark-mode ::-webkit-scrollbar-thumb {
+            background: #164487;
+        }
+        
+        .app-wrapper {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        
+        .main-layout {
+            display: flex;
+            flex: 1;
+            width: 100%;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 1.5rem 1rem 3rem 1rem;
+            min-width: 0;
+            width: 100%;
+            max-width: 80rem;
+            margin: 0 auto;
+        }
+
+        @media (min-width: 640px) {
+            .main-content {
+                padding-left: 1.5rem;
+                padding-right: 1.5rem;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .main-content {
+                padding-left: 2rem;
+                padding-right: 2rem;
+            }
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, rgba(22, 68, 135, 0.05) 0%, rgba(22, 68, 135, 0.02) 100%);
+            border-radius: 24px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        body.dark-mode .hero-section {
+            background: linear-gradient(135deg, rgba(22, 68, 135, 0.1) 0%, rgba(22, 68, 135, 0.05) 100%);
+        }
+        
+        .content-section {
+            margin-bottom: 3rem;
+            scroll-margin-top: 90px;
+        }
+        
+        .section-header {
+            margin-bottom: 1.25rem;
+        }
+        
+        .section-label {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #164487;
+            margin-bottom: 0.5rem;
+        }
+        
+        body.dark-mode .section-label {
+            color: #60a5fa;
+        }
+        
+        .section-title-main {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+        
+        .section-sub {
+            color: #64748b;
+            font-size: 0.85rem;
+        }
+        
+        .filter-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 1rem 0 0.5rem 0;
+            padding-bottom: 0.5rem;
+        }
+        
+        .filter-tab {
+            padding: 0.5rem 1.2rem;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+        }
+        
+        body.dark-mode .filter-tab {
+            background: #1e293b;
+            border-color: #334155;
+            color: #cbd5e1;
+        }
+        
+        .filter-tab:hover {
+            background: #36476a;
+            color: white;
+            border-color: #36476a;
+            transform: translateY(-2px);
+        }
+
+        body.dark-mode .filter-tab:hover {
+            background: #36476a;
+            border-color: #36476a;
+            color: white;
+        }
+
+        .filter-tab.active {
+            background: #0f3468;
+            color: white;
+            border-color: #0f3468;
+        }
+
+        body.dark-mode .filter-tab.active {
+            background: #0f3468;
+            border-color: #0f3468;
+            color: white;
+        }
+        
+        .sub-filter-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 0.5rem 0 1rem 0;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        body.dark-mode .sub-filter-tabs {
+            border-bottom-color: #1f2937;
+        }
+        
+        .sub-filter-tab {
+            padding: 0.4rem 1rem;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+            white-space: nowrap;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+        }
+        
+        body.dark-mode .sub-filter-tab {
+            background: #1e293b;
+            border-color: #334155;
+            color: #cbd5e1;
+        }
+        
+        .sub-filter-tab:hover {
+            background: #36476a;
+            color: white;
+            border-color: #36476a;
+            transform: translateY(-2px);
+        }
+
+        body.dark-mode .sub-filter-tab:hover {
+            background: #36476a;
+            border-color: #36476a;
+            color: white;
+        }
+
+        .sub-filter-tab.active {
+            background: #0f3468;
+            color: white;
+            border-color: #0f3468;
+        }
+
+        body.dark-mode .sub-filter-tab.active {
+            background: #0f3468;
+            border-color: #0f3468;
+        }
+        
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        body.dark-mode .product-card {
+            background: #1f2937;
+            border-color: #374151;
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            border-color: #164487;
+            box-shadow: 0 16px 32px rgba(22, 68, 135, 0.12);
+        }
+
+        body.dark-mode .product-card:hover {
+            border-color: #3b82f6;
+            box-shadow: 0 16px 32px rgba(59, 130, 246, 0.2);
+        }
+
+        .product-img {
+            height: 200px;
+            background: #f1f5f9;
+            position: relative;
+        }
+
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 0.75rem;
+            left: 0.75rem;
+            padding: 0.35rem 1rem;
+            background: #164487;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: white;
+        }
+
+        body.dark-mode .product-badge {
+            background: #3b82f6;
+        }
+
+        .product-body {
+            padding: 1.5rem;
+        }
+
+        .product-brand {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #164487;
+            letter-spacing: 0.5px;
+        }
+
+        body.dark-mode .product-brand {
+            color: #60a5fa;
+        }
+
+        .product-name {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin: 0.6rem 0 0.5rem;
+            color: #1e293b;
+            line-height: 1.3;
+        }
+
+        body.dark-mode .product-name {
+            color: #f1f5f9;
+        }
+
+        .product-link {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #164487;
+            text-decoration: none;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .product-link:hover {
+            color: #0f3468;
+        }
+
+        body.dark-mode .product-link {
+            color: #60a5fa;
+        }
+
+        body.dark-mode .product-link:hover {
+            color: #93c5fd;
+        }
+        
+        .lens-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        body.dark-mode .lens-card {
+            background: #111827;
+            border-color: #1f2937;
+        }
+        
+        .lens-card:hover {
+            transform: translateY(-4px);
+            border-color: #164487;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+        }
+        
+        body.dark-mode .lens-card:hover {
+            border-color: #2563eb;
+        }
+        
+        .lens-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+        
+        .lens-card .lens-body {
+            padding: 1.2rem;
+        }
+        
+        .lens-card h3 {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: #1e293b;
+        }
+        
+        body.dark-mode .lens-card h3 {
+            color: #f1f5f9;
+        }
+        
+        .lens-card .lens-link {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #164487;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        
+        body.dark-mode .lens-card .lens-link {
+            color: #60a5fa;
+        }
+        
+        .feature-lenses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .lenses-special-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s;
+            margin-bottom: 1.5rem;
+            cursor: pointer;
+        }
+        
+        body.dark-mode .lenses-special-card {
+            background: #111827;
+            border-color: #1f2937;
+        }
+        
+        .lenses-special-card:hover {
+            transform: translateY(-4px);
+            border-color: #164487;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        body.dark-mode .lenses-special-card:hover {
+            border-color: #3b82f6;
+            box-shadow: 0 10px 20px rgba(59, 130, 246, 0.2);
+        }
+        
+        .lenses-media {
+            display: flex;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: #f8fafc;
+            flex-wrap: wrap;
+        }
+
+        body.dark-mode .lenses-media {
+            background: #0f172a;
+        }
+
+        .lenses-photo {
+            flex: 1;
+            min-width: 200px;
+            border-radius: 12px;
+            overflow: hidden;
+            height: 200px;
+        }
+
+        .lenses-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .lenses-video {
+            flex: 1;
+            min-width: 200px;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #1a1a2e;
+        }
+
+        .lenses-video iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        .lenses-details {
+            padding: 1.5rem;
+        }
+        
+        .lenses-details h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #1e293b;
+        }
+        
+        body.dark-mode .lenses-details h3 {
+            color: #f1f5f9;
+        }
+        
+        .lenses-details .brand {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #164487;
+            margin-bottom: 0.75rem;
+        }
+        
+        body.dark-mode .lenses-details .brand {
+            color: #60a5fa;
+        }
+        
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.25s ease;
+            padding: 1rem;
+        }
+        
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .modal-box {
+            background: #ffffff;
+            border-radius: 32px;
+            max-width: 1000px;
+            width: 90%;
+            min-height: 550px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.3);
+            animation: modalFadeIn 0.3s ease;
+        }
+        
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        body.dark-mode .modal-box {
+            background: #1e293b;
+            border: 1px solid #334155;
+        }
+        
+        .modal-container {
+            display: flex;
+            flex-direction: row;
+            min-height: 560px;
+        }
+        
+        .modal-image-section {
+            width: 45%;
+            background: #ffffff;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        body.dark-mode .modal-image-section {
+            background: #ffffff;
+        }
+        
+.modal-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 8px;
+            transition: opacity 0.3s ease;
+        }
+        
+        .modal-video {
+            width: 100%;
+            height: 100%;
+            display: none;
+        }
+        
+        .modal-video iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        .modal-content-section {
+            width: 55%;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-align: justify;
+        }
+
+        .modal-brand {
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #164487;
+            margin-bottom: 0.5rem;
+            text-align: left;
+        }
+
+        body.dark-mode .modal-brand {
+            color: #60a5fa;
+        }
+
+        .modal-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.3;
+            color: #1e293b;
+            text-align: left;
+        }
+
+        body.dark-mode .modal-title {
+            color: #f1f5f9;
+        }
+
+        .modal-desc {
+            font-size: 1rem;
+            color: #475569;
+            line-height: 1.7;
+            margin-bottom: 1.75rem;
+            overflow-y: auto;
+            max-height: 300px;
+            text-align: justify;
+        }
+
+        body.dark-mode .modal-desc {
+            color: #cbd5ea;
+        }
+        
+        .btn-download {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #164487;
+            color: white;
+            padding: 0.875rem 1.75rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: fit-content;
+        }
+        
+        .btn-download:hover {
+            background: #0f3468;
+            transform: translateY(-2px);
+        }
+        
+        body.dark-mode .btn-download {
+            background: #2563eb;
+        }
+        
+        body.dark-mode .btn-download:hover {
+            background: #0f3468;
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 40px;
+            height: 40px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.25rem;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.2s;
+        }
+        
+        .modal-close:hover {
+            background: rgba(0, 0, 0, 0.7);
+            transform: scale(1.05);
+        }
+        
+        .dark-mode-toggle,
+        .dark-mode-toggle-mobile {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s ease;
+            z-index: 60;
+            position: relative;
+        }
+
+        .dark-mode-toggle:hover,
+        .dark-mode-toggle-mobile:hover {
+            background: #e2e8f0;
+            transform: scale(1.05);
+        }
+
+        .dark-mode-toggle i,
+        .dark-mode-toggle-mobile i {
+            font-size: 1.1rem;
+            transition: transform 0.3s ease;
+        }
+
+        @media (max-width: 1024px) {
+            .dark-mode-toggle-mobile i {
+font-size: 1rem;
+            }
+        }
+
+        .dark-mode-toggle:hover i,
+        .dark-mode-toggle-mobile:hover i {
+            transform: rotate(15deg);
+        }
+
+        .sun-icon {
+            display: block;
+            color: #f59e0b;
+        }
+
+        .moon-icon {
+            display: none;
+            color: #fbbf24;
+        }
+
+        body.dark-mode .sun-icon {
+            display: none;
+        }
+
+        body.dark-mode .moon-icon {
+            display: block;
+        }
+
+        body.dark-mode .dark-mode-toggle,
+        body.dark-mode .dark-mode-toggle-mobile {
+            background: #334155;
+            border-color: #475569;
+        }
+
+        body.dark-mode .dark-mode-toggle:hover,
+        body.dark-mode .dark-mode-toggle-mobile:hover {
+            background: #475569;
+        }
+        
+        body.dark-mode header {
+            background: rgba(30, 41, 59, 0.95) !important;
+            border-bottom-color: #334155 !important;
+            transition: none !important;
+        }
+        body.dark-mode header a,
+        body.dark-mode header nav a,
+        body.dark-mode .products-dropdown > a {
+            color: #cbd5e1 !important;
+        }
+        body.dark-mode header a:hover,
+        body.dark-mode header nav a:hover,
+        body.dark-mode .products-dropdown > a:hover {
+            color: #87ADD0 !important;
+        }
+        body.dark-mode header .text-gray-600 {
+            color: #cbd5e1 !important;
+        }
+        body.dark-mode header .text-gray-500 {
+            color: #94a3b8 !important;
+        }
+        body.dark-mode header .text-gray-800 {
+            color: #f1f5f9 !important;
+        }
+        body.dark-mode header .fa-chevron-down,
+        body.dark-mode header .fa-chevron-up,
+        body.dark-mode #mobileProductsTrigger .fa-chevron-down,
+        body.dark-mode #tabletProductsTrigger .fa-chevron-down {
+            color: #94a3b8 !important;
+        }
+
+        body.dark-mode .text-gray-800 {
+            color: #e2e8f0 !important;
+        }
+
+
+        body.dark-mode header .text-gray-600 {
+            color: #cbd5e1 !important;
+        }
+        .footer {
+            background: #0a1a2f;
+            color: #cbd5e1;
+            padding: 4rem 0 2rem 0;
+        }
+        
+        /* Footer Dark Mode */
+        body.dark-mode .footer {
+            background: #020617 !important;
+        }
+        body.dark-mode .footer h6 {
+            color: #ffffff !important;
+        }
+        body.dark-mode .footer a {
+            color: #94a3b8 !important;
+        }
+        body.dark-mode .footer a:hover {
+            color: #87ADD0 !important;
+        }
+        body.dark-mode .footer p,
+        body.dark-mode .footer span,
+        body.dark-mode .footer li {
+            color: #ffffff !important;
+        }
+        body.dark-mode .footer hr {
+            border-color: #334155 !important;
+        }
+        body.dark-mode .footer .border-white\/10 {
+            border-color: rgba(255, 255, 255, 0.1) !important;
+        }
+        
+        /* Mega Menu Styles - Fixed Dark Mode */
+        .products-dropdown {
+            position: static;
+        }
+        
+        .products-trigger {
+            text-decoration: none;
+            color: #1f2937 !important;
+            font-weight: 600;
+            padding-bottom: 4px;
+            border-bottom: 2px solid #164487;
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+        
+        body.dark-mode .products-trigger {
+            color: #cbd5e1 !important;
+            border-bottom-color: #60a5fa;
+        }
+        
+        .products-trigger:hover {
+            color: #164487 !important;
+        }
+        
+        body.dark-mode .products-trigger:hover {
+            color: #87ADD0 !important;
+        }
+        
+        .mega-menu-wrapper {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: #ffffff;
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.12), 0 4px 12px rgba(0, 0, 0, 0.05);
+            padding: 2rem 2rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.25s ease;
+            z-index: 1000;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            border-radius: 0;
+        }
+        
+        body.dark-mode .mega-menu-wrapper {
+            background: #1e293b !important;
+            border-top-color: #334155 !important;
+            border-bottom-color: #334155 !important;
+        }
+        
+        .products-dropdown:hover .mega-menu-wrapper,
+        .products-dropdown.active .mega-menu-wrapper,
+        .mega-menu-wrapper:hover {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .mega-grid {
+            display: flex;
+            gap: 2.5rem;
+            justify-content: center;
+            max-width: 1280px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+        }
+        
+        .mega-column {
+            min-width: 190px;
+        }
+        
+        .mega-column h4 {
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 1.2rem;
+            color: #1a2c3e;
+            letter-spacing: -0.2px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .mega-column h4::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 30px;
+            height: 2px;
+            background: #2c7da0;
+            border-radius: 2px;
+        }
+        
+.mega-column h4 a {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #1a2c3e;
+            text-decoration: none;
+        }
+
+        body.dark-mode .mega-column h4,
+        body.dark-mode .mega-column h4 a {
+            color: #e2e8f0 !important;
+        }
+
+        body.dark-mode .mega-column h4::after {
+            background: #60a5fa !important;
+        }
+
+        body.dark-mode .mega-column h4 a:hover {
+            color: #60a5fa !important;
+        }
+        
+        .mega-column ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .mega-column ul li {
+            margin-bottom: 0.7rem;
+            position: relative;
+        }
+        
+.mega-column ul li a {
+            font-size: 0.85rem;
+            color: #4a5568;
+            text-decoration: none;
+            transition: all 0.2s;
+            white-space: nowrap;
+            display: block;
+            padding: 4px 0;
+            font-weight: 450;
+            cursor: pointer;
+        }
+
+        .mega-column ul li a:hover {
+            color: #2c7da0;
+            transform: translateX(4px);
+        }
+
+        body.dark-mode .mega-column ul li a {
+            color: #94a3b8 !important;
+        }
+
+        body.dark-mode .mega-column ul li a:hover {
+            color: #2c7da0 !important;
+            background: transparent;
+        }
+        
+        .has-flyout {
+            position: relative;
+        }
+        
+.flyout-panel {
+            position: absolute;
+            top: -12px;
+            left: 100%;
+            margin-left: 12px;
+            background: rgba(255,255,255,0.98);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1);
+            padding: 0.9rem 1.2rem;
+            min-width: 210px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.2s cubic-bezier(0.2,0.9,0.4,1.1);
+            transform: translateX(-6px);
+            z-index: 1002;
+            border: 1px solid rgba(44,125,160,0.15);
+        }
+
+        body.dark-mode .flyout-panel {
+            background: #1e293b !important;
+            border-color: #334155 !important;
+        }
+
+        .has-flyout:hover .flyout-panel,
+        .has-flyout.active .flyout-panel {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(0);
+        }
+
+        .flyout-panel ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .flyout-panel ul li {
+            margin-bottom: 0.6rem;
+        }
+
+        .flyout-panel ul li:last-child {
+            margin-bottom: 0;
+        }
+
+        .flyout-panel ul li a {
+            font-size: 0.8rem;
+            color: #2d3748;
+            text-decoration: none;
+            display: block;
+            padding: 6px 10px;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .flyout-panel ul li a:hover {
+            background: rgba(44,125,160,0.08);
+            color: #2c7da0;
+            transform: translateX(3px);
+        }
+
+        body.dark-mode .flyout-panel ul li a {
+            color: #94a3b8 !important;
+        }
+
+        body.dark-mode .flyout-panel ul li a:hover {
+            background: rgba(44,125,160,0.08);
+            color: #2c7da0 !important;
+        }
+
+        /* Responsive Styles */
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .product-grid,
+            .feature-lenses-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .product-img {
+                height: 140px;
+            }
+        }
+        
+        @media (max-width: 1023px) {
+            .main-content {
+                padding: 1rem;
+            }
+            .hero-section {
+                padding: 1.25rem;
+            }
+            .hero-section h1 {
+                font-size: 1.75rem;
+            }
+            .product-grid,
+            .feature-lenses-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+            .lens-card img {
+                height: 140px;
+            }
+            .lens-card .lens-body {
+                padding: 1rem;
+            }
+            .lens-card h3 {
+                font-size: 1rem;
+            }
+            .modal-box {
+                min-height: auto;
+                max-height: none;
+            }
+            .modal-container {
+                flex-direction: column;
+                min-height: auto;
+                max-height: none;
+                overflow-y: visible;
+            }
+            .modal-image-section {
+                width: 100%;
+                height: 180px;
+                flex-shrink: 0;
+            }
+            .modal-content-section {
+                width: 100%;
+                padding: 0.875rem;
+                overflow-y: auto;
+                max-height: 420px;
+            }
+            .modal-title {
+                font-size: 1.1rem;
+                margin-bottom: 0.4rem;
+            }
+            .modal-desc {
+                max-height: none;
+                font-size: 0.85rem;
+            }
+            .btn-download {
+                padding: 0.6rem 1.2rem;
+                font-size: 0.8rem;
+            }
+            .lenses-media {
+                flex-direction: column;
+            }
+            .lenses-photo,
+            .lenses-video {
+                min-width: auto;
+                width: 100%;
+            }
+            .filter-tabs,
+            .sub-filter-tabs {
+                flex-wrap: wrap;
+                overflow-x: visible;
+                gap: 0.4rem;
+            }
+            .filter-tab,
+            .sub-filter-tab {
+                white-space: normal;
+                text-align: center;
+                font-size: 0.7rem;
+                padding: 0.4rem 0.8rem;
+            }
+            .products-dropdown {
+                position: static;
+            }
+            .mega-menu-wrapper {
+                position: static;
+                flex-direction: column;
+                padding: 1rem;
+                margin-top: 0.5rem;
+                box-shadow: none;
+                background: #f8fafc;
+                display: none;
+                width: 100%;
+                border: 1px solid #e2e8f0;
+                border-radius: 8px;
+                opacity: 1;
+                visibility: visible;
+                max-height: 60vh;
+                overflow-y: auto;
+            }
+            body.dark-mode .mega-menu-wrapper {
+                background: #1e293b !important;
+                border-color: #334155 !important;
+            }
+            .products-dropdown.active .mega-menu-wrapper {
+                display: block;
+            }
+            .mega-grid {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .mega-column {
+                min-width: auto;
+            }
+            .has-flyout {
+                position: relative;
+            }
+            .flyout-panel {
+                position: static;
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+                box-shadow: none;
+                background: transparent;
+                backdrop-filter: none;
+                padding-left: 1rem;
+                margin-top: 0.3rem;
+                margin-left: 0;
+                display: none;
+                min-width: auto;
+                border-radius: 0;
+                border: none;
+            }
+            body.dark-mode .flyout-panel {
+                background: transparent !important;
+            }
+            .has-flyout.active .flyout-panel {
+                display: block;
+            }
+            .has-flyout>a::after {
+                content: " ▼";
+                font-size: 10px;
+            }
+            #mobileMenu nav a {
+                color: #1f2937 !important;
+                padding: 0.75rem;
+                display: block;
+                border-radius: 8px;
+                transition: all 0.2s;
+            }
+            #mobileMenu nav a:hover {
+                background: rgba(22, 68, 135, 0.05);
+                color: #164487 !important;
+            }
+            body.dark-mode #mobileMenu nav a {
+                color: #cbd5e1 !important;
+                background: transparent;
+            }
+            body.dark-mode #mobileMenu nav a:hover {
+                background: rgba(96, 165, 250, 0.1);
+                color: #60a5fa !important;
+            }
+            body.dark-mode #mobileMenu {
+                background: #1e293b !important;
+                border-top-color: #334155 !important;
+            }
+            #tabletMenu nav a {
+                color: #1f2937 !important;
+                padding: 0.75rem;
+                display: block;
+                border-radius: 8px;
+                transition: all 0.2s;
+            }
+            #tabletMenu nav a:hover {
+                background: rgba(22, 68, 135, 0.05);
+                color: #164487 !important;
+            }
+            body.dark-mode #tabletMenu nav a {
+                color: #cbd5e1 !important;
+                background: transparent;
+            }
+            body.dark-mode #tabletMenu nav a:hover {
+                background: rgba(96, 165, 250, 0.1);
+                color: #60a5fa !important;
+            }
+            body.dark-mode #tabletMenu {
+                background: #1e293b !important;
+                border-top-color: #334155 !important;
+            }
+body.dark-mode #mobileProductsTrigger:hover,
+        body.dark-mode #tabletProductsTrigger:hover {
+            background: rgba(96, 165, 250, 0.1) !important;
+            color: #60a5fa !important;
+        }
+
+        body.dark-mode #mobileMenu nav a:hover,
+        body.dark-mode #tabletMenu nav a:hover {
+            background: rgba(96, 165, 250, 0.1);
+            color: #60a5fa !important;
+        }
+        body.dark-mode #mobileProductsTrigger:hover,
+        body.dark-mode #tabletProductsTrigger:hover {
+            background: rgba(96, 165, 250, 0.1) !important;
+            color: #60a5fa !important;
+        }
+        body.dark-mode #mobileMenu {
+            background: #1e293b !important;
+            border-top-color: #334155 !important;
+        }
+        body.dark-mode #tabletMenu {
+            background: #1e293b !important;
+            border-top-color: #334155 !important;
+        }
+        .section-title-main {
+            font-size: 1.35rem;
+        }
+            .footer .grid {
+                gap: 1.5rem;
+            }
+            .lens-card img {
+                height: 140px;
+            }
+            .product-img {
+                height: 130px;
+            }
+            .product-body {
+                padding: 0.75rem;
+            }
+            .product-name {
+                font-size: 0.8rem;
+            }
+            .product-badge {
+                font-size: 0.55rem;
+                padding: 0.15rem 0.5rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .product-grid,
+            .feature-lenses-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-section .flex {
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+            .hero-section .flex a {
+                text-align: center;
+                width: 100%;
+            }
+            .filter-tab, .sub-filter-tab {
+                font-size: 0.65rem;
+                padding: 0.3rem 0.6rem;
+            }
+            .product-name {
+                font-size: 0.85rem;
+            }
+            .modal-content-section {
+                padding: 1rem;
+            }
+            .modal-title {
+                font-size: 1.2rem;
+            }
+            .btn-download {
+                padding: 0.6rem 1.2rem;
+                font-size: 0.8rem;
+            }
+            .modal-box {
+                width: 95%;
+                max-height: none;
+                min-height: auto;
+                border-radius: 20px;
+            }
+            .modal-image-section {
+                height: 180px;
+            }
+            .modal-content-section {
+                padding: 0.75rem;
+                overflow-y: visible;
+            }
+            .modal-title {
+                font-size: 1rem;
+                margin-bottom: 0.5rem;
+            }
+            .modal-desc {
+                max-height: none;
+                font-size: 0.8rem;
+            }
+            .lenses-special-card {
+                margin-bottom: 1rem;
+            }
+            .lenses-details {
+                padding: 1rem;
+            }
+            .lenses-media {
+                padding: 1rem;
+            }
+            .lenses-photo {
+                height: 160px;
+            }
+            .section-header {
+                margin-bottom: 1rem;
+            }
+            .content-section {
+                margin-bottom: 2rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero-section .flex {
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+            .hero-section .flex a {
+                text-align: center;
+                width: 100%;
+            }
+            .filter-tab, .sub-filter-tab {
+                font-size: 0.6rem;
+                padding: 0.25rem 0.5rem;
+            }
+            .product-name {
+                font-size: 0.8rem;
+            }
+            .modal-content-section {
+                padding: 0.6rem;
+                overflow-y: visible;
+            }
+            .modal-title {
+                font-size: 0.95rem;
+            }
+            .modal-desc {
+                max-height: none;
+                font-size: 0.8rem;
+            }
+            .btn-download {
+                padding: 0.5rem 1rem;
+                font-size: 0.75rem;
+            }
+            .product-img {
+                height: 120px;
+            }
+            .lens-card img {
+                height: 120px;
+            }
+            .lens-card .lens-body {
+                padding: 0.875rem;
+            }
+            .lens-card h3 {
+                font-size: 0.95rem;
+            }
+            .section-label {
+                font-size: 0.65rem;
+            }
+            .section-title-main {
+                font-size: 1.2rem;
+            }
+            .section-sub {
+                font-size: 0.75rem;
+            }
+            header .flex items-center justify-between {
+                flex-wrap: wrap;
+                gap: 0.5rem;
+            }
+}
+        .page-loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 99999;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+        .page-loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+            display: none !important;
+        }
+        body.dark-mode .page-loader {
+            background: rgba(15, 23, 42, 0.95) !important;
+        }
+        @media (max-width: 1024px) {
+            .page-loader {
+                display: none !important;
+            }
+        }
+        .loader {
+            --c: no-repeat linear-gradient(#164487 0 0);
+            background: var(--c),var(--c),var(--c),var(--c),var(--c),var(--c),var(--c),var(--c),var(--c);
+            background-size: 16px 16px;
+            animation: l32-1 1s infinite, l32-2 1s infinite;
+        }
+        body.dark-mode .loader {
+            --c: no-repeat linear-gradient(#87ADD0 0 0);
+        }
+        @keyframes l32-1 {
+            0%,100% {width:45px;height: 45px}
+            35%,65% {width:65px;height: 65px}
+        }
+        @keyframes l32-2 {
+            0%,40%  {background-position: 0 0,0 50%, 0 100%,50% 100%,100% 100%,100% 50%,100% 0,50% 0,  50% 50% }
+            60%,100%{background-position: 0 50%, 0 100%,50% 100%,100% 100%,100% 50%,100% 0,50% 0,0 0,  50% 50% }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page-loader" id="pageLoader">
+        <div class="loader"></div>
+    </div>
+    <div class="app-wrapper">
+
+    <!-- ==================== NAVBAR WITH MEGA MENU ==================== -->
+    <header class="bg-white/95 backdrop-blur-md shadow-sm sticky top-0 z-50 border-b border-gray-200/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 lg:h-20">
+                <a href="index.html" class="flex items-center gap-2 lg:gap-3">
+                    <img src="Assets/MTC%20LOGO.webp" alt="MTC Logo" class="h-9 sm:h-11 lg:h-14 w-auto object-contain">
+                    <div class="hidden sm:flex sm:flex-col">
+                        <span class="font-bold text-sm sm:text-base lg:text-xl tracking-tight leading-tight text-gray-800">Maria Theresa Commercial Inc.</span>
+                        <span class="text-[8px] sm:text-[9px] lg:text-[10px] text-gray-500 uppercase tracking-wider">MTC Opto-Medic Inc.</span>
+                    </div>
+                </a>
+
+                <nav class="hidden lg:flex items-center gap-8">
+                    <a href="index.html" class="text-base font-medium text-gray-600 hover:text-[#164487] transition-colors">Home</a>
+                    <a href="about.html" class="text-base font-medium text-gray-600 hover:text-[#164487] transition-colors">About</a>
+                    <a href="partners.html" class="text-base font-medium text-gray-600 hover:text-[#164487] transition-colors">Partners</a>
+
+<!-- MEGA MENU DROPDOWN -->
+                    <div class="products-dropdown">
+                        <a href="" class="text-base font-medium text-[#164487] border-b-2 border-[#164487] pb-1">Products</a>
+                        <div class="mega-menu-wrapper">
+                            <div class="mega-grid">
+                                <div class="mega-column">
+                                    <h4><a href="#ophthalmology">Ophthalmology Equipment</a></h4>
+                                    <ul>
+                                        <li class="has-flyout"><a href="#diagnostics" data-category="diagnostics">Diagnostics</a><div class="flyout-panel"><ul>
+                                            <li><a href="#posterior" data-subcat="posterior">Posterior/Anterior Imaging</a></li>
+                                            <li><a href="#ultrasound" data-subcat="ultrasound">Diagnostics Ultrasound</a></li>
+                                            <li><a href="#slitlamp" data-subcat="slitlamp">Slit Lamp</a></li></ul></div></li>
+                                        <li class="has-flyout"><a href="#lasers" data-category="lasers">Lasers</a><div class="flyout-panel"><ul>
+                                            <li><a href="#yag" data-subcat="yag">YAG/SLT Lasers</a></li>
+                                            <li><a href="#retina" data-subcat="retina">Retina Lasers</a></li></ul></div></li>
+                                        <li class="has-flyout"><a href="#surgery" data-category="surgery">Surgery</a><div class="flyout-panel"><ul>
+                                            <li><a href="#microscopes" data-subcat="microscopes">Surgical Microscopes</a></li>
+                                            <li><a href="#equipment" data-subcat="equipment">Surgical Equipment</a></li></ul></div></li>
+                                        <li class="has-flyout"><a href="#basic" data-category="basic">Basic Equipment</a><div class="flyout-panel"><ul>
+                                            <li><a href="#basicautorefractors" data-subcat="autorefractors1">Autorefractors</a></li>
+                                            <li><a href="#basicslitlamps" data-subcat="slitlamps1">Slit Lamps</a></li>
+                                            <li><a href="#basicperimeters" data-subcat="perimeters1">Perimeters</a></li>
+                                            <li><a href="#basictonometers" data-subcat="tonometers1">Tonometers</a></li>
+                                            <li><a href="#basicloupes" data-subcat="loupes1">Loupes/Ophthalmoscope</a></li>
+                                            <li><a href="#basic" data-subcat="lenses1">Lenses</a></li>
+                                        </ul></div></li>
+                                    </ul>
+                                </div>
+                                <div class="mega-column"><h4><a href="#ent">ENT Instruments</a></h4><ul><li><a href="#ent">PENTAX</a></li><li><a href="#ent">CHAMMED</a></li><li><a href="#ent">KAPS</a></li><li><a href="#ent">OUMAN</a></li></ul></div>
+                                <div class="mega-column"><h4><a href="#optical">Optical Instruments</a></h4><ul><li><a href="#optautorefractors" data-optfilter="autorefractors2">AutoRefractors</a></li>
+                                        <li><a href="#optslitlamps" data-optfilter="slitlamps2">Slit Lamps</a></li>
+                                        <li><a href="#optperimeters" data-optfilter="perimeters2">Perimeters</a></li>
+                                        <li><a href="#opttonometers" data-optfilter="tonometers2">Tonometers</a></li>
+                                        <li><a href="#optloupes" data-optfilter="loupes2">Loupes/Ophthalmoscope</a></li><li><a href="#optrefraction" data-optfilter="refraction">Refraction</a></li><li><a href="#optedging" data-optfilter="edging">Edging Center</a></li></ul></div>
+                                <div class="mega-column"><h4><a href="#hospital">Hospital Equipment</a></h4><ul><li><a href="#hospital">Endoscope</a></li><li><a href="#hospital">OR Lamps</a></li><li><a href="#hospital">Vein Detector</a></li><li><a href="#hospital">Anesthesia Machine</a></li><li><a href="#hospital">Hospital Beds</a></li><li><a href="#hospital">Blood Gas Analyzer</a></li><li><a href="#hospital">Operating Tables</a></li></ul></div>
+                                <div class="mega-column"><h4><a href="#eyewear">Ophthalmic Lenses & Eyewear</a></h4><ul><li><a href="#eyewear">Ophthalmic Lenses</a></li><li><a href="#eyewear">Eyewear</a></li></ul></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="location.html" class="text-base font-medium text-gray-600 hover:text-[#164487] transition-colors">Branches</a>
+                    <a href="contact_us.html" class="text-base font-medium text-gray-600 hover:text-[#164487] transition-colors">Contact</a>
+                </nav>
+
+                <!-- Tablet View: Hamburger Menu + Dark Mode Toggle -->
+                <div class="hidden md:flex lg:hidden items-center gap-2">
+                    <!-- Dark Mode Toggle (tablet) -->
+                    <button class="dark-mode-toggle-mobile flex items-center justify-center w-10 h-10 text-gray-600 hover:text-[#164487] transition-colors" id="darkModeToggleTablet" title="Toggle Dark Mode">
+                        <i class="fas fa-sun sun-icon text-amber-500"></i>
+                        <i class="fas fa-moon moon-icon text-yellow-400"></i>
+                    </button>
+                    
+                    <!-- Tablet Menu Button (Hamburger) -->
+                    <button class="flex items-center justify-center w-10 h-10 text-gray-600 hover:text-[#164487] transition-colors" id="tabletMenuBtn" aria-label="Toggle menu" onclick="var m=document.getElementById('tabletMenu');var i=document.getElementById('tabletMenuIcon');if(m.style.display==='none'||m.style.display===''){m.style.display='block';i.classList.remove('fa-bars');i.classList.add('fa-times');}else{m.style.display='none';i.classList.remove('fa-times');i.classList.add('fa-bars');}">
+                        <i class="fas fa-bars text-xl" id="tabletMenuIcon"></i>
+                    </button>
+                </div>
+                
+                <!-- Mobile View: Text Menu + Dark Mode Toggle -->
+                <div class="md:hidden flex items-center gap-2 pr-2">
+                    <!-- Dark Mode Toggle (mobile) -->
+                    <button class="dark-mode-toggle-mobile flex items-center justify-center w-10 h-10 text-gray-600 hover:text-[#164487] transition-colors" id="darkModeToggleMobile" title="Toggle Dark Mode">
+                        <i class="fas fa-sun sun-icon text-amber-500"></i>
+                        <i class="fas fa-moon moon-icon text-yellow-400"></i>
+                    </button>
+                    
+                    <!-- Mobile Menu Button (Text) -->
+                    <button class="flex items-center justify-center h-10 text-gray-600 hover:text-[#164487] transition-colors text-sm font-medium" id="mobileMenuBtn" aria-label="Toggle menu">
+                        <i class="fas fa-bars text-xl" id="mobileMenuIcon"></i>
+                    </button>
+                </div>
+                
+                <!-- Desktop Dark Mode Toggle (lg and up only) -->
+                <button class="dark-mode-toggle ml-2 hidden lg:block" id="darkModeToggle" title="Toggle Dark Mode">
+                    <i class="fas fa-sun sun-icon text-amber-500"></i>
+                    <i class="fas fa-moon moon-icon text-yellow-400"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="md:hidden hidden bg-white border-t border-gray-100 shadow-lg mobile-menu-bg" id="mobileMenu">
+            <nav class="flex flex-col py-3 px-4 max-w-7xl mx-auto">
+                <a href="index.html" class="py-3 px-3 text-base font-medium text-gray-600 hover:text-[#164487] hover:bg-[#164487]/5 rounded-lg transition-colors">
+                    Home
+                </a>
+                <a href="about.html" class="py-3 px-3 text-base font-medium text-gray-600 hover:text-[#164487] hover:bg-[#164487]/5 rounded-lg transition-colors">
+                    About
+                </a>
+                <a href="partners.html" class="py-3 px-3 text-base font-medium text-gray-600 hover:text-[#164487] hover:bg-[#164487]/5 rounded-lg transition-colors">
+                    Partners
+                </a>
+                <div class="products-dropdown-mobile">
+                    <button type="button" class="w-full text-left py-3 px-3 text-base font-medium text-[#164487] border-l-4 border-[#164487] bg-[#164487]/5 rounded-lg transition-colors flex justify-between items-center" id="mobileProductsTrigger" onclick="event.stopPropagation(); document.getElementById('mobileMegaMenu').classList.toggle('hidden'); this.querySelector('.fa-chevron-down').style.transform = document.getElementById('mobileMegaMenu').classList.contains('hidden') ? '' : 'rotate(180deg)';"><span>Products</span> <i class="fas fa-chevron-down text-xs"></i></button>
+                    <div id="mobileMegaMenu" class="hidden py-2 pl-4">
+                        <div class="py-2"><a href="products.html#ophthalmology" class="block py-3 px-3 text-sm font-medium text-gray-600 hover:text-white hover:bg-[#164487] rounded-lg transition-colors">Ophthalmology Equipment</a></div>
+                        <div class="py-2"><a href="products.html#ent" class="block py-3 px-3 text-sm font-medium text-gray-600 hover:text-white hover:bg-[#164487] rounded-lg transition-colors">ENT Instruments</a></div>
+                        <div class="py-2"><a href="products.html#optical" class="block py-3 px-3 text-sm font-medium text-gray-600 hover:text-white hover:bg-[#164487] rounded-lg transition-colors">Optical Instruments</a></div>
+                        <div class="py-2"><a href="products.html#hospital" class="block py-3 px-3 text-sm font-medium text-gray-600 hover:text-white hover:bg-[#164487] rounded-lg transition-colors">Hospital Equipment</a></div>
+                        <div class="py-2"><a href="products.html#eyewear" class="block py-3 px-3 text-sm font-medium text-gray-600 hover:text-white hover:bg-[#164487] rounded-lg transition-colors">Ophthalmic Lenses & Eyewear</a></div>
+                    </div>
+                </div>
+                <a href="location.html" class="py-3 px-3 text-base font-medium text-gray-600 hover:text-[#164487] hover:bg-[#164487]/5 rounded-lg transition-colors">
+                    Branches
+                </a>
+                <a href="contact_us.html" class="py-3 px-3 text-base font-medium text-gray-600 hover:text-[#164487] hover:bg-[#164487]/5 rounded-lg transition-colors">
+                    Contact
+                </a>
+            </nav>
+        </div>
+        
+        <!-- Tablet Navigation Dropdown -->
+        <div id="tabletMenu" style="display: none;" class="bg-white border-t border-gray-100 shadow-lg">
+            <nav class="flex flex-col py-3 px-4 max-w-7xl mx-auto">
+                <a href="index.html" class="py-3 px-3 text-base font-medium text-gray-600 hover:text-[#164487] hover:bg-[#164487]/5 rounded-lg transition-colors">Home</a>
+                <a href="about.html" class="py-3 px-3 text-base font-medium text-gray-600 hover:text-[#164487] hover:bg-[#164487]/5 rounded-lg transition-colors">About</a>
+<a href="partners.html" class="py-3 px-3 text-base font-medium text-gray-600 hover:text-[#164487] hover:bg-[#164487]/5 rounded-lg transition-colors">Partners</a>
+                <div class="products-dropdown-mobile">
+                    <button type="button" class="w-full text-left py-3 px-3 text-base font-medium text-[#164487] border-l-4 border-[#164487] bg-[#164487]/5 rounded-lg transition-colors flex justify-between items-center" id="tabletProductsTrigger" onclick="event.stopPropagation(); document.getElementById('tabletMegaMenu').classList.toggle('hidden'); this.querySelector('.fa-chevron-down').style.transform = document.getElementById('tabletMegaMenu').classList.contains('hidden') ? '' : 'rotate(180deg)';"><span>Products</span> <i class="fas fa-chevron-down text-xs"></i></button>
+                    <div id="tabletMegaMenu" class="hidden py-2 pl-4">
+                        <div class="py-2"><a href="products.html#opthalmology" class="block py-3 px-3 text-sm font-medium text-gray-600 hover:text-white hover:bg-[#164487] rounded-lg transition-colors">Ophthalmology Equipment</a></div>
+                        <div class="py-2"><a href="products.html#ent" class="block py-3 px-3 text-sm font-medium text-gray-600 hover:text-white hover:bg-[#164487] rounded-lg transition-colors">ENT Instruments</a></div>
+                        <div class="py-2"><a href="products.html#optical" class="block py-3 px-3 text-sm font-medium text-gray-600 hover:text-white hover:bg-[#164487] rounded-lg transition-colors">Optical Instruments</a></div>
+                        <div class="py-2"><a href="products.html#hospital" class="block py-3 px-3 text-sm font-medium text-gray-600 hover:text-white hover:bg-[#164487] rounded-lg transition-colors">Hospital Equipment</a></div>
+                        <div class="py-2"><a href="products.html#eyewear" class="block py-3 px-3 text-sm font-medium text-gray-600 hover:text-white hover:bg-[#164487] rounded-lg transition-colors">Ophthalmic Lenses & Eyewear</a></div>
+                    </div>
+                </div>
+                <a href="location.html" class="py-3 px-3 text-base font-medium text-gray-600 hover:text-[#164487] hover:bg-[#164487]/5 rounded-lg transition-colors">Branches</a>
+                <a href="contact_us.html" class="py-3 px-3 text-base font-medium text-gray-600 hover:text-[#164487] hover:bg-[#164487]/5 rounded-lg transition-colors">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+        <div class="main-layout max-w-7sm mx-auto py-8 lg:py-12 px-4 sm:px-6 lg:px-8">
+            <main class="main-content">
+                <div class="hero-section">
+                    <h1 class="text-3xl md:text-4xl font-bold mb-2">Our Products</h1>
+                    <p class="text-gray-600 max-w-xl text-sm mb-4">Quality and reliable equipment to support accurate diagnostics and patient care.</p>
+                    <div class="flex gap-3 flex-wrap">
+                        <a href="contact_us.html" class="px-5 py-2 bg-mtc-blue text-white rounded-xl text-sm font-semibold transition-all duration-300 hover:bg-[#0f3468] hover:transform hover:-translate-y-1">Contact Us <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <section id="products">
+                    <!-- OPHTHALMOLOGY SECTION -->
+                    <section id="ophthalmology" class="content-section">
+                        <div class="section-header">
+                            <div class="section-label">Equipment</div>
+                            <h2 class="section-title-main">Ophthalmology Equipment</span></h2>
+                            <p class="section-sub">Precision diagnostics and surgical solutions for modern eye care</p>
+                        </div>
+                        <div class="filter-tabs" id="ophthTabs">
+                            <button class="filter-tab active" data-filter="diagnostics">Diagnostics</button>
+                            <button class="filter-tab" data-filter="lasers">Lasers</button>
+                            <button class="filter-tab" data-filter="surgery">Surgery</button>
+                            <button class="filter-tab" data-filter="basic">Basic Equipment</button>
+                        </div>
+                        <div id="diagnosticsSubTabs" class="sub-filter-tabs"><button class="sub-filter-tab active" data-subfilter="posterior">Posterior/Anterior Imaging</button><button class="sub-filter-tab" data-subfilter="ultrasound">Diagnostic Ultrasound</button><button class="sub-filter-tab" data-subfilter="slitlamp">Slit Lamp</button></div>
+                        <div id="lasersSubTabs" class="sub-filter-tabs" style="display: none;"><button class="sub-filter-tab active" data-subfilter="yag">YAG/SLT Lasers</button><button class="sub-filter-tab" data-subfilter="retina">Retina Lasers</button></div>
+                        <div id="surgerySubTabs" class="sub-filter-tabs" style="display: none;"><button class="sub-filter-tab active" data-subfilter="microscopes">Surgical Microscopes</button><button class="sub-filter-tab" data-subfilter="equipment">Surgical Equipment</button></div>
+                        <div id="basicSubTabs" class="sub-filter-tabs" style="display: none;"><button class="sub-filter-tab active" data-subfilter="autorefractors">Autorefractors</button><button class="sub-filter-tab" data-subfilter="slitlamps">Slit Lamps</button><button class="sub-filter-tab" data-subfilter="perimeters">Perimeters</button>
+                            <button class="sub-filter-tab" data-subfilter="tonometers">Tonometers</button><button class="sub-filter-tab" data-subfilter="loupes">Loupes/Ophthalmoscope</button><button class="sub-filter-tab" data-subfilter="lenses">Lenses</button></div>
+
+                        <!-- DIAGNOSTICS PRODUCTS -->
+                        <div id="diagnosticsProducts" class="product-grid">
+                            <div class="product-card" data-name="Heidelberg Spectralis" data-brand="Heidelberg" data-img="assets/posterior/spectralis.webp" data-desc="Multimodal Imaging Platform Optimized for the Posterior Segment<br><br>The SPECTRALIS® is an ophthalmic imaging platform with an upgradable, modular design. This platform allows clinicians to configure each SPECTRALIS to the specific diagnostic workflow in the practice or clinic.<br><br>Multimodal imaging options include: OCT, multiple scanning laser fundus imaging modalities, widefield and ultra-widefield, scanning laser angiography and OCT angiography."
+                                data-subcat="posterior" data-brochure="https://static1.squarespace.com/static/5eb7d8976344bb2240e91fc8/t/5fb749c7fcd3af420df1c28d/1605847534288/SPECTRALIS_Brochure_-_DNA_Ophthalmology_English.pdf">
+                                <div class="product-img"><span class="product-badge">POSTERIOR / ANTERIOR IMAGING</span><img src="assets/posterior/spectralis.webp" alt="Heidelberg Spectralis"></div>
+                                <div class="product-body">
+                                    <div class="product-brand">Heidelberg</div>
+                                    <div class="product-name">Heidelberg Spectralis</div><span class="product-link">View Details →</span></div>
+                            </div>
+                            <div class="product-card" data-name="Heidelberg Anterion" data-brand="Heidelberg" data-img="assets/posterior/anterion.webp" data-desc="Multimodal Imaging Platform Optimized for the Anterior Segment<br><br>ANTERION® utilizes the power of high-resolution swept-source OCT images to provide the most important anterior segment examinations and measurements in one modular, upgradeable platform.<br><br>The result: A single workflow-efficient solution that brings together corneal topography and tomography, anterior segment metrics, axial length measurement and IOL calculation to transform the day-to-day routines in cataract and refractive surgery as well as cornea and glaucoma diagnostics."
+                                data-subcat="posterior" data-brochure="https://static1.squarespace.com/static/5eb7d8976344bb2240e91fc8/t/5fb675ea9654473f600e8926/1605793356002/ANTERION_Picture_Book_English.pdf">
+                                <div class="product-img"><span class="product-badge">POSTERIOR / ANTERIOR IMAGING</span><img src="assets/posterior/anterion.webp" alt="Heidelberg Anterion"></div>
+                                <div class="product-body">
+                                    <div class="product-brand">Heidelberg</div>
+                                    <div class="product-name">Heidelberg Anterion</div><span class="product-link">View Details →</span></div>
+                            </div>
+                            <div class="product-card" data-name="Forus 3nethra Neo" data-brand="Forus" data-img="assets/posterior/neo.webp" data-desc="<strong>Key Features:</strong><br><br>• Compact and ergonomic design<br>• Digital photo-documentation<br>• High resolution images at 120-degree FOV<br>• Lightweight and easy to use<br>• Intelligent intuitive controls and workflow<br>• Provides historical data as reference to evaluate disease progress<br>• Telemedicine compatible"
+                                data-subcat="posterior" data-brochure="https://forushealth.com/wp-content/uploads/2025/01/3nethra_neo.pdf">
+                                <div class="product-img"><span class="product-badge">POSTERIOR / ANTERIOR IMAGING</span><img src="assets/posterior/neo.webp" alt="Forus 3nethra Neo"></div>
+                                <div class="product-body">
+                                    <div class="product-brand">Forus</div>
+                                    <div class="product-name">Forus 3nethra Neo</div><span class="product-link">View Details →</span></div>
+                            </div>
+                            <div class="product-card" data-name="Ellex Eye Cubed™" data-brand="Ellex" data-img="assets/diagnostic/eyecubed.webp" data-desc="With customized configuration of A-Scan and B-Scan modes, Eye Cubed™ covers all your diagnostic ultrasound needs for both the posterior and anterior segments.<br><br>Pre-op or post-op, A-Scan or B-Scan, retina or anterior segment: whatever your focus, Eye Cubed™ shows you more, in more detail, than any other device of its kind."
+                                data-subcat="ultrasound" data-brochure="https://drive.google.com/file/d/1eqqdMR0McWbLf_5XnQMgH78HApNzevuO/view">
+                                <div class="product-img"><span class="product-badge">DIAGNOSTIC ULTRASOUND</span><img src="assets/diagnostic/eyecubed.webp" alt="Ellex Eye Cubed"></div>
+                                <div class="product-body">
+                                    <div class="product-brand">Ellex</div>
+                                    <div class="product-name">Ellex Eye Cubed</div><span class="product-link">View Details →</span></div>
+                            </div>
+                            <div class="product-card" data-name="Accutome 4Sight®" data-brand="Accutome" data-img="assets/diagnostic/4sight.webp" data-desc="Designed with eye care professionals in mind, the 4Sight provides a single solution for ophthalmic diagnostics by combining an A-Scan, B-Scan, UBM and Pachymeter in one, easy to use platform.<br><br>We realize the demands on today's busy clinics and designed the 4Sight to meet those needs by delivering a high value product that is accurate and efficient."
+                                data-subcat="ultrasound" data-brochure="https://www.keelerglobal.com/wp-content/uploads/2024/03/BRO-4Sight-Brochure-In-Dollar-Currency-US-EN-0818-REV-A.pdf">
+                                <div class="product-img"><span class="product-badge">DIAGNOSTIC ULTRASOUND</span><img src="assets/diagnostic/4sight.webp" alt="Accutome 4Sight"></div>
+                                <div class="product-body">
+                                    <div class="product-brand">Accutome</div>
+                                    <div class="product-name">Accutome 4Sight</div><span class="product-link">View Details →</span></div>
+                            </div>
+                            <div class="product-card" data-name="Ellex Eye One" data-brand="Ellex" data-img="assets/diagnostic/eyeone.webp" data-desc="From diagnostic A-Scan to high-frequency B-Scan, Eye OneTM delivers comprehensive capability to meet your ultrasound needs for both the posterior and anterior segments."
+                                data-subcat="ultrasound" data-brochure="https://drive.google.com/file/d/1GC3xTTEpH0ZdGdpfN53a3jnKaUYTfcby/view">
+                                <div class="product-img"><span class="product-badge">DIAGNOSTIC ULTRASOUND</span><img src="assets/diagnostic/eyeone.webp" alt="Ellex Eye One"></div>
+                                <div class="product-body">
+                                    <div class="product-brand">Ellex</div>
+                                    <div class="product-name">Ellex Eye One</div><span class="product-link">View Details →</span></div>
+                            </div>
+                            <div class="product-card" data-name="Accutome Connect" data-brand="Accutome" data-img="assets/diagnostic/connect.webp" data-desc="The Accutome Connect is the ONLY system to use the same probes as the Accutome 4Sight, boasting reverse compatibility and industry leading options for portability and functionality. Both systems also use the same graphical user interface eliminating the learning curve and making the transition seamless when switching from one system to the other."
+                                data-subcat="ultrasound" data-brochure="https://files.advancingeyecare.com/Accutome/A-Scan_Plus_Connect.pdf">
+                                <div class="product-img"><span class="product-badge">DIAGNOSTIC ULTRASOUND</span><img src="assets/diagnostic/connect.webp" alt="Accutome Connect"></div>
+                                <div class="product-body">
+                                    <div class="product-brand">Accutome</div>
+                                    <div class="product-name">Accutome Connect</div><span class="product-link">View Details →</span></div>
+                            </div>
+                            <div class="product-card" data-name="Keeler Symphony" data-brand="Keeler" data-img="assets/slit/symphony.webp" data-desc="Combining classic beauty with modern technology results in the perfect blend of style and substance.<br>Keeler Symphony provides the functionality and performance you want, need and expect from a Slit Lamp.<br>The controls are perfectly placed for ease of use, without compromising the clean and elegant lines of the product."
+                                data-subcat="slitlamp" data-brochure="https://www.keeler.co.uk/pub/media/wysiwyg/pdf/keeler-40h-slit-lamp-brochure-a4-0713.pdf">
+                                <div class="product-img"><span class="product-badge">SLIT LAMP</span><img src="assets/slit/symphony.webp" alt="Keeler Symphony"></div>
+                                <div class="product-body">
+                                    <div class="product-brand">Keeler</div>
+                                    <div class="product-name">Keeler Symphony</div><span class="product-link">View Details →</span></div>
+                            </div>
+                            <div class="product-card" data-name="Huvitz HS Series" data-brand="Huvitz" data-img="assets/slit/hs.webp" data-desc="Advanced optic system, a remarkable difference.<br><br>This industry-leading manufacturer, Huvitz, presents a high quality, optic system applied slit lamp series manufactured based on information and experience within the market. The slit lamp is manufactured beyond the industry standard (Haag-Streit & Zeiss types are available)"
+                                data-subcat="slitlamp" data-brochure="https://static1.squarespace.com/static/5eb7d8976344bb2240e91fc8/t/5fb675463955d5421c9b368e/1605793144126/HS+HIS+5000.pdf">
+                                <div class="product-img"><span class="product-badge">SLIT LAMP</span><img src="assets/slit/hs.webp" alt="Huvitz HS Series"></div>
+                                <div class="product-body">
+                                    <div class="product-brand">Huvitz</div>
+                                    <div class="product-name">Huvitz HS Series</div><span class="product-link">View Details →</span></div>
+                            </div>
+                            <div class="product-card" data-name="Frey SL-100" data-brand="Frey" data-img="assets/slit/sl100.webp" data-desc="The new LED digital slit lamp by FREY S.J. is designed for very high performance and reliability. High quality optics assures excellent image quality and resolution. The digital slit lamp addresses the need for new technologies by integrating eye illumination and digital camera control electronics and features an innovative LED illumination system.<br><br>FREY SLI-200 provides unique quality with fully integrated design already at manufacture stage and does not require external PC. Implement efficient, high–level work flow and integration into clinical practice, with less complicated and more integrated device."
+                                data-subcat="slitlamp" data-brochure="https://static1.squarespace.com/static/5eb7d8976344bb2240e91fc8/t/5fb676d1b3db4d4323b90b0f/1605793498869/Frey_Brochure_Imaging-System_ENG-1.pdf">
+                                <div class="product-img"><span class="product-badge">SLIT LAMP</span><img src="assets/slit/sl100.webp" alt="Frey SL-100"></div>
+                                <div class="product-body">
+                                    <div class="product-brand">Frey</div>
+                                    <div class="product-name">Frey SL-100</div><span class="product-link">View Details →</span></div>
+                            </div>
+                        </div>
+
+                        <!-- LASERS PRODUCTS -->
+                        <div id="lasersProducts" class="product-grid" style="display: none;">
+                            <div class="product-card" data-name="Ellex Tango" data-brand="Ellex" data-img="assets/lasers/tango.webp" data-desc="Whether you're treating glaucoma, or you're seeking to perform capsulotomy procedures, Tango™, with its fully featured SLT laser and its powerful, precise YAG laser, will ensure that you can achieve the results you and your patients are looking for — every time."
+                                data-subcat="yag" data-brochure="https://drive.google.com/file/d/1x7dnoEQLBg8BvSHwOMMTZvtVQeebeHsA/view">
+                                <div class="product-img"><span class="product-badge">YAG/SLT LASERS</span><img src="assets/lasers/tango.webp" alt="Ellex Tango"></div>
+                                <div class="product-body">
+                                    <div class="product-brand">Ellex</div>
+                                    <div class="product-name">Ellex Tango</div><span class="product-link">View Details →</span></div>
+                            </div>
+                            <div class="product-card" data-name="Ellex Tango Reflex" data-brand="Ellex" data-img="assets/lasers/reflex.webp" data-desc="Patients present a diverse range of eye conditions for you to evaluate and threat. With Tango Reflex™ from Ellex, you can expand the scope of care you're able to provide, and all at the absolutely highest standard of safety and efficacy."
+                                data-subcat="yag" data-brochure="https://static1.squarespace.com/static/5eb7d8976344bb2240e91fc8/t/5fb677ff65a1601cd6eb0a5b/1605793817450/Product-Portfolio-Brochure-Web.pdf">
+                                <div class="product-img"><span class="product-badge">YAG/SLT LASERS</span><img src="assets/lasers/reflex.webp" alt="Ellex Tango Reflex"></div>
+                                <div class="product-body">
+                                    <div class="product-brand">Ellex</div>
+                                    <div class="product-name">Ellex Tango Reflex</div><span class="product-link">View Details →</span></div>
+                            </div>
+                            <div class="product-card" data-name="LIGHTLas SLT Deux" data-brand="LightMed" data-img="assets/lasers/deux.webp" data-desc="SLT/YAG Combination Laser<br><br>Features:<br><br>• Superior Crystal-Q Switch Laser Cavity<br>• Slitlamp Integrated System<br>• 5 Step Magnification Changer<br>• ± 500 µm YAG posterior/anterior offset<br>• Wide Field Optics<br>• Auto Calibration Mode<br>• Tri Laser Upgradeability (SLT-YAG/Photocoagulator)"
+                                data-subcat="yag" data-brochure="https://static1.squarespace.com/static/5eb7d8976344bb2240e91fc8/t/5fb678de8dd3b32683b752b4/1605794072679/LTMED-15094-LightLas-SLT-Deux-Product-Brochure-HR.pdf">
+                                <div class="product-img"><span class="product-badge">YAG/SLT LASERS</span><img src="assets/lasers/deux.webp" alt="LIGHTLas SLT Deux"></div>
+                                <div class="product-body">
+                                    <div class="product-brand">LightMed</div>
+                                    <div class="product-name">LIGHTLas SLT Deux</div><span class="product-link">View Details →</span></div>
+                            </div>
+                            <div class="product-card" data-name="Ellex Integre Pro ™" data-brand="Ellex" data-img="assets/lasers/integre.webp" data-desc="<strong>Multi-color laser technology – redefined</strong><br><br>Featuring a proprietary dual-mode laser cavity, Integre Pro™ delivers uniform energy distribution across the full spot diameter, eliminating hotspots and achieving optimal, homogenous burns.<br><br>It's a key feature that means you can achieve consistent, predictable treatment outcomes across a broad range of pathologies."
+                                data-subcat="retina" data-brochure="https://drive.google.com/file/d/14IRo-28gxeTPKr9QU9z-TbNjxDs6MOl2/view">
+                                <div class="product-img"><span class="product-badge">RETINA LASERS</span><img src="assets/lasers/integre.webp" alt="Ellex Integre Pro ™"></div>
+                                <div class="product-body">
+                                    <div class="product-brand">Ellex</div>
+                                    <div class="product-name">Ellex Integre Pro ™</div><span class="product-link">View Details →</span></div>
+                            </div>
+                            <div class="product-card" data-name="LIGHTLas TruScan Pro" data-brand="LightMed" data-img="assets/lasers/truscan.webp" data-desc="532/561/810 Combination Laser<br><br>This laser system includes a newly designed IDS (Integrated Delivery System) as well as a LIGHTMED Smart Table that's specifically designed for the needs and convenience of physicians and their patients.<br><br>Features:<br><br>• 2.0W Green, 2.0W Yellow and 3.0W Infrared Lasers<br>• Conventional Continuous Wavelength (CW) and SP-Mode® Microsecond Laser Technology modes<br>• Ultra-Fast Galvo Slitlamp Pattern-Scanning System<br>• Parfocal Continuously Variable Zoom Spot Control (50 - 1000 µm)<br>• Power-Control Wireless Foot Pedal<br>• 10.7 size Touch Screen LCD Interface<br>• Single Column Wheel Chair Accessible Table<br>• Height Adjustable Arm Rest<br>• Detachable Laser Console for OR<br>• Safety Glasses<br>• Integrated Safety filter<br>• Dual Port System Console<br>• Built-In Heads-Up Display<br>• Dimensions (cm): Laser Console: 13 cm (H) x 40.5 cm (W) x 40 cm (D), 12kg<br>• Complete System on Table: 140 cm (H) x 92 cm (W) x 63 cm (D), 130kg"
+                                data-subcat="retina" data-brochure="https://static1.squarespace.com/static/5eb7d8976344bb2240e91fc8/t/5fb67f27b87867414c09c1a5/1605795684491/LTMED-15097-LightLas532-Product-Brochure-HR.pdf">
+                                <div class="product-img"><span class="product-badge">RETINA LASERS</span><img src="assets/lasers/truscan.webp" alt="LIGHTLas TruScan Pro"></div>
+                                <div class="product-body">
+                                    <div class="product-brand">LightMed</div>
+                                    <div class="product-name">LIGHTLas TruScan Pro</div><span class="product-link">View Details →</span></div>
+                            </div>
+                            <div class="product-card" data-name="M22 Dry Eye Laser" data-brand="Lumenis" data-img="assets/lasers/dryeye.webp" data-desc="<strong>Energy to Eye Care</strong><br><br>The Optima IPL is the next-generation IPL technology developed by Lumenis. With every pulse of light, this first-of-its-kind, energy-based therapy works to control the inflammatory process and to stop the vicious cycle of inflammation Reducing the need for medications and providing long-lasting results."
+                                data-subcat="retina" data-brochure="https://information.lumenis.com/e3t/Ctc/LR+113/c1Nv304/VWwb0Y6Zj8mWW7GB8215xqfv4W31NlPp5NprMfMQqrV85nR3bW69t95C6lZ3lYW6qp7hm7lC61bW1CLcBT2kxHl-W2Vk96821R3nwW6jTNrn4QmzPCW2qbJ7B5TB6fXN6QCtPqy4KMpW2DfYCq7S6HNNW7bW22j6KZmpFW5r44M77yLL-0W1BLLRh3HGkf0W2MWsmK8t8cWwW4C_rMy2R4PNGW52Yw8Q32kXJCN2t0Pl1lWv3tVjqBsM28xQbGW7P6T-z8PsZJlW8ppmfb91Wqd9W1_7z9Z1dJNVTN7VcRyZSHthSW96nCJF8lKj9qN2SVpj2WG5g5W6cZcFw8PBycMW2GNq6l6d1LD0W2fRTcS518S-MW7ztQSJ6D7_gBW6YnBm-3sjXm7W8ff9wc7gK_d1W2X2bZK1Q8HClW8_B2cv1gN2k2W6ykq858c89WdVfHTW318tv1NW6JTWR-90LbyMW1hZ8cB8bfVmJW2T5Hb92fwc71W9564rn3LD2rTN6Tb76zs85BKf4l_2pY04">
+                                <div class="product-img"><span class="product-badge">RETINA LASERS</span><img src="assets/lasers/dryeye.webp" alt="M22 Dry Eye Laser"></div>
+                                <div class="product-body">
+                                    <div class="product-brand">Lumenis</div>
+                                    <div class="product-name">M22 Dry Eye Laser</div><span class="product-link">View Details →</span></div>
+                            </div>
+                        </div>
+
+                        <!-- SURGERY PRODUCTS -->
+                        <div id="surgeryProducts" class="product-grid" style="display: none;">
+                            <div class="product-card" data-name="Haag-Streit Hi-R NEO 900" data-brand="Haag-Streit Surgical" data-img="assets/surgical/hssurgical.webp" data-desc="Experience new levels of accuracy, precision, and ease of use with the leader in surgical microscopes.<br>Haag-Streit delivers breakthrough versatility and precision in microscope technology for ophthalmology, neurosurgery, spine, ENT, and plastic and reconstructive surgery. With over 140 years of experience in surgical tool manufacturing, we set the standard for optics, ergonomics, engineering, and imaging.<br>All of our surgical microscopes provide best-in-class stability and 3D perception.<br>Discover exceptional performance with industry-leading designs."
+                                data-subcat="microscopes" data-brochure="https://drive.google.com/file/d/1-zY7Fh7cpY0MYxP06CsQruL6NM7OuSIV/view">
+                                <div class="product-img"><span class="product-badge">SURGICAL MICROSCOPES</span><img src="assets/surgical/hssurgical.webp" alt="Haag-Streit Hi-R NEO 900"></div>
+                                <div class="product-body">
+                                    <div class="product-brand">Haag-Streit Surgical</div>
+                                    <div class="product-name">Haag-Streit Hi-R NEO 900</div><span class="product-link">View Details →</span></div>
+                            </div>
+                            <div class="product-card" data-name="Kaps SOM" data-brand="KAPS" data-img="assets/surgical/som.webp" data-desc="Brilliant apochromatic optics and ultra-bright coaxial illumination go hand in hand.<br><br>SOM® microscopes provide crystal-clear three-dimensional imaging with great depth of focus and extraordinary color brilliance. Even the finest structures and the smallest details are clearly visible. This gives you maximum control over your work - the ideal prerequisite for a reliable diagnosis.<br>The optional 40 mm manual fine focus lets you conveniently focus on the desired area and find the correct working distance without having to change your preferred position.<br>Kaps Ophtha / ENT examination microscopes can be supplied with a variety of lighting systems.<br>Cold Light Illumination - A cold light source emits light with a greatly reduced infrared component. The high light intensity in the visible spectrum guarantees a perfect view of even the smallest detail.<br>LED Illumination - The high-contrast color temperature of the optional LED lighting is very similar to daylight. This, and its' even illumination of the field of view, contributes to fatigue-free working. Other advantages are the long service life of some 50,000 hours, and low power consumption. Added to this, the LED lighting generates very little warmth and is extremely quiet. The LED lighting can be integrated in the swivel arm or mounted in the microscope head.<br>The prerequisite for ceiling mounting is a stable concrete ceiling. Precise vertical assembly of the ceiling column can be effected using the ceiling adjustment fixture included in the scope of supply."
+                                data-subcat="microscopes" data-brochure="https://drive.google.com/file/d/1MVoWGIeYTChLZRsWcGAIVVXpRIfJQzTO/view">
+                                <div class="product-img"><span class="product-badge">SURGICAL MICROSCOPES</span><img src="assets/surgical/som.webp" alt="Kaps SOM"></div>
+                                <div class="product-body">
+                                    <div class="product-brand">KAPS</div>
+                                    <div class="product-name">Kaps SOM</div><span class="product-link">View Details →</span></div>
+                            </div>
+                            <div class="product-card" data-name="Volk MERLIN®" data-brand="VOLK" data-img="assets/surgical/merlin.webp" data-desc="The MERLIN® Surgical System is the finest system for non-contact vitreoretinal procedures. With the pedigree of Volk optics, it delivers unmatched image resolution, superior to any other non-contact system.<br>MERLIN® is available in two platforms: the Rotational Assembly (RA) and Condensing Lens Assembly (CLA). The CLA platform includes both automated and manual versions.<br><br>Superior Volk optics deliver highest resolution imaging<br>• Unique operational and focus controls ensure precise lens positioning<br>• Simple removal and connection for ease of use and sterilization<br>• Compatible with all leading surgical microscopes"
+                                data-subcat="microscopes" data-brochure="https://static1.squarespace.com/static/5eb7d8976344bb2240e91fc8/t/5fb6816f78d6530423f343b2/1605796460735/MerlinBrochure_FINAL-DigitalVersion.pdf">
+                                <div class="product-img"><span class="product-badge">SURGICAL MICROSCOPES</span><img src="assets/surgical/merlin.webp" alt="Volk MERLIN®"></div>
+                                <div class="product-body">
+                                    <div class="product-brand">VOLK</div>
+                                    <div class="product-name">Volk MERLIN®</div><span class="product-link">View Details →</span></div>
+                            </div>
+                            <div class="product-card" data-name="Oertli OS 4" data-brand="Oertli" data-img="assets/surgical/os4.webp" data-desc="The OS 4 surgical platform uses the laws of physics and fluidics to make eye surgery safer, easier and more efficient than it has ever been.<br>The core piece of the device is the three-pump system with vacuum and flow control and the innovative SPEEPMode that ensures highly precise manoeuvres.<br>All instruments are perfectly integrated into the system: cutting-edge LED technology provides for optimum visualisation, the continuous flow cutter ensures traction-free vitreous body removal, and, the fully integrated 532 nm endo laser opens up new possibilities in laser control.<br>Making the difference – with the OS 4 by Oertli."
+                                data-subcat="equipment" data-brochure="https://drive.google.com/file/d/1iiBSdBSmogXyu_0WVHRzBHLqX9Doi030/view">
+                                <div class="product-img"><span class="product-badge">SURGICAL EQUIPMENT</span><img src="assets/surgical/os4.webp" alt="Oertli OS 4"></div>
+                                <div class="product-body">
+                                    <div class="product-brand">Oertli</div>
+                                    <div class="product-name">Oertli OS 4</div><span class="product-link">View Details →</span></div>
+                            </div>
+                            <div class="product-card" data-name="Oertli Faros" data-brand="Oertli" data-img="assets/surgical/faros.webp" data-desc="The Faros surgical platform enables eye surgery of the highest level while constantly remaining comfortable and intuitively operable.<br>The precise flow control makes the surgeon's work even simpler and safer than before.<br>The unique SPEEPMode makes both flow and vacuum easily controllable, which boasts unsurpassable fluidics as a result.<br>The easyPhaco technology brings about unsurpassed chamber stability.<br>The HF capsulotomy allows for an incredibly simple capsulorhexis. In addition, Faros has an integrated HFDS application for glaucoma surgery, the innovative continuous flow cutter for traction-free vitreous body removal and up-to-date LED technology.<br>Make the difference – with Faros by Oertli."
+                                data-subcat="equipment" data-brochure="https://drive.google.com/file/d/1lT-GxJ00h9-H8xfXJfK7VOCyw-s-Kgm-/view">
+                                <div class="product-img"><span class="product-badge">SURGICAL EQUIPMENT</span><img src="assets/surgical/faros.webp" alt="Oertli Faros"></div>
+                                <div class="product-body">
+                                    <div class="product-brand">Oertli</div>
+                                    <div class="product-name">Oertli Faros</div><span class="product-link">View Details →</span></div>
+                            </div>
+                            <div class="product-card" data-name="Oertli CataRhex 3" data-brand="Oertli" data-img="assets/surgical/catarhex3.webp" data-desc="The Oertli surgical platform CataRhex 3 impressively demonstrates that great platforms can sometimes be very small.<br>With hitherto unachieved compactness and a lightweight of five kilogrammes, the CataRhex 3 device is consistently geared to mobility and portability – without making any compromises on performance. easyPhaco technology ensures safe and efficient emulsification.<br>Thanks to the HF capsulotomy tip, capsulorhexis has become incredibly easy. In the I/A mode, CortexMode ensures even greater safety.<br>A compressor has been integrated for anterior vitrectomy, and in glaucoma surgery, the HFDS application ensures excellent long-term results.<br>Make the difference – with the CataRhex 3 by Oertli."
+                                data-subcat="equipment" data-brochure="https://www.oertli-instruments.com/downloads/downloads/brochures-flyer/catarhex-3/brochure-cr3_e.pdf">
+                                <div class="product-img"><span class="product-badge">SURGICAL EQUIPMENT</span><img src="assets/surgical/catarhex3.webp" alt="Oertli CataRhex 3"></div>
+                                <div class="product-body">
+                                    <div class="product-brand">Oertli</div>
+                                    <div class="product-name">Oertli CataRhex 3</div><span class="product-link">View Details →</span></div>
+                            </div>
+                            <div class="product-card" data-name="Keeler Cryomatic" data-brand="Keeler" data-img="assets/surgical/cryomatic.webp" data-desc="Keeler, the first name in cryo surgery, has been supplying the ophthalmic surgeon with high-performance, reliable cryo systems since 1966. Changes in technology and the surgeons' requirements have allowed us to improve and expand our range of cryo ophthalmic instruments.<br>The Cryomatic console employs smart technology Electronic communication between the console and any probe that is connected to it allows for optimum operating parameters for any given probe and self-adjustment. Put another way, the console auto-configures to probe characteristics. The main advantage of this is that there no longer is a need for manual setup at the start of or during any procedure. This also means that the gas pressure will always be set automatically – no manual adjustment needed.<br>Its new coupling system allows you to connect either a single use disposable or reusable probe without the need for an adaptor. It delivers quality and versatility when using either disposable or reusable probes ensuring every probe will always perform optimally. The new integral software automatically detects the type of probe in use and adjusts the unit accordingly, meaning the unit is ready for use in a matter of minutes."
+                                data-subcat="equipment" data-brochure="https://www.keelerusa.com/pub/media/productattachments/files/c/r/cryomatic_ii_brochure_-_a4.pdf">
+                                <div class="product-img"><span class="product-badge">SURGICAL EQUIPMENT</span><img src="assets/surgical/cryomatic.webp" alt="Keeler Cryomatic"></div>
+                                <div class="product-body">
+                                    <div class="product-brand">Keeler</div>
+                                    <div class="product-name">Keeler Cryomatic</div><span class="product-link">View Details →</span></div>
+                            </div>
+                            <div class="product-card" data-name="Brumaba Genius Eye" data-brand="Brumaba" data-img="assets/surgical/geniuseye.webp" data-desc="High-quality materials, stainless steel for load-bearing elements and low-maintenance BRUMABA technology enable an excellent price-performance ratio. Ideal for practice founders and those who want the most economical solution.<br><br>• Telescopic column GENIUS 4.0 ST from 590 to 880 mm<br>• Double telescopic column GENIUS 4.0 DT from 530 to 960 (optional)<br>• Telescopic head section with horseshoe-shaped headrest<br>• Hand remote control<br>• Memory function with 8 programs<br>• Back section extension for length adjustment"
+                                data-subcat="equipment" data-brochure="https://www.brumaba.com/download/gesamtkatalog-ophthalmologie/?tmstv=1777356238">
+                                <div class="product-img"><span class="product-badge">SURGICAL EQUIPMENT</span><img src="assets/surgical/geniuseye.webp" alt="Brumaba Genius Eye"></div>
+                                <div class="product-body">
+                                    <div class="product-brand">Brumaba</div>
+                                    <div class="product-name">Brumaba Genius Eye</div><span class="product-link">View Details →</span></div>
+                            </div>
+                        </div>
+
+                        <!-- BASIC EQUIPMENT PRODUCTS -->
+                        <div id="basicProducts" class="product-grid" style="display: none;">
+                            <div class="product-card" data-name="Huvitz HRK-9000" data-brand="Huvitz" data-img="assets/autorefractors/hrk.webp" data-desc="<strong>AUTO REF/KERATOMETER FEATURES</strong><br><br>• TFBUT Measurement & Meibography<br>• Contrast Sensitivity & Glare Test<br>• Wavefront Technology<br>• Touch & Tilting 7″ Color Display<br>• Wireless Communication<br>• Peripheral Keratometry Measurement<br>• IOL Mode<br>• Iris & Pupil Diameter Measurement<br>• Contact Lens Fitting Assistance Guide<br>• Efficient Contact Lens Prescription<br>• Micro Lens Array creates separated focal spots to provide valuable information about the patients' ocular systems<br>• More Accurate Data including KER and REF data<br>• Color View Mode: Full color CCD camera & white LED source in ref/keratometer enables you to see eyes & contact lens fitting status which was previously only possible with slit lamps<br>• Subjective VA Test<br>• Auto Tracking<br>• Adjustable TFT LCD w/ LED backlight display<br>• Network connectivity<br>• Auto Cutting Printer"
+                                data-subcat="autorefractors" data-brochure="https://static1.squarespace.com/static/5eb7d8976344bb2240e91fc8/t/5fb683f0ee028834dc8a3f5a/1605796859338/HRK-9000A-eng.pdf">
+                                <div class="product-img"><span class="product-badge">AUTOREFRACTORS</span><img src="assets/autorefractors/hrk.webp" alt="Huvitz HRK-9000"></div>
+                                <div class="product-body">
+                                    <div class="product-brand">Huvitz</div>
+                                    <div class="product-name">Huvitz HRK-9000</div><span class="product-link">View Details →</span></div>
+                            </div>
+                            <div class="product-card" data-name="Charops CR-8800 / CRK-8800" data-brand="Charops" data-img="assets/autorefractors/crk.webp" data-desc="HUVTIZ's own developed MICRO LENSLET ARRAY creates a number of separated focal spots, of which the pattern provides valuable information about customer's ocular system. And SLD (Super Luminescent Diode) and highly sensitive CCD offers clearer Images and secures acOlrate measurement result from a metropia, cataract and IOL."
+                                data-subcat="autorefractors" data-brochure="https://drive.google.com/file/d/16hbqR5aMjr6HW3YcHw68sJM7FeJaigma/view?pli=1">
+                                <div class="product-img"><span class="product-badge">AUTOREFRACTORS</span><img src="assets/autorefractors/crk.webp" alt="Charops CR-8800 / CRK-8800"></div>
+                                <div class="product-body">
+                                    <div class="product-brand">Charops</div>
+                                    <div class="product-name">Charops CR-8800 / CRK-8800</div><span class="product-link">View Details →</span></div>
+                            </div>
+                            <div class="product-card" data-name="Keeler Symphony" data-brand="Keeler" data-img="assets/slit/symphony.webp" data-desc="Combining classic beauty with modern technology results in the perfect blend of style and substance. Keeler Symphony provides the functionality and performance you want, need and expect from a Slit Lamp. The controls are perfectly placed for ease of use, without compromising the clean and elegant lines of the product."
+                                data-subcat="slitlamps" data-brochure="https://www.keeler.co.uk/pub/media/wysiwyg/pdf/keeler-40h-slit-lamp-brochure-a4-0713.pdf">
+                                <div class="product-img"><span class="product-badge">SLIT LAMPS</span><img src="assets/slit/symphony.webp" alt="Keeler Symphony"></div>
+                                <div class="product-body">
+                                    <div class="product-brand">Keeler</div>
+                                    <div class="product-name">Keeler Symphony</div><span class="product-link">View Details →</span></div>
+                            </div>
+                            <div class="product-card" data-name="Huvitz HS Series" data-brand="Huvitz" data-img="assets/slit/hs.webp" data-desc="Advanced optic system, a remarkable difference.<br>This industry-leading manufacturer, Huvitz, presents a high quality, optic system applied slit lamp series manufactured based on information and experience within the market. The slit lamp is manufactured beyond the industry standard (Haag-Streit & Zeiss types are available)"
+                                data-subcat="slitlamps" data-brochure="https://static1.squarespace.com/static/5eb7d8976344bb2240e91fc8/t/5fb675463955d5421c9b368e/1605793144126/HS+HIS+5000.pdf">
+                                <div class="product-img"><span class="product-badge">SLIT LAMPS</span><img src="assets/slit/hs.webp" alt="Huvitz HS Series"></div>
+                                <div class="product-body">
+                                    <div class="product-brand">Huvitz</div>
+                                    <div class="product-name">Huvitz HS Series</div><span class="product-link">View Details →</span></div>
+                            </div>
+                            <div class="product-card" data-name="Frey SL-100 + SLI-200 Imaging" data-brand="Frey" data-img="assets/slit/sl100.webp" data-desc="The new LED digital slit lamp by FREY S.J. is designed for very high performance and reliability. High quality optics assures excellent image quality and resolution. The digital slit lamp addresses the need for new technologies by integrating eye illumination and digital camera control electronics and features an innovative LED illumination system.<br>FREY SLI-200 provides unique quality with fully integrated design already at manufacture stage and does not require external PC. Implement efficient, high–level work flow and integration into clinical practice, with less complicated and more integrated device."
+                                data-subcat="slitlamps" data-brochure="https://static1.squarespace.com/static/5eb7d8976344bb2240e91fc8/t/5fb676d1b3db4d4323b90b0f/1605793498869/Frey_Brochure_Imaging-System_ENG-1.pdf">
+                                <div class="product-img"><span class="product-badge">SLIT LAMPS</span><img src="assets/slit/sl100.webp" alt="Frey SL-100 + SLI-200 Imaging"></div>
+                                <div class="product-body">
+                                    <div class="product-brand">Frey</div>
+                                    <div class="product-name">Frey SL-100 + SLI-200 Imaging</div><span class="product-link">View Details →</span></div>
+                            </div>
+                            <div class="product-card" data-name="Heidelberg Edge Perimeter" data-brand="Heidelberg Engineering" data-img="assets/perimeters/edge.webp" data-desc="The Heidelberg Engineering Perimeter (HEP) provides 2-in-1 perimetry, which enables clinicians to detect visual field loss at early stage of disease using Flicker-Defined Form perimetry and provides the means to manage progression of the disease at later stages using Standard Automated Perimetry (SAP).<br>The HEP also offers a 30-second screening strategy to balance the demand for a quick visual field assessment with the need for sufficient accuracy in a busy practice.<br>The monitor-based system is proven to deliver equivalent results to a projection-type perimeter, and its compact design allows for ideal fit in every practice."
+                                data-subcat="perimeters" data-brochure="https://drive.google.com/file/d/1CpxAgiMij77YHCREqx96VFUZqrI4RVbA/view">
+                                <div class="product-img"><span class="product-badge">PERIMETERS</span><img src="assets/perimeters/edge.webp" alt="Heidelberg Edge Perimeter"></div>
+                                <div class="product-body">
+                                    <div class="product-brand">Heidelberg Engineering</div>
+                                    <div class="product-name">Heidelberg Edge Perimeter</div><span class="product-link">View Details →</span></div>
+                            </div>
+                            <div class="product-card" data-name="Frey AP-300" data-brand="Frey" data-img="assets/perimeters/ap300.webp" data-desc="AP-300 is a modern and innovative Automated Perimeter that meets global standards for excellence around visual sensitivity testing, diagnosis and management of eye disease.<br>AP-300 platform of advanced diagnostics uses Kinetic and Static Perimetry, including white/white perimetry, blue/yellow (SWAP - Short wavelength automated perimetry) and Flicker (critical flicker fusion perimetry) for early glaucoma detection plus real Goldmann Kinetic Perimetry.<br>The device offers a wide range of strategies, fields and test parameters. Intuitive perimeter software allows easy operation and is designed to be operated using the touch screen."
+                                data-subcat="perimeters" data-brochure="https://static1.squarespace.com/static/5eb7d8976344bb2240e91fc8/t/5fb685a2b3ee6968f6a478f8/1605797294736/Frey_Brochure_Perimeters_ENG.pdf">
+                                <div class="product-img"><span class="product-badge">PERIMETERS</span><img src="assets/perimeters/ap300.webp" alt="Frey AP-300"></div>
+                                <div class="product-body">
+                                    <div class="product-brand">Frey</div>
+                                    <div class="product-name">Frey AP-300</div><span class="product-link">View Details →</span></div>
+                            </div>
+                            <div class="product-card" data-name="Frey TN-100" data-brand="Frey" data-img="assets/tonometers/tn100.webp" data-desc="Frey Non-contact Tonometer TN-100 is a modern diagnostic device, featuring fast, accurate examinations ensuring optimal levels of patient comfort undergoing noninvasive measurement of intraocular pressure. TN-100 measurement is fully automated, saving time for user and patient. Patient data storage capability and measurement values for 4000 patient data base included. Patient examination record and database is available immediately upon completion of examination. Individual patient examination or entire patient history can printed with simple one touch. Internal printer simplifies record keeping."
+                                data-subcat="tonometers" data-brochure="https://static1.squarespace.com/static/5eb7d8976344bb2240e91fc8/t/5fb685fdbc5faa7029cec1d8/1605797378992/Frey_Broszure_Non-Contact-Tonometer_ENG.pdf">
+                                <div class="product-img"><span class="product-badge">TONOMETERS</span><img src="assets/tonometers/tn100.webp" alt="Frey TN-100"></div>
+                                <div class="product-body">
+                                    <div class="product-brand">Frey</div>
+                                    <div class="product-name">Frey TN-100</div><span class="product-link">View Details →</span></div>
+                            </div>
+                            <div class="product-card" data-name="Keeler KAT / KAT-R" data-brand="Keeler" data-img="assets/tonometers/katr.webp" data-desc="The KAT R-type style applanation tonometer is designed to be used with the H series slit lamp (tower illumination). The R-type tonometer is fixed allowing for it to easily swing into and out of position as needed without being removed. Each of these applanation tonometer units contains a calibration arm and a re-usable tonometer cone. The Goldmann principle is considered to be the most prevalent method of tonometry, as it is the most widely accepted method of determining the approximate intraocular pressure. The Keeler-manufactured Goldmann tonometers are designed and built to our exacting standards to give you the accuracy and quality you expect from a Keeler device."
+                                data-subcat="tonometers" data-brochure="https://static1.squarespace.com/static/5eb7d8976344bb2240e91fc8/t/5fb6862cf88a490202af4ee5/1605797422204/Keeler+KAT.pdf">
+                                <div class="product-img"><span class="product-badge">TONOMETERS</span><img src="assets/tonometers/katr.webp" alt="Keeler KAT / KAT-R"></div>
+                                <div class="product-body">
+                                    <div class="product-brand">Keeler</div>
+                                    <div class="product-name">Keeler KAT / KAT-R</div><span class="product-link">View Details →</span></div>
+                            </div>
+                            <div class="product-card" data-name="Huvitz HNT-1" data-brand="Huvitz" data-img="assets/tonometers/hnt1.webp" data-desc="Soft & Smart Puffing, Corneal Thickness Compensation, Combined with Great Economical Value<br><br>A New Standard in Intraocular Pressure Measurement.<br>The new tonometer HNT-1/1P measures customized intraocular pressure with smart function auto-adjustable puffing intensity. Intuitive interface based on corneal thickness to compensate for IOP value, produces accurate measuring data immediately and effortlessly."
+                                data-subcat="tonometers" data-brochure="https://static1.squarespace.com/static/5eb7d8976344bb2240e91fc8/t/5fb6865622f47f42480a05e8/1605797472889/HNT-1_eng.pdf">
+                                <div class="product-img"><span class="product-badge">TONOMETERS</span><img src="assets/tonometers/hnt1.webp" alt="Huvitz HNT-1"></div>
+                                <div class="product-body">
+                                    <div class="product-brand">Huvitz</div>
+                                    <div class="product-name">Huvitz HNT-1</div><span class="product-link">View Details →</span></div>
+                            </div>
+                            <div class="product-card" data-name="Accutome Accupen" data-brand="Accutome" data-img="assets/tonometers/accupen.webp" data-desc="Gravity Offset Technology provides precise IOP measurements with less calibration compared to other handheld tonometers. Micro strain gauge technology combined with proprietary algorithms provide reproducible results.<br><br>• Ergonomic design combined with sighting lines allow for easy visualization of the cornea, facilitating both centralization and perpendicularity.<br>• Contoured molding with a large, visable LCD allows the AccuPen to be used ambidextrously and fit comfortably in any size hand.<br>• Eliminates the constant need for 'up, down and around' calibration.<br>• Long lasting lithium battery lasts up to 15,000 readings.<br>• Weighs only 3.0oz and comes with custom, heavy duty traveling case and lanyard for safe transportation.<br>• Takes fast measurements with patient in any position. Frees up valuable office space.<br>• Stores and averages nine measurements. Built in IOP Correction Calculator adjusts IOP based on central corneal thickness."
+                                data-subcat="tonometers" data-brochure="https://d163axztg8am2h.cloudfront.net/static/doc/2c/88/8b36173b989cfc0fd5ad4352711c.pdf">
+                                <div class="product-img"><span class="product-badge">TONOMETERS</span><img src="assets/tonometers/accupen.webp" alt="Accutome Accupen"></div>
+                                <div class="product-body">
+                                    <div class="product-brand">Accutome</div>
+                                    <div class="product-name">Accutome Accupen</div><span class="product-link">View Details →</span></div>
+                            </div>
+                            <div class="product-card" data-name="Keeler Tonocare" data-brand="Keeler" data-img="assets/tonometers/tonocare.webp" data-desc="The TonoCare is set to revolutionise the hand-held market. Designed and built with patient comfort in mind, the TonoCare is truly simple to use and gives consistently fast, accurate and reliable readings. Whatever the mobility of the patient and wherever it's being used, the TonoCare offers exceptional performance time and time again."
+                                data-subcat="tonometers" data-brochure="https://drive.google.com/file/d/17EaEcicLQFfrZ-NdjkghihlHrCNfbdih/view">
+                                <div class="product-img"><span class="product-badge">TONOMETERS</span><img src="assets/tonometers/tonocare.webp" alt="Keeler Tonocare"></div>
+                                <div class="product-body">
+                                    <div class="product-brand">Keeler</div>
+                                    <div class="product-name">Keeler Tonocare</div><span class="product-link">View Details →</span></div>
+                            </div>
+                            <div class="product-card" data-name="Keeler Indirect Ophthalmoscopes" data-brand="Keeler" data-img="assets/loupes/ind-ophth.webp" data-desc="<strong>Vantage Plus LED Indirect Ophthalmoscope</strong><br>The LED cooler colour provides brighter, whiter illumination, longer battery life, and freedom from purchasing bulbs. The LED life expectancy is up to 10,000 hours.<br>Clinically, the superior optics combined with the LED illumination could provide greater detail, allowing you to find retinal pathology that was not visible with the Xenon bulb BIO's.<br><br><strong>Spectra Iris Indirect Ophthalmoscope</strong><br>Spectra Plus has been specifically designed as a compact, lightweight and portable indirect with big benefits for professionals on the move. It can be tucked away in its neat carrying case or hung around your neck when not in use.<br>LED long lasting illumination and - unbelievably - no more bulbs. That's right! No more bulbs! Just a long lasting, white homogeneous light patch."
+                                data-subcat="loupes" data-brochure="https://www.keelerusa.com/pub/media/productattachments/files/i/f/ifu-spectra_iris_ep59-19156-all-en-0521-rev_e.pdf">
+                                <div class="product-img"><span class="product-badge">LOUPES / OPHTHALMOSCOPE</span><img src="assets/loupes/ind-ophth.webp" alt="Keeler Indirect Ophthalmoscopes"></div>
+                                <div class="product-body">
+                                    <div class="product-brand">Keeler</div>
+                                    <div class="product-name">Keeler Indirect Ophthalmoscopes</div><span class="product-link">View Details →</span></div>
+                            </div>
+                            <div class="product-card" data-name="Keeler Loupes" data-brand="Keeler" data-img="assets/loupes/loupes.webp" data-desc="If you think all loupes are the same, think again, you'll see the difference with Keeler Loupes. Top quality laser aligned optics provide you with superb fields of view and outstanding magnification."
+                                data-subcat="loupes" data-brochure="https://www.keelerusa.com/pub/media/productattachments/files/k/e/keeler_surgical_loupes_catalog.pdf">
+                                <div class="product-img"><span class="product-badge">LOUPES / OPHTHALMOSCOPE</span><img src="assets/loupes/loupes.webp" alt="Keeler Loupes"></div>
+                                <div class="product-body">
+                                    <div class="product-brand">Keeler</div>
+                                    <div class="product-name">Keeler Loupes</div><span class="product-link">View Details →</span></div>
+                            </div>
+                            <div class="product-card" data-name="Keeler Direct Ophthalmoscope and Retinoscope" data-brand="Keeler" data-img="assets/loupes/dir-ophth.webp" data-desc="A combination of optical perfection, superb ergonomics and versatile features make Keeler direct ophthalmoscopes the ideal choice. Whatever your requirement from basic examination to detailed diagnosis, there is a Keeler ophthalmoscope for you."
+                                data-subcat="loupes" data-brochure="https://www.keeler.co.uk/pub/media/wysiwyg/pdf/BRO-Direct_Ophthalmoscopes-MDR-ALL-EN-0621-REV_B.pdf">
+                                <div class="product-img"><span class="product-badge">LOUPES / OPHTHALMOSCOPE</span><img src="assets/loupes/dir-ophth.webp" alt="Keeler Direct Ophthalmoscope and Retinoscope"></div>
+                                <div class="product-body">
+                                    <div class="product-brand">Keeler</div>
+                                    <div class="product-name">Keeler Direct Ophthalmoscope and Retinoscope</div><span class="product-link">View Details →</span></div>
+                            </div>
+                            <div class="product-card" data-name="VOLK - CLEARPOD" data-brand="Volk" data-img="assets/lenses/clearpod.webp" data-desc="Experience uninterrupted visualization during your retina examination with the Volk ClearPod and reclaim the Volk clarity you remember and trust."
+                                data-subcat="lenses" data-is-video="true" data-brochure="https://cdn.shopify.com/s/files/1/0289/2749/2130/files/ClearPods_IFU_CE_Updated.pdf?v=1609858760">
+                                <div class="product-img"><span class="product-badge">LENSES</span><img src="assets/lenses/clearpod.webp" alt="VOLK - CLEARPOD"></div>
+                                <div class="product-body">
+                                    <div class="product-brand">Volk</div>
+                                    <div class="product-name">VOLK - CLEARPOD</div><span class="product-link">View Details →</span></div>
+                            </div>
+                        </div>
+
+                        <div id="lensesProduct" class="lenses-special-card" style="display: none; cursor: pointer;" data-name="VOLK - CLEARPOD" data-brand="Volk" data-img="https://www.youtube.com/embed/NPiudqbGZn8?start=7" data-desc="Experience uninterrupted visualization during your retina examination with the Volk ClearPod and reclaim the Volk clarity you remember and trust."
+                            data-is-video="true" data-brochure="https://cdn.shopify.com/s/files/1/0289/2749/2130/files/ClearPods_IFU_CE_Updated.pdf?v=1609858760">
+                            <div class="lenses-media">
+                                <div class="lenses-photo"><img src="assets/lenses/clearpod.webp" alt="VOLK - CLEARPOD"></div>
+                                <div class="lenses-video"><iframe width="100%" height="100%" src="https://www.youtube.com/embed/NPiudqbGZn8?start=7" frameborder="0" allowfullscreen></iframe></div>
+                            </div>
+                            <div class="lenses-details">
+                                <div class="brand">Volk</div>
+                                <h3>VOLK - CLEARPOD</h3><span class="product-link">View Details →</span></div>
+                        </div>
+                    </section>
+
+                    <!-- ENT SECTION -->
+                    <section id="ent" class="content-section">
+                        <div class="section-header">
+                            <div class="section-label">Instruments</div>
+                            <h2 class="section-title-main">ENT Instruments</span></h2>
+                            <p class="section-sub">Premium solutions from trusted brands for otolaryngology</p>
+                        </div>
+                        <div class="product-grid">
+                            <div class="product-card" data-name="PENTAX" data-brand="PENTAX" data-img="assets/ent/pentax.webp" data-desc="Flexible HD video endoscope for ENT examinations." data-brochure="https://www.pentaxmedical.com/apac-en/specialties/ent" data-is-ent="true">
+                                <div class="product-img"><span class="product-badge">ENT</span><img src="assets/ent/pentax.webp" alt="PENTAX"></div>
+                                <div class="product-body">
+                                    <div class="product-brand">PENTAX</div>
+                                    <div class="product-name">PENTAX</div><span class="product-link">View Details →</span></div>
+                            </div>
+                            <div class="product-card" data-name="CHAMMED" data-brand="CHAMMED" data-img="assets/ent/chammed.webp" data-desc="ENT diagnostic tower system." data-brochure="https://www.donga-chammed.com/en/page/business/div_main/chammed" data-is-ent="true">
+                                <div class="product-img"><span class="product-badge">ENT</span><img src="assets/ent/chammed.webp" alt="CHAMMED"></div>
+                                <div class="product-body">
+                                    <div class="product-brand">CHAMMED</div>
+                                    <div class="product-name">CHAMMED</div><span class="product-link">View Details →</span></div>
+                            </div>
+                            <div class="product-card" data-name="KAPS" data-brand="KAPS" data-img="assets/ent/kaps.webp" data-desc="Surgical microscope with adjustable magnification for ENT." data-brochure="https://kaps-international.com/en/products/categories/ent-microscopes" data-is-ent="true">
+                                <div class="product-img"><span class="product-badge">ENT</span><img src="assets/ent/kaps.webp" alt="KAPS"></div>
+                                <div class="product-body">
+                                    <div class="product-brand">KAPS</div>
+                                    <div class="product-name">KAPS</div><span class="product-link">View Details →</span></div>
+                            </div>
+                            <div class="product-card" data-name="OUMAN" data-brand="OUMAN" data-img="assets/ent/ouman.webp" data-desc="Treatment unit with integrated chair, lighting, and instrument system for otolaryngology." data-brochure="https://oumanmedical.en.alibaba.com/productgrouplist-803904504/ENT_Treatment_Unit_Chair.html" data-is-ent="true">
+                                <div class="product-img"><span class="product-badge">ENT</span><img src="assets/ent/ouman.webp" alt="OUMAN"></div>
+                                <div class="product-body">
+                                    <div class="product-brand">OUMAN</div>
+                                    <div class="product-name">OUMAN</div><span class="product-link">View Details →</span></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- OPTICAL SECTION -->
+                    <section id="optical" class="content-section">
+                        <div class="section-header">
+                            <div class="section-label">Instruments</div>
+                            <h2 class="section-title-main">Optical Instruments</span></h2>
+                            <p class="section-sub">Advanced refraction, imaging, and diagnostic tools</p>
+                        </div>
+                        <div class="filter-tabs" id="opticalTabs">
+                            <button class="filter-tab active" data-optfilter="autorefractors">Autorefractors</button>
+                            <button class="filter-tab" data-optfilter="slitlamps">Slit Lamps</button>
+                            <button class="filter-tab" data-optfilter="perimeters">Perimeters</button>
+                            <button class="filter-tab" data-optfilter="tonometers">Tonometers</button>
+                            <button class="filter-tab" data-optfilter="loupes">Loupes/Ophthalmoscope</button>
+                            <button class="filter-tab" data-optfilter="refraction">Refraction</button>
+                            <button class="filter-tab" data-optfilter="edging">Edging Center</button>
+                        </div>
+                        <div id="optAutorefractors" class="product-grid">
+                            <div class="product-card" data-name="Huvitz HRK-9000" data-brand="Huvitz" data-img="assets/autorefractors/hrk.webp" data-desc="<strong>AUTO REF/KERATOMETER FEATURES</strong><br><br>• TFBUT Measurement & Meibography<br>• Contrast Sensitivity & Glare Test<br>• Wavefront Technology<br>• Touch & Tilting 7″ Color Display<br>• Wireless Communication<br>• Peripheral Keratometry Measurement<br>• IOL Mode<br>• Iris & Pupil Diameter Measurement<br>• Contact Lens Fitting Assistance Guide<br>• Efficient Contact Lens Prescription<br>• Micro Lens Array creates separated focal spots to provide valuable information about the patients' ocular systems<br>• More Accurate Data including KER and REF data<br>• Color View Mode: Full color CCD camera & white LED source in ref/keratometer enables you to see eyes & contact lens fitting status which was previously only possible with slit lamps<br>• Subjective VA Test<br>• Auto Tracking<br>• Adjustable TFT LCD w/ LED backlight display<br>• Network connectivity<br>• Auto Cutting Printer" data-brochure="https://static1.squarespace.com/static/5eb7d8976344bb2240e91fc8/t/5fb683f0ee028834dc8a3f5a/1605796859338/HRK-9000A-eng.pdf"><div class="product-img"><span class="product-badge">AUTOREFRACTORS</span><img src="assets/autorefractors/hrk.webp" alt="Huvitz HRK-9000"></div><div class="product-body"><div class="product-brand">Huvitz</div><div class="product-name">Huvitz HRK-9000</div><span class="product-link">View Details →</span></div></div>
+                            <div class="product-card" data-name="Charops CR-8800 / CRK-8800" data-brand="Charops" data-img="assets/autorefractors/crk.webp" data-desc="HUVTIZ's own developed MICRO LENSLET ARRAY creates a number of separated focal spots, of which the pattern provides valuable information about customer's ocular system. And SLD (Super Luminescent Diode) and highly sensitive CCD offers clearer Images and secures acOlrate measurement result from a metropia, cataract and IOL." data-brochure="https://drive.google.com/file/d/16hbqR5aMjr6HW3YcHw68sJM7FeJaigma/view?pli=1"><div class="product-img"><span class="product-badge">AUTOREFRACTORS</span><img src="assets/autorefractors/crk.webp" alt="Charops CR-8800 / CRK-8800"></div><div class="product-body"><div class="product-brand">Charops</div><div class="product-name">CR-8800 / CRK-8800</div><span class="product-link">View Details →</span></div></div>
+                        </div>
+                        <div id="optSlitlamps" class="product-grid" style="display: none;"><div class="product-card" data-name="Keeler Symphony" data-brand="Keeler" data-img="assets/slit/symphony.webp" data-desc="Combining classic beauty with modern technology results in the perfect blend of style and substance. Keeler Symphony provides the functionality and performance you want, need and expect from a Slit Lamp. The controls are perfectly placed for ease of use, without compromising the clean and elegant lines of the product." data-brochure="https://www.keeler.co.uk/pub/media/wysiwyg/pdf/keeler-40h-slit-lamp-brochure-a4-0713.pdf"><div class="product-img"><span class="product-badge">SLIT LAMPS</span><img src="assets/slit/symphony.webp" alt="Keeler Symphony"></div><div class="product-body"><div class="product-brand">Keeler</div><div class="product-name">Keeler Symphony</div><span class="product-link">View Details →</span></div></div><div class="product-card" data-name="Huvitz HS Series" data-brand="Huvitz" data-img="assets/slit/hs.webp" data-desc="Advanced optic system, a remarkable difference.<br>This industry-leading manufacturer, Huvitz, presents a high quality, optic system applied slit lamp series manufactured based on information and experience within the market. The slit lamp is manufactured beyond the industry standard (Haag-Streit & Zeiss types are available)" data-brochure="https://static1.squarespace.com/static/5eb7d8976344bb2240e91fc8/t/5fb675463955d5421c9b368e/1605793144126/HS+HIS+5000.pdf"><div class="product-img"><span class="product-badge">SLIT LAMPS</span><img src="assets/slit/hs.webp" alt="Huvitz HS Series"></div><div class="product-body"><div class="product-brand">Huvitz</div><div class="product-name">Huvitz HS Series</div><span class="product-link">View Details →</span></div></div><div class="product-card" data-name="Frey SL-100 + SLI-200 Imaging" data-brand="Frey" data-img="assets/slit/sl100.webp" data-desc="The new LED digital slit lamp by FREY S.J. is designed for very high performance and reliability. High quality optics assures excellent image quality and resolution. The digital slit lamp addresses the need for new technologies by integrating eye illumination and digital camera control electronics and features an innovative LED illumination system.<br><br>FREY SLI-200 provides unique quality with fully integrated design already at manufacture stage and does not require external PC. Implement efficient, high–level work flow and integration into clinical practice, with less complicated and more integrated device." data-brochure="https://static1.squarespace.com/static/5eb7d8976344bb2240e91fc8/t/5fb676d1b3db4d4323b90b0f/1605793498869/Frey_Brochure_Imaging-System_ENG-1.pdf"><div class="product-img"><span class="product-badge">SLIT LAMPS</span><img src="assets/slit/sl100.webp" alt="Frey SL-100 + SLI-200 Imaging"></div><div class="product-body"><div class="product-brand">Frey</div><div class="product-name">Frey SL-100 + SLI-200 Imaging</div><span class="product-link">View Details →</span></div></div></div>
+                        <div id="optPerimeters" class="product-grid" style="display: none;"><div class="product-card" data-name="Heidelberg Edge Perimeter" data-brand="Heidelberg Engineering" data-img="assets/perimeters/edge.webp" data-desc="The Heidelberg Engineering Perimeter (HEP) provides 2-in-1 perimetry, which enables clinicians to detect visual field loss at early stage of disease using Flicker-Defined Form perimetry and provides the means to manage progression of the disease at later stages using Standard Automated Perimetry (SAP).<br>The HEP also offers a 30-second screening strategy to balance the demand for a quick visual field assessment with the need for sufficient accuracy in a busy practice.<br>The monitor-based system is proven to deliver equivalent results to a projection-type perimeter, and its compact design allows for ideal fit in every practice." data-brochure="https://drive.google.com/file/d/1CpxAgiMij77YHCREqx96VFUZqrI4RVbA/view"><div class="product-img"><span class="product-badge">PERIMETERS</span><img src="assets/perimeters/edge.webp" alt="Heidelberg Edge Perimeter"></div><div class="product-body"><div class="product-brand">Heidelberg Engineering</div><div class="product-name">Heidelberg Edge Perimeter</div><span class="product-link">View Details →</span></div></div><div class="product-card" data-name="Frey AP-300" data-brand="Frey" data-img="assets/perimeters/ap300.webp" data-desc="AP-300 is a modern and innovative Automated Perimeter that meets global standards for excellence around visual sensitivity testing, diagnosis and management of eye disease.<br>AP-300 platform of advanced diagnostics uses Kinetic and Static Perimetry, including white/white perimetry, blue/yellow (SWAP - Short wavelength automated perimetry) and Flicker (critical flicker fusion perimetry) for early glaucoma detection plus real Goldmann Kinetic Perimetry.<br>The device offers a wide range of strategies, fields and test parameters. Intuitive perimeter software allows easy operation and is designed to be operated using the touch screen." data-brochure="https://static1.squarespace.com/static/5eb7d8976344bb2240e91fc8/t/5fb685a2b3ee6968f6a478f8/1605797294736/Frey_Brochure_Perimeters_ENG.pdf"><div class="product-img"><span class="product-badge">PERIMETERS</span><img src="assets/perimeters/ap300.webp" alt="Frey AP-300"></div><div class="product-body"><div class="product-brand">Frey</div><div class="product-name">Frey AP-300</div><span class="product-link">View Details →</span></div></div></div>
+                        <div id="optTonometers" class="product-grid" style="display: none;"><div class="product-card" data-name="Frey TN-100" data-brand="Frey" data-img="assets/tonometers/tn100.webp" data-desc="Frey Non-contact Tonometer TN-100 is a modern diagnostic device, featuring fast, accurate examinations ensuring optimal levels of patient comfort undergoing noninvasive measurement of intraocular pressure. TN-100 measurement is fully automated, saving time for user and patient. Patient data storage capability and measurement values for 4000 patient data base included. Patient examination record and database is available immediately upon completion of examination. Individual patient examination or entire patient history can printed with simple one touch. Internal printer simplifies record keeping." data-brochure="https://static1.squarespace.com/static/5eb7d8976344bb2240e91fc8/t/5fb685fdbc5faa7029cec1d8/1605797378992/Frey_Broszure_Non-Contact-Tonometer_ENG.pdf"><div class="product-img"><span class="product-badge">TONOMETERS</span><img src="assets/tonometers/tn100.webp" alt="Frey TN-100"></div><div class="product-body"><div class="product-brand">Frey</div><div class="product-name">Frey TN-100</div><span class="product-link">View Details →</span></div></div><div class="product-card" data-name="Keeler KAT / KAT-R" data-brand="Keeler" data-img="assets/tonometers/katr.webp" data-desc="The KAT R-type style applanation tonometer is designed to be used with the H series slit lamp (tower illumination). The R-type tonometer is fixed allowing for it to easily swing into and out of position as needed without being removed. Each of these applanation tonometer units contains a calibration arm and a re-usable tonometer cone. The Goldmann principle is considered to be the most prevalent method of tonometry, as it is the most widely accepted method of determining the approximate intraocular pressure. The Keeler-manufactured Goldmann tonometers are designed and built to our exacting standards to give you the accuracy and quality you expect from a Keeler device." data-brochure="https://static1.squarespace.com/static/5eb7d8976344bb2240e91fc8/t/5fb6862cf88a490202af4ee5/1605797422204/Keeler+KAT.pdf"><div class="product-img"><span class="product-badge">TONOMETERS</span><img src="assets/tonometers/katr.webp" alt="Keeler KAT / KAT-R"></div><div class="product-body"><div class="product-brand">Keeler</div><div class="product-name">Keeler KAT / KAT-R</div><span class="product-link">View Details →</span></div></div><div class="product-card" data-name="Huvitz HNT-1" data-brand="Huvitz" data-img="assets/tonometers/hnt1.webp" data-desc="Soft & Smart Puffing, Corneal Thickness Compensation, Combined with Great Economical Value<br><br>A New Standard in Intraocular Pressure Measurement.<br>The new tonometer HNT-1/1P measures customized intraocular pressure with smart function auto-adjustable puffing intensity. Intuitive interface based on corneal thickness to compensate for IOP value, produces accurate measuring data immediately and effortlessly." data-brochure="https://static1.squarespace.com/static/5eb7d8976344bb2240e91fc8/t/5fb6865622f47f42480a05e8/1605797472889/HNT-1_eng.pdf"><div class="product-img"><span class="product-badge">TONOMETERS</span><img src="assets/tonometers/hnt1.webp" alt="Huvitz HNT-1"></div><div class="product-body"><div class="product-brand">Huvitz</div><div class="product-name">Huvitz HNT-1</div><span class="product-link">View Details →</span></div></div><div class="product-card" data-name="Accutome Accupen" data-brand="Accutome" data-img="assets/tonometers/accupen.webp" data-desc="Gravity Offset Technology provides precise IOP measurements with less calibration compared to other handheld tonometers. Micro strain gauge technology combined with proprietary algorithms provide reproducible results.<br><br>• Ergonomic design combined with sighting lines allow for easy visualization of the cornea, facilitating both centralization and perpendicularity.<br>• Contoured molding with a large, visable LCD allows the AccuPen to be used ambidextrously and fit comfortably in any size hand.<br>• Eliminates the constant need for 'up, down and around' calibration.<br>• Long lasting lithium battery lasts up to 15,000 readings.<br>• Weighs only 3.0oz and comes with custom, heavy duty traveling case and lanyard for safe transportation.<br>• Takes fast measurements with patient in any position. Frees up valuable office space.<br>• Stores and averages nine measurements. Built in IOP Correction Calculator adjusts IOP based on central corneal thickness." data-brochure="https://d163axztg8am2h.cloudfront.net/static/doc/2c/88/8b36173b989cfc0fd5ad4352711c.pdf"><div class="product-img"><span class="product-badge">TONOMETERS</span><img src="assets/tonometers/accupen.webp" alt="Accutome Accupen"></div><div class="product-body"><div class="product-brand">Accutome</div><div class="product-name">Accutome Accupen</div><span class="product-link">View Details →</span></div></div><div class="product-card" data-name="Keeler Tonocare" data-brand="Keeler" data-img="assets/tonometers/tonocare.webp" data-desc="The TonoCare is set to revolutionise the hand-held market. Designed and built with patient comfort in mind, the TonoCare is truly simple to use and gives consistently fast, accurate and reliable readings. Whatever the mobility of the patient and wherever it's being used, the TonoCare offers exceptional performance time and time again." data-brochure="https://drive.google.com/file/d/17EaEcicLQFfrZ-NdjkghihlHrCNfbdih/view"><div class="product-img"><span class="product-badge">TONOMETERS</span><img src="assets/tonometers/tonocare.webp" alt="Keeler Tonocare"></div><div class="product-body"><div class="product-brand">Keeler</div><div class="product-name">Keeler Tonocare</div><span class="product-link">View Details →</span></div></div></div>
+                        <div id="optLoupes" class="product-grid" style="display: none;"><div class="product-card" data-name="Keeler Indirect Ophthalmoscopes" data-brand="Keeler" data-img="assets/loupes/ind-ophth.webp" data-desc="<strong>Vantage Plus LED Indirect Ophthalmoscope</strong><br>The LED cooler colour provides brighter, whiter illumination, longer battery life, and freedom from purchasing bulbs. The LED life expectancy is up to 10,000 hours.<br>Clinically, the superior optics combined with the LED illumination could provide greater detail, allowing you to find retinal pathology that was not visible with the Xenon bulb BIO's.<br><br><strong>Spectra Iris Indirect Ophthalmoscope</strong><br>Spectra Plus has been specifically designed as a compact, lightweight and portable indirect with big benefits for professionals on the move. It can be tucked away in its neat carrying case or hung around your neck when not in use.<br>LED long lasting illumination and - unbelievably - no more bulbs. That's right! No more bulbs! Just a long lasting, white homogeneous light patch." data-brochure="https://www.keelerusa.com/pub/media/productattachments/files/i/f/ifu-spectra_iris_ep59-19156-all-en-0521-rev_e.pdf"><div class="product-img"><span class="product-badge">LOUPES/OPHTHALMOSCOPE</span><img src="assets/loupes/ind-ophth.webp" alt="Keeler Indirect Ophthalmoscopes"></div><div class="product-body"><div class="product-brand">Keeler</div><div class="product-name">Keeler Indirect Ophthalmoscopes</div><span class="product-link">View Details →</span></div></div><div class="product-card" data-name="Keeler Loupes" data-brand="Keeler" data-img="assets/loupes/loupes.webp" data-desc="If you think all loupes are the same, think again, you'll see the difference with Keeler Loupes. Top quality laser aligned optics provide you with superb fields of view and outstanding magnification." data-brochure="https://www.keelerusa.com/pub/media/productattachments/files/k/e/keeler_surgical_loupes_catalog.pdf"><div class="product-img"><span class="product-badge">LOUPES/OPHTHALMOSCOPE</span><img src="assets/loupes/loupes.webp" alt="Keeler Loupes"></div><div class="product-body"><div class="product-brand">Keeler</div><div class="product-name">Keeler Loupes</div><span class="product-link">View Details →</span></div></div><div class="product-card" data-name="Keeler Direct Ophthalmoscope and Retinoscope" data-brand="Keeler" data-img="assets/loupes/dir-ophth.webp" data-desc="A combination of optical perfection, superb ergonomics and versatile features make Keeler direct ophthalmoscopes the ideal choice. Whatever your requirement from basic examination to detailed diagnosis, there is a Keeler ophthalmoscope for you." data-brochure="https://www.keeler.co.uk/pub/media/wysiwyg/pdf/BRO-Direct_Ophthalmoscopes-MDR-ALL-EN-0621-REV_B.pdf"><div class="product-img"><span class="product-badge">LOUPES/OPHTHALMOSCOPE</span><img src="assets/loupes/dir-ophth.webp" alt="Keeler Direct Ophthalmoscope and Retinoscope"></div><div class="product-body"><div class="product-brand">Keeler</div><div class="product-name">Keeler Direct Ophthalmoscope and Retinoscope</div><span class="product-link">View Details →</span></div></div></div>
+                        <div id="optRefraction" class="product-grid" style="display: none;"><div class="product-card" data-name="Huvitz HCP 7000 Chart Projector" data-brand="Huvitz" data-img="assets/refraction/hcp7000.webp" data-desc="Chart projector with semi-permanent LED light source" data-brochure="https://drive.google.com/file/d/18hvqssh7KTjnsufXhtobu-6XIxy5vQjb/view"><div class="product-img"><span class="product-badge">REFRACTION</span><img src="assets/refraction/hcp7000.webp" alt="Huvitz HCP 7000 Chart Projector"></div><div class="product-body"><div class="product-brand">Huvitz</div><div class="product-name">Huvitz HCP 7000 Chart Projector</div><span class="product-link">View Details →</span></div></div><div class="product-card" data-name="Charops CCP 9000 Chart Projector" data-brand="Charops" data-img="assets/refraction/ccp9000.webp" data-desc="The CCP-9000 with 41 chart including Red/Green and polarizing filters are the new solution for Binocular balance test, Stereo test, Aniseikonia test, Fusion Test." data-brochure="https://drive.google.com/file/d/1O4yNiskJeuV-5PE_RKnHhwslwHYrA6vW/view"><div class="product-img"><span class="product-badge">REFRACTION</span><img src="assets/refraction/ccp9000.webp" alt="Charops CCP 9000 Chart Projector"></div><div class="product-body"><div class="product-brand">Charops</div><div class="product-name">Charops CCP 9000 Chart Projector</div><span class="product-link">View Details →</span></div></div><div class="product-card" data-name="Huvitz HDR-9000" data-brand="Huvitz" data-img="assets/refraction/hdr9000.webp" data-desc="21 Point Exam removes complex knowledge or experience and now everyone can perform refraction easily without expertise." data-brochure="https://drive.google.com/file/d/1cywEO9TLc2xRVzsPK6K6k2_pwdpfgxVs/view"><div class="product-img"><span class="product-badge">REFRACTION</span><img src="assets/refraction/hdr9000.webp" alt="Huvitz HDR-9000"></div><div class="product-body"><div class="product-brand">Huvitz</div><div class="product-name">Huvitz HDR-9000</div><span class="product-link">View Details →</span></div></div><div class="product-card" data-name="HUVITZ HRT-7000" data-brand="Huvitz" data-img="assets/refraction/hrt7000.webp" data-desc="Another frontier step in refraction table system with unique handle mechanism: more comfortable and convenient HRT-7000" data-brochure="https://drive.google.com/file/d/10OqVHJEJVpplbqoFundJTOiL6ruExaeo/view"><div class="product-img"><span class="product-badge">REFRACTION</span><img src="assets/refraction/hrt7000.webp" alt="HUVITZ HRT-7000"></div><div class="product-body"><div class="product-brand">Huvitz</div><div class="product-name">HUVITZ HRT-7000</div><span class="product-link">View Details →</span></div></div><div class="product-card" data-name="HUVITZ HLM 9000" data-brand="Huvitz" data-img="assets/refraction/hlm9000.webp" data-desc="Another Jump in Accuracy, Wavefront Tech<br>Reliable Data with Maximized Satisfaction" data-brochure="https://drive.google.com/file/d/1x2HRuEauxxX1noo_1EwdE8hcfoQVnUMG/view"><div class="product-img"><span class="product-badge">REFRACTION</span><img src="assets/refraction/hlm9000.webp" alt="HUVITZ HLM 9000"></div><div class="product-body"><div class="product-brand">Huvitz</div><div class="product-name">HUVITZ HLM 9000</div><span class="product-link">View Details →</span></div></div><div class="product-card" data-name="Charops CLM 1 Digital Lensmeter" data-brand="Charops" data-img="assets/refraction/clm1.webp" data-desc="Huvitz Digital Lensmeter CLM-9000<br>Shows that supreme precision can be compatible with great comfort." data-brochure="https://drive.google.com/file/d/1cikgPmgivvhbfvZpZUbfU5FHWbAdiqo0/view"><div class="product-img"><span class="product-badge">REFRACTION</span><img src="assets/refraction/clm1.webp" alt="Charops CLM 1 Digital Lensmeter"></div><div class="product-body"><div class="product-brand">Charops</div><div class="product-name">Charops CLM 1 Digital Lensmeter</div><span class="product-link">View Details →</span></div></div><div class="product-card" data-name="Canton CT-60 Phoroptor Head" data-brand="Canton" data-img="assets/refraction/ct60.webp" data-desc="Concentrated operation and large scale and improving performance.Automatically connect between cross-cylinder lens and lens coordinates." data-brochure="http://www.chinacanton.com/product_detial_139_1.htm"><div class="product-img"><span class="product-badge">REFRACTION</span><img src="assets/refraction/ct60.webp" alt="Canton CT-60 Phoroptor Head"></div><div class="product-body"><div class="product-brand">Canton</div><div class="product-name">Canton CT-60 Phoroptor Head</div><span class="product-link">View Details →</span></div></div><div class="product-card" data-name="Rightway VT 6E Phoroptor Head" data-brand="Rightway" data-img="assets/refraction/vt6e.webp" data-desc="• Contour design elegant.<br>• With Sphere fast rotating disk, enabling the rapid adjustment<br>• The unique Cross Cylinder design, convenient and flexible." data-brochure="https://drive.google.com/file/d/1QizG9AGCPhD7kwsspP5wXXhpg9qKypU1/view"><div class="product-img"><span class="product-badge">REFRACTION</span><img src="assets/refraction/vt6e.webp" alt="Rightway VT 6E Phoroptor Head"></div><div class="product-body"><div class="product-brand">Rightway</div><div class="product-name">Rightway VT 6E Phoroptor Head</div><span class="product-link">View Details →</span></div></div><div class="product-card" data-name="Frey CP 600 Chart Panel" data-brand="Frey" data-img="assets/refraction/cp600.webp" data-desc="CP-600P is an ophthalmic chart panel used for testing patients vision system quality, refraction state and stereo vision capabilities. Aditionally it allows to test patient ability to recognize contrast and validate color recognition." data-brochure="https://drive.google.com/file/d/14b85836EpYpH5nKOOqbKBPG-K0SGs5L4/view"><div class="product-img"><span class="product-badge">REFRACTION</span><img src="assets/refraction/cp600.webp" alt="Frey CP 600 Chart Panel"></div><div class="product-body"><div class="product-brand">Frey</div><div class="product-name">Frey CP 600 Chart Panel</div><span class="product-link">View Details →</span></div></div></div>
+                        <div id="optEdging" class="product-grid" style="display: none;"><div class="product-card" data-name="HUVITZ HPE-410" data-brand="Huvitz" data-img="assets/edging/hpe410.webp" data-desc="HUVITZ HPE-410 Combining amazing speed and solid stability." data-brochure="#" data-no-download="true"><div class="product-img"><span class="product-badge">EDGING CENTER</span><img src="assets/edging/hpe410.webp" alt="HUVITZ HPE-410"></div><div class="product-body"><div class="product-brand">Huvitz</div><div class="product-name">HUVITZ HPE-410</div><span class="product-link">View Details →</span></div></div><div class="product-card" data-name="CANTON ALE 906" data-brand="Canton" data-img="assets/edging/ale906.webp" data-desc="Canton ALE 906 Edging Machine Adopt the advanced technology, the complete edging procedure." data-brochure="#" data-no-download="true"><div class="product-img"><span class="product-badge">EDGING CENTER</span><img src="assets/edging/ale906.webp" alt="CANTON ALE 906"></div><div class="product-body"><div class="product-brand">Canton</div><div class="product-name">CANTON ALE 906</div><span class="product-link">View Details →</span></div></div><div class="product-card" data-name="CANTON CT5401N" data-brand="Canton" data-img="assets/edging/ct5401n.webp" data-desc="CANTON CT5401N Drilling Machine Double-side drilling system, running without cracks, ideal for drilling holes in glass and plastic lenses" data-brochure="#" data-no-download="true"><div class="product-img"><span class="product-badge">EDGING CENTER</span><img src="assets/edging/ct5401n.webp" alt="CANTON CT5401N"></div><div class="product-body"><div class="product-brand">Canton</div><div class="product-name">CANTON CT5401N</div><span class="product-link">View Details →</span></div></div><div class="product-card" data-name="CANTON CT5303" data-brand="Canton" data-img="assets/edging/ct5303.webp" data-desc="CANTON CT5303 Polishing Machine A clear machine hood allows for continual inspection of the lens polishing, reduces noise and aids dust collection" data-brochure="#" data-no-download="true"><div class="product-img"><span class="product-badge">EDGING CENTER</span><img src="assets/edging/ct5303.webp" alt="CANTON CT5303"></div><div class="product-body"><div class="product-brand">Canton</div><div class="product-name">CANTON CT5303</div><span class="product-link">View Details →</span></div></div><div class="product-card" data-name="CANTON CT5511" data-brand="Canton" data-img="assets/edging/ct5511.webp" data-desc="CANTON CT5511 Grooving Machine Adopt new cutter wheel for grooving" data-brochure="#" data-no-download="true"><div class="product-img"><span class="product-badge">EDGING CENTER</span><img src="assets/edging/ct5511.webp" alt="CANTON CT5511"></div><div class="product-body"><div class="product-brand">Canton</div><div class="product-name">CANTON CT5511</div><span class="product-link">View Details →</span></div></div><div class="product-card" data-name="CANTON CT4215 LENSMETER" data-brand="Canton" data-img="assets/edging/ct24215.webp" data-desc="CANTON CT4215 LENSMETER" data-brochure="#" data-no-download="true"><div class="product-img"><span class="product-badge">EDGING CENTER</span><img src="assets/edging/ct24215.webp" alt="CANTON CT4215 LENSMETER"></div><div class="product-body"><div class="product-brand">Canton</div><div class="product-name">CANTON CT4215 LENSMETER</div><span class="product-link">View Details →</span></div></div></div>
+                    </section>
+
+                    <!-- HOSPITAL SECTION -->
+                    <section id="hospital" class="content-section">
+                        <div class="section-header">
+                            <div class="section-label">Equipment</div>
+                            <h2 class="section-title-main">Hospital Equipment</span></h2>
+                            <p class="section-sub">Complete operating room and clinical solutions</p>
+                        </div>
+                        <div class="product-grid">
+                            <div class="product-card" data-name="Huger Flexible Endoscope" data-brand="Huger Medical" data-img="assets/hospequip/endoscope.webp" data-desc="High-definition flexible endoscope for precise examinations." data-brochure="#" data-no-download="true">
+                                <div class="product-img"><span class="product-badge">HOSPITAL EQUIPMENT</span><img src="assets/hospequip/endoscope.webp" alt="Huger Flexible Endoscope"></div>
+                                <div class="product-body">
+                                    <div class="product-brand">Huger Medical</div>
+                                    <div class="product-name">Huger Flexible Endoscope</div><span class="product-link">View Details →</span></div>
+                            </div>
+                            <div class="product-card" data-name="Micare OR Lamps" data-brand="Micare Surgical" data-img="assets/hospequip/lamps.webp" data-desc="LED surgical lights with adjustable intensity." data-brochure="#" data-no-download="true">
+                                <div class="product-img"><span class="product-badge">HOSPITAL EQUIPMENT</span><img src="assets/hospequip/lamps.webp" alt="Micare OR Lamps"></div>
+                                <div class="product-body">
+                                    <div class="product-brand">Micare Surgical</div>
+                                    <div class="product-name">Micare OR Lamps</div><span class="product-link">View Details →</span></div>
+                            </div>
+                            <div class="product-card" data-name="AHT Vein Detector" data-brand="AHT Medical" data-img="assets/hospequip/detector.webp" data-desc="Portable vein detection system for easy access." data-brochure="#" data-no-download="true">
+                                <div class="product-img"><span class="product-badge">HOSPITAL EQUIPMENT</span><img src="assets/hospequip/detector.webp" alt="AHT Vein Detector"></div>
+                                <div class="product-body">
+                                    <div class="product-brand">AHT Medical</div>
+                                    <div class="product-name">AHT Vein Detector</div><span class="product-link">View Details →</span></div>
+                            </div>
+                            <div class="product-card" data-name="Puao Anesthesia Machine" data-brand="Puao Medical" data-img="assets/hospequip/ventilators.webp" data-desc="Advanced anesthesia workstation with ventilation." data-brochure="#" data-no-download="true">
+                                <div class="product-img"><span class="product-badge">HOSPITAL EQUIPMENT</span><img src="assets/hospequip/ventilators.webp" alt="Puao Anesthesia Machine"></div>
+                                <div class="product-body">
+                                    <div class="product-brand">Puao Medical</div>
+                                    <div class="product-name">Puao Anesthesia Machine</div><span class="product-link">View Details →</span></div>
+                            </div>
+                            <div class="product-card" data-name="Vanry Hospital Beds" data-brand="Vanry Medical" data-img="assets/hospequip/beds.webp" data-desc="Electric ICU beds with patient monitoring system." data-brochure="#" data-no-download="true">
+                                <div class="product-img"><span class="product-badge">HOSPITAL EQUIPMENT</span><img src="assets/hospequip/beds.webp" alt="Vanry Hospital Beds"></div>
+                                <div class="product-body">
+                                    <div class="product-brand">Vanry Medical</div>
+                                    <div class="product-name">Vanry Hospital Beds</div><span class="product-link">View Details →</span></div>
+                            </div>
+                            <div class="product-card" data-name="Cornley Blood Gas Analyzer" data-brand="Cornley" data-img="assets/hospequip/analyzer.webp" data-desc="Compact blood gas and electrolyte analyzer." data-brochure="#" data-no-download="true">
+                                <div class="product-img"><span class="product-badge">HOSPITAL EQUIPMENT</span><img src="assets/hospequip/analyzer.webp" alt="Cornley Blood Gas Analyzer"></div>
+                                <div class="product-body">
+                                    <div class="product-brand">Cornley</div>
+                                    <div class="product-name">Cornley Blood Gas Analyzer</div><span class="product-link">View Details →</span></div>
+                            </div>
+                            <div class="product-card" data-name="Techartmed Operating Tables" data-brand="Techartmed" data-img="assets/hospequip/tables.webp" data-desc="Motorized surgical tables with multiple positioning." data-brochure="#" data-no-download="true">
+                                <div class="product-img"><span class="product-badge">HOSPITAL EQUIPMENT</span><img src="assets/hospequip/tables.webp" alt="Techartmed Operating Tables"></div>
+                                <div class="product-body">
+                                    <div class="product-brand">Techartmed</div>
+                                    <div class="product-name">Techartmed Operating Tables</div><span class="product-link">View Details →</span></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- LENSES SECTION -->
+                    <section id="eyewear" class="content-section">
+                        <div class="section-header">
+                            <div class="section-label">Ophthalmic</div>
+                            <h2 class="section-title-main">Lenses & Eyewear</span></h2>
+                            <p class="section-sub">Quality optics with modern design and advanced materials</p>
+                        </div>
+                        <div class="feature-lenses-grid">
+                            <div class="lens-card" data-name="Ophthalmic Lenses" data-brand="HDPro / STAR-LITE / HDProRelax / POLY-LITE / sunreactor / UV420 / 420UVSR" data-img="assets/lenses-eyewear/1landscape.png" data-desc="Progressive, anti-glare, blue-block, and high-index lenses. Premium quality ophthalmic lenses for all prescription needs."
+                                data-brochure="https://drive.google.com/file/d/1vWE_A10x2GcTY2LXbdxmSKmwyYV0oPFs/view"><img src="assets/lenses-eyewear/1landscape.png" alt="Ophthalmic Lenses" loading="lazy">
+                                <div class="lens-body">
+                                    <h3>Ophthalmic Lenses</h3><span class="lens-link">View Details →</span></div>
+                            </div>
+                            <div class="lens-card" data-name="Eyewear Collection" data-brand="CHARMANT / LineArt CHARMANT / EYEsCLOUD" data-img="assets/lenses-eyewear/2landscape.png" data-desc="Titanium, acetate, and sport frames. Designer collections from top brands including Ray-Ban, Oakley, and more."
+                                data-brochure="https://drive.google.com/file/d/1jdqYl9CYOSdSD7P9czhW-Khar4pG4UVa/view"><img src="assets/lenses-eyewear/2landscape.png" alt="Eyewear Collection" loading="lazy">
+                                <div class="lens-body">
+                                    <h3>Eyewear Collection</h3><span class="lens-link">View Details →</span></div>
+                            </div>
+                        </div>
+                    </section>
+                </section>
+            </main>
+        </div>
+
+        <footer class="footer">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <a href="index.html" class="flex items-center gap-2 mb-4">
+                        <img src="Assets/MTC%20LOGO.webp" alt="MTC Logo" class="h-10 w-auto object-contain">
+                        <span class="font-bold text-lg text-white">Maria Theresa Commercial Inc.</span>
+                    </a>
+                    <p class="text-sm text-white/80 leading-relaxed">
+                        Your Partner for Better Vision. Serving healthcare providers since 1969 with quality optical and medical equipment.
+                    </p>
+                    <div class="flex gap-4 mt-4">
+                        <a href="https://www.facebook.com/mtcoptomedicinc" target="_blank" rel="noopener noreferrer" class="text-[#87ADD0] hover:text-white transition"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-[#87ADD0] hover:text-white transition"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="text-[#87ADD0] hover:text-white transition"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h6 class="text-white font-semibold mb-4">Quick Links</h6>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="index.html" class="text-white/70 hover:text-white transition">Home</a></li>
+                        <li><a href="about.html" class="text-white/70 hover:text-white transition">About Us</a></li>
+                        <li><a href="partners.html" class="text-white/70 hover:text-white transition">Partners</a></li>
+                        <li><a href="products.html" class="text-white hover:text-rose-400 transition font-medium">Products</a></li>
+                        <li><a href="location.html" class="text-white/70 hover:text-white transition">Branches</a></li>
+                        <li><a href="contact_us.html" class="text-white/70 hover:text-white transition">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h6 class="text-white font-semibold mb-4">Products</h6>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="products.html#ophthalmology" class="text-white/70 hover:text-white transition">Ophthalmology Equipments</a></li>
+                        <li><a href="products.html#ent" class="text-white/70 hover:text-white transition">ENT Instruments</a></li>
+                        <li><a href="products.html#optical" class="text-white/70 hover:text-white transition">Optical Instruments</a></li>
+                        <li><a href="products.html#hospital" class="text-white/70 hover:text-white transition">Hospital Equipments</a></li>
+                        <li><a href="products.html#eyewear" class="text-white/70 hover:text-white transition">Lenses & Eyewear</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h6 class="text-white font-semibold mb-4">Contact Us</h6>
+                    <ul class="space-y-2 text-sm text-white/70">
+                        <li class="flex items-center gap-2"><i class="fas fa-phone text-[#87ADD0]"></i> +632 8 813 1351</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-envelope text-[#87ADD0]"></i> sales@mtcph.com</li>
+                        <li class="flex items-start gap-2"><i class="fas fa-map-marker-alt text-[#87ADD0] mt-1"></i> <span>OHI Bldg., 179 Yakal St., Makati City</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-white/10 mt-8 pt-6 text-center">
+                <p class="text-xs text-white/50">© 2026 MTC Opto-Medic Inc., All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    </div>
+
+    <div class="modal-overlay" id="productModal">
+        <div class="modal-box"><button class="modal-close" id="closeModal">×</button>
+            <div class="modal-container">
+                <div class="modal-image-section"><img class="modal-img" id="modalImg" alt="Product image" style="display: block;">
+                    <div class="modal-video" id="modalVideo" style="display: none;"><iframe id="modalIframe" width="100%" height="100%" src="" frameborder="0" allowfullscreen></iframe></div>
+                </div>
+                <div class="modal-content-section">
+                    <div class="modal-brand" id="modalBrand"></div>
+                    <h3 class="modal-title" id="modalTitle"></h3>
+                    <p class="modal-desc" id="modalDesc"></p>
+                    <button class="btn-download" id="downloadBrochureBtn"><i class="fas fa-download"></i> Download Brochure</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="fixed bottom-6 left-6 w-12 h-12 bg-[#164487] text-white rounded-full shadow-lg flex items-center justify-center opacity-0 invisible transition-all duration-300 z-40 md:opacity-0 md:invisible hover:bg-[#0f3468] hover:scale-105" aria-label="Back to top">
+        <i class="fas fa-chevron-up text-lg"></i>
+    </button>
+
+    <script src="AI/ai-assistant-loader.js"></script>
+
+    <script>
+        let currentBrochureLink = '#';
+        let hideDownloadButton = false;
+
+        function showModal(name, brand, img, desc, isVideo, brochureLink, noDownload = false) {
+            currentBrochureLink = brochureLink || '#';
+            hideDownloadButton = noDownload;
+            document.getElementById('modalTitle').textContent = name;
+            document.getElementById('modalBrand').textContent = brand;
+            document.getElementById('modalDesc').innerHTML = desc.replace(/\n/g, '<br>');
+
+            const downloadBtn = document.getElementById('downloadBrochureBtn');
+            if (hideDownloadButton) {
+                downloadBtn.style.display = 'none';
+            } else {
+                downloadBtn.style.display = 'inline-flex';
+                if (brand === 'PENTAX' || brand === 'CHAMMED' || brand === 'KAPS' || brand === 'OUMAN') {
+                    downloadBtn.innerHTML = '<i class="fas fa-external-link-alt"></i> Learn More';
+                } else {
+                    downloadBtn.innerHTML = '<i class="fas fa-download"></i> Download Brochure';
+                }
+            }
+
+            const modalImg = document.getElementById('modalImg');
+            const modalVideo = document.getElementById('modalVideo');
+            const modalIframe = document.getElementById('modalIframe');
+            if (isVideo === true) {
+                modalImg.style.display = 'none';
+                modalVideo.style.display = 'block';
+                modalIframe.src = img;
+                document.getElementById('productModal').classList.add('active');
+            } else {
+                modalImg.style.display = 'block';
+                modalVideo.style.display = 'none';
+                document.getElementById('productModal').classList.add('active');
+                const tempImg = new Image();
+                tempImg.onload = function() {
+                    modalImg.src = img;
+                    modalImg.style.opacity = '1';
+                };
+                tempImg.src = img;
+                if (modalIframe) modalIframe.src = '';
+            }
+        }
+
+        document.getElementById('downloadBrochureBtn').addEventListener('click', function() {
+            window.open(currentBrochureLink, '_blank');
+        });
+
+        function attachCardEvents() {
+            document.querySelectorAll('.product-card, .lens-card, .lenses-special-card').forEach(el => {
+                el.removeEventListener('click', el.clickHandler);
+                el.clickHandler = function() {
+                    const isHospital = this.dataset.noDownload === 'true';
+                    showModal(
+                        this.dataset.name,
+                        this.dataset.brand,
+                        this.dataset.img,
+                        this.dataset.desc,
+                        this.dataset.isVideo === 'true',
+                        this.dataset.brochure || '#',
+                        isHospital
+                    );
+                };
+                el.addEventListener('click', el.clickHandler);
+            });
+        }
+
+        attachCardEvents();
+
+        const specialLens = document.getElementById('lensesProduct');
+        if (specialLens) {
+            specialLens.removeEventListener('click', specialLens.clickHandler);
+            specialLens.clickHandler = function() {
+                showModal(
+                    this.dataset.name,
+                    this.dataset.brand,
+                    this.dataset.img,
+                    this.dataset.desc,
+                    this.dataset.isVideo === 'true',
+                    this.dataset.brochure || '#',
+                    false
+                );
+            };
+            specialLens.addEventListener('click', specialLens.clickHandler);
+        }
+
+        document.getElementById('closeModal').onclick = function() {
+            document.getElementById('productModal').classList.remove('active');
+            document.getElementById('modalImg').style.opacity = '0';
+            document.getElementById('modalImg').src = '';
+            document.getElementById('modalIframe').src = '';
+        };
+        document.getElementById('productModal').addEventListener('click', function(e) {
+            if (e.target.id === 'productModal') {
+                document.getElementById('productModal').classList.remove('active');
+                document.getElementById('modalImg').style.opacity = '0';
+                document.getElementById('modalImg').src = '';
+                document.getElementById('modalIframe').src = '';
+            }
+        });
+
+        if (localStorage.getItem('darkMode') === 'true') {
+            document.body.classList.add('dark-mode');
+            document.documentElement.classList.add('dark-mode');
+        }
+
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+            document.documentElement.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            localStorage.setItem('darkMode', isDark);
+            updateCriticalStyles(isDark);
+        }
+
+        function updateCriticalStyles(isDark) {
+            const style = document.getElementById('dark-mode-critical');
+            if (!style) return;
+            if (isDark) {
+                style.textContent = 'html.dark-mode body { background: #0f172a !important; color: #e2e8f0 !important; } html.dark-mode header { background: rgba(30,41,59,0.95) !important; }';
+            } else {
+                style.textContent = '';
+            }
+        }
+
+        if (localStorage.getItem('darkMode') === 'true') {
+            updateCriticalStyles(true);
+        }
+
+        document.getElementById('darkModeToggle')?.addEventListener('click', toggleDarkMode);
+        document.getElementById('darkModeToggleMobile')?.addEventListener('click', toggleDarkMode);
+        document.getElementById('darkModeToggleTablet')?.addEventListener('click', toggleDarkMode);
+
+        const menuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuIcon = document.getElementById('mobileMenuIcon');
+        if (menuBtn && mobileMenu) {
+            menuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+                if (menuIcon) {
+                    if (mobileMenu.classList.contains('hidden')) {
+                        menuIcon.classList.remove('fa-times');
+                        menuIcon.classList.add('fa-bars');
+                    } else {
+                        menuIcon.classList.remove('fa-bars');
+                        menuIcon.classList.add('fa-times');
+                    }
+                }
+            });
+        }
+
+        const tabletMenuBtn = document.getElementById('tabletMenuBtn');
+        const tabletMenu = document.getElementById('tabletMenu');
+        const tabletMenuIcon = document.getElementById('tabletMenuIcon');
+        if (tabletMenuBtn && tabletMenu && !tabletMenuBtn.hasAttribute('onclick')) {
+            tabletMenuBtn.addEventListener('click', () => {
+                const isHidden = tabletMenu.style.display === 'none' || tabletMenu.style.display === '';
+                tabletMenu.style.display = isHidden ? 'block' : 'none';
+                if (tabletMenuIcon) {
+                    if (isHidden) {
+                        tabletMenuIcon.classList.remove('fa-bars');
+                        tabletMenuIcon.classList.add('fa-times');
+                    } else {
+                        tabletMenuIcon.classList.remove('fa-times');
+                        tabletMenuIcon.classList.add('fa-bars');
+                    }
+                }
+            });
+        }
+
+        // Filter functions
+        const diagnosticsDiv = document.getElementById('diagnosticsProducts');
+        const lasersDiv = document.getElementById('lasersProducts');
+        const surgeryDiv = document.getElementById('surgeryProducts');
+        const basicDiv = document.getElementById('basicProducts');
+        const lensesSpecialEl = document.getElementById('lensesProduct');
+        const diagSubDiv = document.getElementById('diagnosticsSubTabs');
+        const laserSubDiv = document.getElementById('lasersSubTabs');
+        const surgerySubDiv = document.getElementById('surgerySubTabs');
+        const basicSubDiv = document.getElementById('basicSubTabs');
+        const diagSubTabs = document.querySelectorAll('#diagnosticsSubTabs .sub-filter-tab');
+        const laserSubTabs = document.querySelectorAll('#lasersSubTabs .sub-filter-tab');
+        const surgerySubTabs = document.querySelectorAll('#surgerySubTabs .sub-filter-tab');
+        const basicSubTabs = document.querySelectorAll('#basicSubTabs .sub-filter-tab');
+
+        function resetSubTabsToAll(tabs) {
+            tabs.forEach(t => t.classList.remove('active'));
+            if (tabs.length) tabs[0].classList.add('active');
+        }
+
+        function filterBySubcategory(container, subcat) {
+            if (!container) return;
+            const cards = container.querySelectorAll('.product-card');
+            cards.forEach(card => {
+                if (subcat === 'lenses') {
+                    card.style.display = (card.dataset.subcat === 'lenses') ? 'block' : 'none';
+                } else {
+                    card.style.display = (subcat === 'all' || card.dataset.subcat === subcat) ? 'block' : 'none';
+                }
+            });
+        }
+
+        if (diagSubTabs.length) {
+            diagSubTabs.forEach(tab => tab.addEventListener('click', function() {
+                diagSubTabs.forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                filterBySubcategory(diagnosticsDiv, this.dataset.subfilter);
+            }));
+        }
+        if (laserSubTabs.length) {
+            laserSubTabs.forEach(tab => tab.addEventListener('click', function() {
+                laserSubTabs.forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                filterBySubcategory(lasersDiv, this.dataset.subfilter);
+            }));
+        }
+        if (surgerySubTabs.length) {
+            surgerySubTabs.forEach(tab => tab.addEventListener('click', function() {
+                surgerySubTabs.forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                filterBySubcategory(surgeryDiv, this.dataset.subfilter);
+            }));
+        }
+        if (basicSubTabs.length) {
+            basicSubTabs.forEach(tab => tab.addEventListener('click', function() {
+                basicSubTabs.forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                const subcat = this.dataset.subfilter;
+                if (subcat === 'lenses') {
+                    if (basicDiv) basicDiv.style.display = 'none';
+                    if (lensesSpecialEl) lensesSpecialEl.style.display = 'block';
+                } else {
+                    if (basicDiv) basicDiv.style.display = 'grid';
+                    if (lensesSpecialEl) lensesSpecialEl.style.display = 'none';
+                    filterBySubcategory(basicDiv, subcat);
+                }
+            }));
+        }
+
+        function switchToCategory(category) {
+            if (diagnosticsDiv) diagnosticsDiv.style.display = 'none';
+            if (lasersDiv) lasersDiv.style.display = 'none';
+            if (surgeryDiv) surgeryDiv.style.display = 'none';
+            if (basicDiv) basicDiv.style.display = 'none';
+            if (lensesSpecialEl) lensesSpecialEl.style.display = 'none';
+            if (diagSubDiv) diagSubDiv.style.display = 'none';
+            if (laserSubDiv) laserSubDiv.style.display = 'none';
+            if (surgerySubDiv) surgerySubDiv.style.display = 'none';
+            if (basicSubDiv) basicSubDiv.style.display = 'none';
+            if (category === 'diagnostics') {
+                if (diagnosticsDiv) diagnosticsDiv.style.display = 'grid';
+                if (diagSubDiv) diagSubDiv.style.display = 'flex';
+                if (diagSubTabs.length) {
+                    resetSubTabsToAll(diagSubTabs);
+                    filterBySubcategory(diagnosticsDiv, diagSubTabs[0] ? diagSubTabs[0].dataset.subfilter : 'posterior');
+                }
+            } else if (category === 'lasers') {
+                if (lasersDiv) lasersDiv.style.display = 'grid';
+                if (laserSubDiv) laserSubDiv.style.display = 'flex';
+                if (laserSubTabs.length) {
+                    resetSubTabsToAll(laserSubTabs);
+                    filterBySubcategory(lasersDiv, laserSubTabs[0] ? laserSubTabs[0].dataset.subfilter : 'yag');
+                }
+            } else if (category === 'surgery') {
+                if (surgeryDiv) surgeryDiv.style.display = 'grid';
+                if (surgerySubDiv) surgerySubDiv.style.display = 'flex';
+                if (surgerySubTabs.length) {
+                    resetSubTabsToAll(surgerySubTabs);
+                    filterBySubcategory(surgeryDiv, surgerySubTabs[0] ? surgerySubTabs[0].dataset.subfilter : 'microscopes');
+                }
+            } else if (category === 'basic') {
+                if (basicDiv) basicDiv.style.display = 'grid';
+                if (basicSubDiv) basicSubDiv.style.display = 'flex';
+                if (basicSubTabs.length) {
+                    resetSubTabsToAll(basicSubTabs);
+                    filterBySubcategory(basicDiv, basicSubTabs[0] ? basicSubTabs[0].dataset.subfilter : 'autorefractors');
+                }
+            }
+        }
+
+        const ophthTabs = document.querySelectorAll('#ophthTabs .filter-tab');
+        if (ophthTabs.length) {
+            ophthTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    ophthTabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    switchToCategory(this.dataset.filter);
+                });
+            });
+        }
+
+        function switchOpticalCategory(category) {
+            const optAutorefractors = document.getElementById('optAutorefractors');
+            const optSlitlamps = document.getElementById('optSlitlamps');
+            const optPerimeters = document.getElementById('optPerimeters');
+            const optTonometers = document.getElementById('optTonometers');
+            const optLoupes = document.getElementById('optLoupes');
+            const optRefraction = document.getElementById('optRefraction');
+            const optEdging = document.getElementById('optEdging');
+
+            if (optAutorefractors) optAutorefractors.style.display = 'none';
+            if (optSlitlamps) optSlitlamps.style.display = 'none';
+            if (optPerimeters) optPerimeters.style.display = 'none';
+            if (optTonometers) optTonometers.style.display = 'none';
+            if (optLoupes) optLoupes.style.display = 'none';
+            if (optRefraction) optRefraction.style.display = 'none';
+            if (optEdging) optEdging.style.display = 'none';
+
+            if (category === 'autorefractors' && optAutorefractors) optAutorefractors.style.display = 'grid';
+            else if (category === 'slitlamps' && optSlitlamps) optSlitlamps.style.display = 'grid';
+            else if (category === 'perimeters' && optPerimeters) optPerimeters.style.display = 'grid';
+            else if (category === 'tonometers' && optTonometers) optTonometers.style.display = 'grid';
+            else if (category === 'loupes' && optLoupes) optLoupes.style.display = 'grid';
+            else if (category === 'refraction' && optRefraction) optRefraction.style.display = 'grid';
+            else if (category === 'edging' && optEdging) optEdging.style.display = 'grid';
+        }
+
+        const opticalTabs = document.querySelectorAll('#opticalTabs .filter-tab');
+        if (opticalTabs.length) {
+            opticalTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    opticalTabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    const rawFilter = this.dataset.optfilter;
+                    const filter = rawFilter.replace(/[0-9]/g, '');
+                    switchOpticalCategory(filter);
+                });
+            });
+        }
+
+        switchToCategory('diagnostics');
+        switchOpticalCategory('autorefractors');
+
+// Mega menu navigation handlers
+        document.querySelectorAll('.mega-column ul li a[data-category]').forEach(function(link) {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                var category = this.dataset.category;
+                var targetSection = document.getElementById('ophthalmology');
+                if (targetSection) {
+                    targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    setTimeout(function() {
+                        var tab = document.querySelector('#ophthTabs .filter-tab[data-filter="' + category + '"]');
+                        if (tab) tab.click();
+                    }, 200);
+                }
+            });
+        });
+
+        document.querySelectorAll('.flyout-panel ul li a').forEach(function(link) {
+            link.addEventListener('click', function(e) {
+                e.stopPropagation();
+            });
+        });
+
+        document.querySelectorAll('.flyout-panel ul li a[data-subcat]').forEach(function(link) {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                var subcat = this.dataset.subcat;
+                var targetSection = document.getElementById('ophthalmology');
+                if (targetSection) {
+                    requestAnimationFrame(function() {
+                        targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        setTimeout(function() {
+                            var parentCategory = 'diagnostics';
+                            if (subcat === 'yag' || subcat === 'retina') parentCategory = 'lasers';
+                            else if (subcat === 'microscopes' || subcat === 'equipment') parentCategory = 'surgery';
+                            else if (['autorefractors1', 'slitlamps1', 'perimeters1', 'tonometers1', 'loupes1', 'lenses1'].indexOf(subcat) !== -1) parentCategory = 'basic';
+                            var tab = document.querySelector('#ophthTabs .filter-tab[data-filter="' + parentCategory + '"]');
+                            if (tab) tab.click();
+                            setTimeout(function() {
+                                var cleanSubcat = subcat.replace(/[0-9]/g, '');
+                                if (cleanSubcat === 'slitlamps') cleanSubcat = 'slitlamp';
+                                var subTab = document.querySelector('#' + parentCategory + 'SubTabs .sub-filter-tab[data-subfilter="' + cleanSubcat + '"]');
+                                if (subTab) subTab.click();
+                            }, 150);
+                        }, 200);
+                    });
+                }
+            });
+        });
+
+        document.querySelectorAll('.mega-column ul li a[data-optfilter]').forEach(function(link) {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                var optFilter = this.dataset.optfilter;
+                var targetSection = document.getElementById('optical');
+                if (targetSection) {
+                    requestAnimationFrame(function() {
+                        targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        setTimeout(function() {
+                            var cleanFilter = optFilter.replace(/[0-9]/g, '');
+                            var optTab = document.querySelector('#opticalTabs .filter-tab[data-optfilter="' + cleanFilter + '"]');
+                            if (optTab) optTab.click();
+                        }, 200);
+                    });
+                }
+            });
+        });
+
+        document.querySelectorAll('.mega-column h4 a, .mega-column > ul > li > a[href^="#"]').forEach(link => {
+            const href = link.getAttribute('href');
+            if (href && href !== '#' && !link.hasAttribute('data-optfilter') && !link.hasAttribute('data-subcat') && !link.hasAttribute('data-category')) {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = href.substring(1);
+                    const targetEl = document.getElementById(targetId);
+                    if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                });
+            }
+        });
+
+        // Handle hash navigation on page load
+        (function() {
+            const hash = window.location.hash.replace('#', '');
+            if (!hash) return;
+
+            const opticalFilters = ['autorefractors', 'slitlamps', 'perimeters', 'tonometers', 'loupes', 'refraction', 'edging'];
+            const opticalHashes = ['optautorefractors', 'optslitlamps', 'optperimeters', 'opttonometers', 'optloupes', 'optrefraction', 'optedging'];
+            const cleanHash = hash.replace(/[0-9]/g, '');
+
+            requestAnimationFrame(function() {
+                if (opticalHashes.includes(hash) || opticalFilters.includes(cleanHash)) {
+                    const targetSection = document.getElementById('optical');
+                    if (targetSection) {
+                        requestAnimationFrame(function() {
+                            targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                            setTimeout(function() {
+                                var filterKey = opticalHashes.includes(hash) ? cleanHash.replace('opt', '') : cleanHash;
+                                var optTab = document.querySelector('#opticalTabs .filter-tab[data-optfilter="' + filterKey + '"]');
+                                if (optTab) optTab.click();
+                            }, 250);
+                        });
+                    }
+                    return;
+                }
+
+var subcatMap = {
+                        'diagnostics': { parent: 'diagnostics', subfilter: null },
+                        'lasers': { parent: 'lasers', subfilter: null },
+                        'surgery': { parent: 'surgery', subfilter: null },
+                        'basic': { parent: 'basic', subfilter: null },
+                        'posterior': { parent: 'diagnostics', subfilter: 'posterior' },
+                        'ultrasound': { parent: 'diagnostics', subfilter: 'ultrasound' },
+                        'slitlamps': { parent: 'diagnostics', subfilter: 'slitlamp' },
+                        'slitlamp': { parent: 'diagnostics', subfilter: 'slitlamp' },
+                        'yag': { parent: 'lasers', subfilter: 'yag' },
+                        'retina': { parent: 'lasers', subfilter: 'retina' },
+                        'microscopes': { parent: 'surgery', subfilter: 'microscopes' },
+                        'equipment': { parent: 'surgery', subfilter: 'equipment' },
+                        'autorefractors': { parent: 'basic', subfilter: 'autorefractors' },
+                        'perimeters': { parent: 'basic', subfilter: 'perimeters' },
+                        'tonometers': { parent: 'basic', subfilter: 'tonometers' },
+                        'loupes': { parent: 'basic', subfilter: 'loupes' },
+                        'lenses': { parent: 'basic', subfilter: 'lenses' },
+                        'basicautorefractors': { parent: 'basic', subfilter: 'autorefractors' },
+                        'basicslitlamps': { parent: 'basic', subfilter: 'slitlamps' },
+                        'basicperimeters': { parent: 'basic', subfilter: 'perimeters' },
+                        'basictonometers': { parent: 'basic', subfilter: 'tonometers' },
+                        'basicloupes': { parent: 'basic', subfilter: 'loupes' },
+                        'basicLenses': { parent: 'basic', subfilter: 'lenses' }
+                    };
+
+                if (subcatMap[cleanHash]) {
+                    var info = subcatMap[cleanHash];
+                    var targetSection = document.getElementById('ophthalmology');
+                    if (targetSection) {
+                        requestAnimationFrame(function() {
+                            targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                            setTimeout(function() {
+                                var tab = document.querySelector('#ophthTabs .filter-tab[data-filter="' + info.parent + '"]');
+                                if (tab) tab.click();
+                                if (info.subfilter) {
+                                    setTimeout(function() {
+                                        var subTab = document.querySelector('#' + info.parent + 'SubTabs .sub-filter-tab[data-subfilter="' + info.subfilter + '"]');
+                                        if (subTab) subTab.click();
+                                    }, 150);
+                                }
+                            }, 250);
+                        });
+                    }
+                }
+            });
+        })();
+
+        const productsDropdown = document.querySelector('.products-dropdown');
+        if (window.innerWidth <= 768 && productsDropdown) {
+            const productsLink = productsDropdown.querySelector('.products-trigger');
+            if (productsLink) {
+                productsLink.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    productsDropdown.classList.toggle('active');
+                });
+            }
+        }
+
+        const flyoutItems = document.querySelectorAll('.has-flyout');
+        if (window.innerWidth <= 768) {
+            flyoutItems.forEach(item => {
+                const link = item.querySelector('a');
+                if (link) {
+                    link.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        item.classList.toggle('active');
+                    });
+                }
+            });
+        }
+
+        window.addEventListener('resize', function() {
+            const isMobile = window.innerWidth <= 768;
+            const productsDropdownEl = document.querySelector('.products-dropdown');
+            const flyoutItemsEl = document.querySelectorAll('.has-flyout');
+            if (isMobile && productsDropdownEl) {
+                const productsLink = productsDropdownEl.querySelector('.products-trigger');
+                if (productsLink) {
+                    productsLink.removeEventListener('click', function() {});
+                    productsLink.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        productsDropdownEl.classList.toggle('active');
+                    });
+                }
+                flyoutItemsEl.forEach(item => {
+                    const link = item.querySelector('a');
+                    if (link) {
+                        link.removeEventListener('click', function() {});
+                        link.addEventListener('click', function(e) {
+                            e.preventDefault();
+                            item.classList.toggle('active');
+                        });
+                    }
+                });
+            }
+        });
+
+// Page Loader - Fixed responsive version
+        function hidePageLoader() {
+            var loader = document.getElementById('pageLoader');
+            if (loader && !loader.classList.contains('hidden')) {
+                loader.classList.add('hidden');
+                setTimeout(function() {
+                    if (loader) loader.style.display = 'none';
+                }, 500);
+            }
+        }
+
+        // Hide on DOMContentLoaded (after a short delay to show loader)
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(hidePageLoader, 500);
+        });
+
+        // Hide on window load
+        window.addEventListener('load', function() {
+            setTimeout(hidePageLoader, 500);
+        });
+
+        // Force hide after 3 seconds max (absolute fallback)
+        setTimeout(function() {
+            hidePageLoader();
+        }, 3000);
+
+        // Back to Top Button - Mobile & Tablet Only
+        const backToTopBtn = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.innerWidth < 1024) {
+                if (window.scrollY > 300) {
+                    backToTopBtn.classList.remove('opacity-0', 'invisible');
+                    backToTopBtn.classList.add('opacity-100', 'visible');
+                } else {
+                    backToTopBtn.classList.add('opacity-0', 'invisible');
+                    backToTopBtn.classList.remove('opacity-100', 'visible');
+                }
+            }
+        });
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+
+</html>

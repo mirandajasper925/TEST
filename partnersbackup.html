@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Partners</title>
+    <link rel="icon" type="image/x-icon" href="Assets/MTC LOGO.ico">
+    <!-- Dark mode pre-load to prevent flash - default is light mode -->
+    <script>
+        if (localStorage.getItem('darkMode') === 'true') {
+            document.documentElement.classList.add('dark-mode');
+            document.body.classList.add('dark-mode');
+        }
+    </script>
+
+    <!-- Tailwind CSS v3 + Font Awesome Icons + Google Fonts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 JS for carousel -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+    <style>
+        /* ================= RESET & GLOBAL ================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+        }
+        body {
+            background: #f8fafc;
+            overflow-x: hidden;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            position: relative;
+        }
+        html { scroll-behavior: smooth; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+
+        /* ================= FIXED HEXAGON BACKGROUND PATTERN ================= */
+        .hexagon-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; overflow: hidden; }
+        .hexagon { position: absolute; width: 80px; height: 80px; background: rgba(13,110,253,0.08); clip-path: polygon(25% 0%,75% 0%,100% 50%,75% 100%,25% 100%,0% 50%); animation: float 20s infinite ease-in-out; border: 1px solid rgba(13,110,253,0.15); }
+        .hexagon:nth-child(1) { top:10%; left:5%; width:100px; height:100px; animation-delay:0s; background:rgba(13,110,253,0.1); border-color:rgba(13,110,253,0.2); }
+        .hexagon:nth-child(2) { top:20%; right:8%; width:120px; height:120px; animation-delay:2s; background:rgba(13,110,253,0.08); border-color:rgba(13,110,253,0.18); }
+        .hexagon:nth-child(3) { bottom:15%; left:10%; width:90px; height:90px; animation-delay:4s; background:rgba(13,110,253,0.12); border-color:rgba(13,110,253,0.22); }
+        .hexagon:nth-child(4) { top:50%; right:15%; width:140px; height:140px; animation-delay:6s; background:rgba(13,110,253,0.06); border-color:rgba(13,110,253,0.15); }
+        .hexagon:nth-child(5) { bottom:30%; right:20%; width:100px; height:100px; animation-delay:3s; background:rgba(13,110,253,0.1); border-color:rgba(13,110,253,0.2); }
+        .hexagon:nth-child(6) { top:70%; left:15%; width:80px; height:80px; animation-delay:5s; background:rgba(13,110,253,0.09); border-color:rgba(13,110,253,0.19); }
+        .hexagon:nth-child(7) { top:30%; left:20%; width:70px; height:70px; animation-delay:7s; background:rgba(13,110,253,0.11); border-color:rgba(13,110,253,0.21); }
+        .hexagon:nth-child(8) { bottom:50%; left:25%; width:130px; height:130px; animation-delay:1s; background:rgba(13,110,253,0.07); border-color:rgba(13,110,253,0.17); }
+        .hexagon:nth-child(9) { top:85%; right:30%; width:95px; height:95px; animation-delay:4.5s; background:rgba(13,110,253,0.1); border-color:rgba(13,110,253,0.2); }
+        .hexagon:nth-child(10) { top:15%; right:25%; width:85px; height:85px; animation-delay:8s; background:rgba(13,110,253,0.09); border-color:rgba(13,110,253,0.19); }
+        .hexagon:nth-child(11) { bottom:10%; right:40%; width:110px; height:110px; animation-delay:2.5s; background:rgba(13,110,253,0.08); border-color:rgba(13,110,253,0.18); }
+        .hexagon:nth-child(12) { top:45%; left:35%; width:75px; height:75px; animation-delay:6.5s; background:rgba(13,110,253,0.12); border-color:rgba(13,110,253,0.22); }
+        .hexagon:nth-child(13) { top:60%; left:45%; width:60px; height:60px; animation-delay:3.5s; background:rgba(13,110,253,0.13); border-color:rgba(13,110,253,0.23); }
+        .hexagon:nth-child(14) { bottom:20%; left:60%; width:105px; height:105px; animation-delay:5.5s; background:rgba(13,110,253,0.07); border-color:rgba(13,110,253,0.17); }
+        .hexagon:nth-child(15) { top:75%; right:10%; width:65px; height:65px; animation-delay:1.5s; background:rgba(13,110,253,0.11); border-color:rgba(13,110,253,0.21); }
+        @keyframes float { 0%,100% { transform:translateY(0) rotate(0deg); } 50% { transform:translateY(-20px) rotate(5deg); } }
+        body.dark-mode .hexagon { background: rgba(96,165,250,0.12) !important; border-color: rgba(96,165,250,0.25) !important; }
+        body.dark-mode { background: #0f172a !important; }
+        body.dark-mode .container, body.dark-mode .container-fluid, body.dark-mode main { background: transparent !important; }
+
+        /* ================= CAROUSEL ================= */
+        .carousel-container { margin-bottom: 4rem; position: relative; z-index: 1; overflow: hidden; }
+        .carousel { position: relative; }
+        .carousel-inner { position: relative; width: 100%; height: 600px; overflow: hidden; }
+        .carousel-item { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-size: 100% 100%; background-position: center center; background-repeat: no-repeat; opacity: 0; transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.6s ease; transform: translateX(100%); z-index: 1; }
+        .carousel-item.active { opacity: 1; transform: translateX(0); z-index: 2; }
+        .carousel-item.carousel-item-prev { transform: translateX(-100%); opacity: 0; z-index: 1; }
+        .carousel-item.carousel-item-next { transform: translateX(100%); opacity: 0; z-index: 1; }
+        .carousel-item::before { content: ''; position: absolute; top:0; left:0; width:100%; height:100%; background: linear-gradient(90deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.4) 100%); pointer-events: none; z-index: 1; }
+        .carousel-caption-custom { position: absolute; top: 50%; transform: translateY(-50%); left: 8%; text-align: left; z-index: 15; max-width: 550px; }
+        .carousel-caption-custom h3 { font-size: 3rem; font-weight: 700; color: white; margin-bottom: 1rem; text-shadow: 0 2px 10px rgba(0,0,0,0.3); }
+        .carousel-caption-custom p { color: rgba(255,255,255,0.9); font-size: 1.1rem; margin-bottom: 1.5rem; }
+        .carousel-btn { background: white; color: #164487; padding: 12px 28px; border-radius: 40px; font-weight: 600; transition: 0.3s; border: none; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; cursor: pointer; }
+        .carousel-btn:hover { background: #164487; color: white; transform: translateY(-2px); text-decoration: none; }
+        .carousel-indicators { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; z-index: 20; }
+        .carousel-indicators button { width: 40px; height: 3px; background-color: rgba(255,255,255,0.5); border-radius: 10px; transition: 0.3s; border: none; opacity: 0.7; cursor: pointer; }
+        .carousel-indicators button.active { width: 40px; background-color: #164487; opacity: 1; }
+        .carousel-control-prev, .carousel-control-next { position: absolute; top: 50%; transform: translateY(-50%); width: 10%; opacity: 0; transition: opacity 0.3s ease; z-index: 20; cursor: pointer; border: none; background: transparent; padding: 20px; }
+        .carousel-control-prev { left: 0; }
+        .carousel-control-next { right: 0; }
+        .carousel-control-prev-icon, .carousel-control-next-icon { display: inline-block; width: 44px; height: 44px; background-color: rgba(0,0,0,0.5); backdrop-filter: blur(4px); border-radius: 50%; background-repeat: no-repeat; background-position: center; background-size: 20px; border: none; }
+        .carousel-control-prev-icon { background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23fff'%3e%3cpath d='M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0z'/%3e%3c/svg%3e"); }
+        .carousel-control-next-icon { background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23fff'%3e%3cpath d='M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e"); }
+        .carousel:hover .carousel-control-prev, .carousel:hover .carousel-control-next { opacity: 1; }
+        @media (max-width:768px) { .carousel-inner { height: 500px; } .carousel-caption-custom h3 { font-size: 1.8rem; } .carousel-indicators button { width: 30px; } .carousel-control-prev, .carousel-control-next { width: 15%; opacity: 1; } .carousel-control-prev-icon, .carousel-control-next-icon { width: 36px; height: 36px; background-size: 16px; } }
+
+        /* ================= FLIP CARDS ================= */
+        .section-title { font-size: 2.2rem; font-weight: 700; color: #164487; position: relative; display: inline-block; margin-bottom: 0.5rem; }
+        .section-title:after { content: ''; position: absolute; bottom: -8px; left: 0; width: 60px; height: 3px; background: linear-gradient(95deg, #164487, #0a58ca); border-radius: 3px; }
+        .brand-sub { color: #4a627a; margin-bottom: 2rem; font-size: 1rem; max-width: 600px; }
+        .brands-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 1.5rem; margin-top: 0.5rem; }
+        @media (min-width:768px) { .brands-grid { grid-template-columns: repeat(3,1fr); gap: 1.8rem; } }
+        @media (min-width:1024px) { .brands-grid { grid-template-columns: repeat(4,1fr); gap: 2rem; } }
+        @media (min-width:1280px) { .brands-grid { grid-template-columns: repeat(5,1fr); gap: 2rem; } }
+        .flip-card { background-color: transparent; width: 100%; height: 320px; perspective: 1500px; cursor: pointer; }
+        .flip-card-inner { position: relative; width: 100%; height: 100%; transition: transform 0.6s cubic-bezier(0.23,1,0.32,1); transform-style: preserve-3d; border-radius: 24px; box-shadow: 0 15px 35px -12px rgba(0,0,0,0.15); }
+        .flip-card:hover .flip-card-inner { transform: rotateY(180deg); }
+        .flip-front, .flip-back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; border-radius: 24px; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 1.5rem; transition: all 0.3s ease; }
+        .flip-front { background: linear-gradient(145deg, #ffffff, #fefefe); border: 1px solid rgba(0,0,0,0.05); }
+        .flip-back { background: linear-gradient(135deg, #f8faff, #ffffff); transform: rotateY(180deg); gap: 0.8rem; }
+        .brand-logo-img { width: 180px; height: 180px; object-fit: contain; margin-bottom: 0.5rem; transition: 0.3s; }
+        .flip-card:hover .brand-logo-img { transform: scale(1.05); }
+        .brand-name-front { font-weight: 800; font-size: 1.2rem; color: #1e2f3e; text-align: center; margin-top: 0.25rem; }
+        .brand-tag { font-size: 0.7rem; color: #6c86a3; background: #eef3fc; padding: 4px 14px; border-radius: 50px; margin-top: 6px; }
+        .back-description { font-size: 0.85rem; color: #2c3e50; line-height: 1.5; text-align: center; padding: 0 8px; }
+        .back-link-hint { margin-top: 8px; font-size: 0.75rem; background: #0d6efd10; padding: 6px 14px; border-radius: 40px; color: #0d6efd; display: inline-flex; align-items: center; gap: 6px; transition: 0.3s; }
+        .flip-card:hover .back-link-hint { background: #0d6efd; color: white; }
+        @media (max-width:768px) { .flip-card { height: 290px; } .brand-logo-img { width: 120px; height: 120px; } }
+        body.dark-mode .flip-front { background: linear-gradient(145deg,#2d3a4e,#1f2a3c) !important; border-color:#4a5a72 !important; }
+        body.dark-mode .flip-back { background: linear-gradient(135deg,#2d3a4e,#1f2a3c) !important; border-color:#4a5a72 !important; }
+        body.dark-mode .brand-name-front { color:#f1f5f9 !important; }
+        body.dark-mode .back-description { color:#d1dbe8 !important; }
+        body.dark-mode .section-title { color:#f1f5f9 !important; }
+        .category-section { margin-bottom: 3rem; }
+        .category-header { padding-bottom: 0.75rem; margin-bottom: 1.5rem; border-bottom: 2px solid #e2e8f0; }
+        .category-title { font-size: 1.6rem; font-weight: 700; color: #0B2F5F; display: inline-flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem; }
+        .category-title i { color: #0d6efd; font-size: 1.4rem; }
+        .category-desc { color: #64748b; font-size: 0.9rem; margin: 0; }
+        body.dark-mode .category-header { border-bottom-color: #334155; }
+        body.dark-mode .category-title { color: #f1f5f9; }
+
+        /* ================= FOOTER, LOADER, DARK TOGGLE ================= */
+        .footer {
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 4rem 0 2rem 0;
+        }
+        .footer a {
+            text-decoration: none;
+        }
+        /* Footer Dark Mode */
+        body.dark-mode .footer {
+            background: #020617 !important;
+        }
+        body.dark-mode .footer h6 {
+            color: #ffffff !important;
+        }
+        body.dark-mode .footer a {
+            color: #94a3b8 !important;
+        }
+        body.dark-mode .footer a:hover {
+            color: #87ADD0 !important;
+        }
+        body.dark-mode .footer p,
+        body.dark-mode .footer span,
+        body.dark-mode .footer li {
+            color: #ffffff !important;
+        }
+        .dark-mode-toggle, .dark-mode-toggle-mobile { width: 36px; height: 36px; border-radius: 8px; background: #f1f5f9; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+        .dark-mode-toggle-fixed { position: fixed; bottom: 24px; right: 24px; z-index: 9998; width: 44px; height: 44px; border-radius: 50%; background: white; border: 2px solid #e2e8f0; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+        @media (max-width:768px) { .dark-mode-toggle-fixed { display: none; } }
+        .sun-icon, .moon-icon { font-size: 1rem; }
+        .dark-mode-toggle .moon-icon, .dark-mode-toggle-mobile .moon-icon, .dark-mode-toggle-fixed .moon-icon { display: none; }
+        body.dark-mode .dark-mode-toggle .sun-icon, body.dark-mode .dark-mode-toggle-mobile .sun-icon, body.dark-mode .dark-mode-toggle-fixed .sun-icon { display: none; }
+        body.dark-mode .dark-mode-toggle .moon-icon, body.dark-mode .dark-mode-toggle-mobile .moon-icon, body.dark-mode .dark-mode-toggle-fixed .moon-icon { display: block; }
+        body.dark-mode .dark-mode-toggle, body.dark-mode .dark-mode-toggle-mobile { background: #334155 !important; border-color: #475569 !important; }
+        body.dark-mode .dark-mode-toggle-fixed { background: #1e293b !important; border-color: #475569 !important; }
+        .page-loader { position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(255,255,255,0.95); display: flex; justify-content: center; align-items: center; z-index: 99999; transition: opacity 0.5s, visibility 0.5s; }
+        .page-loader.hidden { opacity: 0; visibility: hidden; display: none; }
+        body.dark-mode .page-loader { background: rgba(15, 23, 42, 0.95) !important; }
+        .loader { --c: no-repeat linear-gradient(#164487 0 0); background: var(--c), var(--c), var(--c), var(--c), var(--c), var(--c), var(--c), var(--c), var(--c); background-size: 16px 16px; animation: l32-1 1s infinite, l32-2 1s infinite; }
+        @keyframes l32-1 { 0%,100% { width:45px; height:45px } 35%,65% { width:65px; height:65px } }
+        @keyframes l32-2 { 0%,40% { background-position: 0 0,0 50%,0 100%,50% 100%,100% 100%,100% 50%,100% 0,50% 0,50% 50% } 60%,100% { background-position: 0 50%,0 100%,50% 100%,100% 100%,100% 50%,100% 0,50% 0,0 0,50% 50% } }
+        body.dark-mode header { background: rgba(30,41,59,0.95) !important; border-bottom-color: #334155 !important; }
+        body.dark-mode header .text-gray-800, body.dark-mode header .text-gray-600, body.dark-mode header .text-gray-500 { color: #e2e8f0 !important; }
+        body.dark-mode header a { color: #cbd5e1 !important; }
+        body.dark-mode .mobile-menu-bg { background: #1e293b !important; border-top-color: #334155 !important; }
+        body.dark-mode #tabletMenu { background: #1e293b !important; border-top-color: #334155 !important; }
+        body.dark-mode #tabletMenu a { color: #cbd5e1 !important; }
+        body.dark-mode #tabletMenu a:hover { background: rgba(96, 165, 250, 0.1) !important; }
+
+        /* ================= MEGA MENU STYLES ================= */
+        .products-dropdown {
+            position: relative;
+        }
+        .mega-menu-wrapper {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(10px);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 100;
+            padding-top: 10px;
+        }
+        .products-dropdown:hover .mega-menu-wrapper,
+        .products-dropdown.active .mega-menu-wrapper {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+        .mega-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            overflow: hidden;
+            min-width: 700px;
+        }
+        .mega-column {
+            padding: 20px;
+            border-right: 1px solid #e5e7eb;
+        }
+        .mega-column:last-child {
+            border-right: none;
+        }
+        .mega-column h4 {
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #164487;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .mega-column ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .mega-column ul li {
+            padding: 6px 0;
+        }
+        .mega-column ul li a {
+            color: #4b5563;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+        .mega-column ul li a:hover {
+            color: #164487;
+        }
+        .has-flyout {
+            position: relative;
+        }
+        .flyout-panel {
+            position: absolute;
+            left: 100%;
+            top: 0;
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.2s ease;
+            min-width: 180px;
+        }
+        .has-flyout:hover .flyout-panel {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        /* Dark mode mega menu */
+        body.dark-mode .mega-grid {
+            background: #1e293b;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+        body.dark-mode .mega-column {
+            border-color: #334155;
+        }
+        body.dark-mode .mega-column h4 {
+            color: #94ccff;
+        }
+        body.dark-mode .mega-column ul li a {
+            color: #94a3b8;
+        }
+        body.dark-mode .mega-column ul li a:hover {
+            color: #fff;
+        }
+        body.dark-mode .flyout-panel {
+            background: #1e293b;
+        }
+        
+        @media (max-width: 1024px) {
+            .products-dropdown {
+                position: static;
+            }
+            .mega-menu-wrapper {
+                position: static;
+                transform: none;
+                opacity: 1;
+                visibility: visible;
+                display: none;
+                padding: 0;
+                margin-top: 10px;
+            }
+            .products-dropdown.active .mega-menu-wrapper {
+                display: block;
+            }
+            .mega-grid {
+                display: flex;
+                flex-direction: column;
+                min-width: auto;
+                box-shadow: none;
+            }
+            .mega-column {
+                border-right: none;
+                border-bottom: 1px solid #e5e7eb;
+                padding: 15px 0;
+            }
+            .flyout-panel {
+                position: static;
+                opacity: 1;
+                visibility: visible;
+                display: none;
+                box-shadow: none;
+                padding-left: 15px;
+            }
+            .has-flyout.active .flyout-panel {
+                display: block;
+            }
+        }
+        .mega-column h4 {
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 1.2rem;
+            color: #1a2c3e;
+            letter-spacing: -0.2px;
+            position: relative;
+            display: inline-block;
+        }
+        .mega-column h4::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 30px;
+            height: 2px;
+            background: #2c7da0;
+            border-radius: 2px;
+        }
+        .mega-column h4 a {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #1a2c3e;
+            text-decoration: none;
+        }
+        .mega-column ul { list-style: none; margin: 0; padding: 0; }
+        .mega-column ul li { margin-bottom: 0.7rem; position: relative; }
+        .mega-column ul li a {
+            font-size: 0.85rem;
+            color: #4a5568;
+            text-decoration: none;
+            transition: all 0.2s;
+            white-space: nowrap;
+            display: block;
+            padding: 4px 0;
+            font-weight: 450;
+            cursor: pointer;
+        }
+        .mega-column ul li a:hover { color: #2c7da0; transform: translateX(4px); }
+        .has-flyout { position: relative; }
+        .flyout-panel {
+            position: absolute;
+            top: -12px;
+            left: 100%;
+            margin-left: 12px;
+            background: rgba(255,255,255,0.98);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1);
+            padding: 0.9rem 1.2rem;
+            min-width: 210px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.2s cubic-bezier(0.2,0.9,0.4,1.1);
+            transform: translateX(-6px);
+            z-index: 1002;
+            border: 1px solid rgba(44,125,160,0.15);
+        }
+        .has-flyout:hover .flyout-panel {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(0);
+        }
+        .flyout-panel ul li a {
+            font-size: 0.8rem;
+            color: #2d3748;
+            text-decoration: none;
+            display: block;
+            padding: 6px 10px;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+        .flyout-panel ul li a:hover {
+            background: rgba(44,125,160,0.08);
+            color: #2c7da0;
+            transform: translateX(3px);
+        }
+        
+        /* Dark Mode Mega Menu */
+        body.dark-mode .products-trigger {
+            color: #cbd5e1 !important;
+        }
+        body.dark-mode .products-trigger:hover {
+            color: #60a5fa !important;
+        }
+        body.dark-mode .mega-menu-wrapper {
+            background: #1e293b !important;
+            border-top-color: #334155 !important;
+            border-bottom-color: #334155 !important;
+        }
+        body.dark-mode .mega-column h4, body.dark-mode .mega-column h4 a {
+            color: #e2e8f0 !important;
+        }
+        body.dark-mode .mega-column ul li a {
+            color: #94a3b8 !important;
+        }
+        body.dark-mode .mega-column ul li a:hover {
+            color: #60a5fa !important;
+        }
+        body.dark-mode .flyout-panel {
+            background: #1e293b !important;
+            border-color: #334155 !important;
+        }
+        body.dark-mode .flyout-panel ul li a {
+            color: #94a3b8 !important;
+        }
+        body.dark-mode .flyout-panel ul li a:hover {
+            background: rgba(96,165,250,0.1) !important;
+            color: #60a5fa !important;
+        }
+        
+        /* Responsive Mega Menu */
+        @media (max-width: 1024px) {
+            .products-dropdown { position: static; }
+            .mega-menu-wrapper {
+                position: static;
+                flex-direction: column;
+                padding: 1.2rem;
+                margin-top: 0.8rem;
+                box-shadow: none;
+                background: #f8fafc;
+                display: none;
+                width: 100%;
+                border: 1px solid #e2e8f0;
+            }
+            .products-dropdown.active .mega-menu-wrapper { display: block; }
+            .mega-grid { flex-direction: column; gap: 1.2rem; }
+            .has-flyout { position: relative; }
+            .flyout-panel {
+                position: static;
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+                box-shadow: none;
+                background: transparent;
+                backdrop-filter: none;
+                padding-left: 1rem;
+                margin-top: 0.4rem;
+                margin-left: 0;
+                display: none;
+                min-width: auto;
+                border: none;
+            }
+            .has-flyout.active .flyout-panel { display: block; }
+            .has-flyout > a::after { content: " ▼"; font-size: 10px; }
+            body.dark-mode .mega-menu-wrapper { background: #1e293b !important; }
+        }
+    </style>
+</head>
+
+<body class="bg-gradient-to-br from-slate-50 to-gray-100 antialiased flex flex-col min-h-screen">
+
+    <div class="hexagon-bg">
+        <div class="hexagon"></div><div class="hexagon"></div><div class="hexagon"></div><div class="hexagon"></div><div class="hexagon"></div>
+        <div class="hexagon"></div><div class="hexagon"></div><div class="hexagon"></div><div class="hexagon"></div><div class="hexagon"></div>
+        <div class="hexagon"></div><div class="hexagon"></div><div class="hexagon"></div><div class="hexagon"></div><div class="hexagon"></div>
+    </div>
+    <div class="page-loader" id="pageLoader">
+        <div class="loader"></div>
+    </div>
+
+<!-- ==================== NAVBAR WITH MEGA MENU ==================== -->
+    <header class="bg-white/95 backdrop-blur-md shadow-sm sticky top-0 z-50 border-b border-gray-200/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 lg:h-20">
+                <a href="index.html" class="flex items-center gap-2 lg:gap-3">
+                    <img src="Assets/MTC%20LOGO.webp" alt="MTC Logo" class="h-9 sm:h-11 lg:h-14 w-auto object-contain">
+                    <div class="hidden sm:flex sm:flex-col">
+                        <span class="font-bold text-sm sm:text-base lg:text-xl tracking-tight leading-tight text-gray-800">Maria Theresa Commercial Inc.</span>
+                        <span class="text-[8px] sm:text-[9px] lg:text-[10px] text-gray-500 uppercase tracking-wider">Opto-Medicine Inc.</span>
+                    </div>
+                </a>
+
+                <nav class="hidden lg:flex items-center gap-8">
+                    <a href="index.html" class="text-base font-medium text-gray-600 hover:text-[#164487] transition-colors">Home</a>
+                    <a href="about.html" class="text-base font-medium text-gray-600 hover:text-[#164487] transition-colors">About</a>
+                    <a href="partners.html" class="text-base font-medium text-[#164487] border-b-2 border-[#164487] pb-1">Partners</a>
+
+                    <!-- MEGA MENU DROPDOWN -->
+                    <div class="products-dropdown">
+                        <a href="#" class="text-base font-medium text-gray-600 hover:text-[#164487] transition-colors">Products</a>
+                        <div class="mega-menu-wrapper">
+                            <div class="mega-grid">
+                                <div class="mega-column">
+                                    <h4><a href="#">Ophthalmology Equipment</a></h4>
+                                    <ul>
+                                        <li class="has-flyout">
+                                            <a href="#">Diagnostics</a>
+                                            <div class="flyout-panel">
+                                                <ul>
+                                                    <li><a href="#">Posterior/Anterior Imaging</a></li>
+                                                    <li><a href="#">Diagnostics Ultrasound</a></li>
+                                                    <li><a href="#">Slit Lamp</a></li>
+                                                </ul>
+                                            </div>
+                                        </li>
+                                        <li class="has-flyout">
+                                            <a href="#">Lasers</a>
+                                            <div class="flyout-panel">
+                                                <ul>
+                                                    <li><a href="#">YAG/SLT Lasers</a></li>
+                                                    <li><a href="#">Retina Lasers</a></li>
+                                                </ul>
+                                            </div>
+                                        </li>
+                                        <li class="has-flyout">
+                                            <a href="#">Surgery</a>
+                                            <div class="flyout-panel">
+                                                <ul>
+                                                    <li><a href="#">Surgical Microscopes</a></li>
+                                                    <li><a href="#">Surgical Equipment</a></li>
+                                                </ul>
+                                            </div>
+                                        </li>
+                                        <li class="has-flyout">
+                                            <a href="#">Basic Equipment</a>
+                                            <div class="flyout-panel">
+                                                <ul>
+                                                    <li><a href="#">Autorefractors</a></li>
+                                                    <li><a href="#">Slit Lamps</a></li>
+                                                    <li><a href="#">Perimeters</a></li>
+                                                    <li><a href="#">Tonometers</a></li>
+                                                    <li><a href="#">Loupes/Ophthalmoscope</a></li>
+                                                    <li><a href="#">Lenses</a></li>
+                                                </ul>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="mega-column">
+                                    <h4><a href="#">ENT Instruments</a></h4>
+                                    <ul>
+                                        <li><a href="#">PENTAX</a></li>
+                                        <li><a href="#">CHAMMED</a></li>
+                                        <li><a href="#">KAPS</a></li>
+                                        <li><a href="#">OUMAN</a></li>
+                                    </ul>
+                                </div>
+                                <div class="mega-column">
+                                    <h4><a href="#">Optical Instruments</a></h4>
+                                    <ul>
+                                        <li><a href="#">AutoRefractors</a></li>
+                                        <li><a href="#">Slit Lamps</a></li>
+                                        <li><a href="#">Perimeters</a></li>
+                                        <li><a href="#">Tonometers</a></li>
+                                        <li><a href="#">Loupes/Ophthalmoscope</a></li>
+                                        <li><a href="#">Refraction</a></li>
+                                    </ul>
+                                </div>
+                                <div class="mega-column">
+                                    <h4><a href="#">Hospital Equipment / PPEs</a></h4>
+                                </div>
+                                <div class="mega-column">
+                                    <h4><a href="#">Ophthalmic Lenses & Eyewear</a></h4>
+                                    <ul>
+                                        <li><a href="#">Ophthalmic Lenses</a></li>
+                                        <li><a href="#">Eyewear</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="location.html" class="text-base font-medium text-gray-600 hover:text-[#164487] transition-colors">Branches</a>
+                    <a href="contact_us.html" class="text-base font-medium text-gray-600 hover:text-[#164487] transition-colors">Contact</a>
+                </nav>
+
+                <!-- Tablet View: Hamburger Menu + Dark Mode Toggle -->
+                <div class="hidden md:flex lg:hidden items-center gap-2">
+                    <!-- Dark Mode Toggle (tablet) -->
+                    <button class="dark-mode-toggle-mobile flex items-center justify-center w-10 h-10 text-gray-600 hover:text-[#164487] transition-colors" id="darkModeToggleTablet" title="Toggle Dark Mode">
+                        <i class="fas fa-sun sun-icon text-amber-500"></i>
+                        <i class="fas fa-moon moon-icon text-yellow-400"></i>
+                    </button>
+                    
+                    <!-- Tablet Menu Button (Hamburger) -->
+                    <button class="flex items-center justify-center w-10 h-10 text-gray-600 hover:text-[#164487] transition-colors" id="tabletMenuBtn" aria-label="Toggle menu">
+                        <i class="fas fa-bars text-xl" id="tabletMenuIcon"></i>
+                    </button>
+                </div>
+                
+                <!-- Mobile View: Text Menu + Dark Mode Toggle -->
+                <div class="md:hidden flex items-center gap-2">
+                    <!-- Dark Mode Toggle (mobile) -->
+                    <button class="dark-mode-toggle-mobile flex items-center justify-center w-10 h-10 text-gray-600 hover:text-[#164487] transition-colors" id="darkModeToggleMobile" title="Toggle Dark Mode">
+                        <i class="fas fa-sun sun-icon text-amber-500"></i>
+                        <i class="fas fa-moon moon-icon text-yellow-400"></i>
+                    </button>
+                    
+                    <!-- Mobile Menu Button (Text) -->
+                    <button class="flex items-center justify-center h-10 text-gray-600 hover:text-[#164487] transition-colors text-sm font-medium" id="mobileMenuBtn" aria-label="Toggle menu">
+                        <i class="fas fa-bars text-xl" id="mobileMenuIcon"></i>
+                    </button>
+                </div>
+                
+                <!-- Desktop Dark Mode Toggle (lg and up only) -->
+                <button class="dark-mode-toggle ml-2 hidden lg:block" id="darkModeToggle" title="Toggle Dark Mode">
+                    <i class="fas fa-sun sun-icon text-amber-500"></i>
+                    <i class="fas fa-moon moon-icon text-yellow-400"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="md:hidden hidden bg-white border-t border-gray-100 shadow-lg mobile-menu-bg" id="mobileMenu">
+            <nav class="flex flex-col py-3 px-4 max-w-7xl mx-auto">
+                <a href="index.html" class="py-3 px-3 text-base font-medium text-gray-600 hover:text-[#164487] hover:bg-[#164487]/5 rounded-lg transition-colors">
+                    Home
+                </a>
+                <a href="about.html" class="py-3 px-3 text-base font-medium text-gray-600 hover:text-[#164487] hover:bg-[#164487]/5 rounded-lg transition-colors">
+                    About
+                </a>
+                <a href="partners.html" class="py-3 px-3 text-base font-medium text-[#164487] bg-[#164487]/10 rounded-lg">
+                    Partners
+                </a>
+                <a href="404.html" class="py-3 px-3 text-base font-medium text-gray-600 hover:text-[#164487] hover:bg-[#164487]/5 rounded-lg transition-colors">
+                    Products
+                </a>
+                <a href="location.html" class="py-3 px-3 text-base font-medium text-gray-600 hover:text-[#164487] hover:bg-[#164487]/5 rounded-lg transition-colors">
+                    Branches
+                </a>
+                <a href="contact_us.html" class="py-3 px-3 text-base font-medium text-gray-600 hover:text-[#164487] hover:bg-[#164487]/5 rounded-lg transition-colors">
+                    Contact
+                </a>
+            </nav>
+        </div>
+        
+        <!-- Tablet Navigation Dropdown -->
+        <div class="hidden lg:hidden bg-white border-t border-gray-100 shadow-lg" id="tabletMenu">
+            <nav class="flex flex-col py-3 px-4 max-w-7xl mx-auto">
+                <a href="index.html" class="py-3 px-3 text-base font-medium text-gray-600 hover:text-[#164487] hover:bg-[#164487]/5 rounded-lg transition-colors">Home</a>
+                <a href="about.html" class="py-3 px-3 text-base font-medium text-gray-600 hover:text-[#164487] hover:bg-[#164487]/5 rounded-lg transition-colors">About</a>
+                <a href="partners.html" class="py-3 px-3 text-base font-medium text-[#164487] bg-[#164487]/10 rounded-lg">Partners</a>
+                <a href="404.html" class="py-3 px-3 text-base font-medium text-gray-600 hover:text-[#164487] hover:bg-[#164487]/5 rounded-lg transition-colors">Products</a>
+                <a href="location.html" class="py-3 px-3 text-base font-medium text-gray-600 hover:text-[#164487] hover:bg-[#164487]/5 rounded-lg transition-colors">Branches</a>
+                <a href="contact_us.html" class="py-3 px-3 text-base font-medium text-gray-600 hover:text-[#164487] hover:bg-[#164487]/5 rounded-lg transition-colors">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <script src="AI/ai-assistant-loader.js"></script>
+    
+    <main class="main-content w-full flex-1">
+        <!-- CAROUSEL SECTION -->
+        <div class="container-fluid px-0">
+            <div class="carousel-container">
+<div id="mtcCarousel" class="carousel">
+            <div class="carousel-indicators"><button type="button"></button><button type="button"></button><button type="button"></button><button type="button"></button><button type="button"></button><button type="button"></button></div>
+            <div class="carousel-inner">
+                <div class="carousel-item active" data-link="https://www.heidelbergengineering.com/" style="background-image: url('assets/carousel/he.png');"><div class="carousel-caption-custom"><h3>HEIDELBERG ENGINEERING</h3><p>Diagnose with confidence. Uncover more.</p><a class="carousel-btn" href="https://www.heidelbergengineering.com/" target="_blank">Explore Solution <i class="fas fa-arrow-right"></i></a></div></div>
+                <div class="carousel-item" data-link="https://ophthalmology.lumibird.com/" style="background-image: url('assets/carousel/ellex.jpg');"><div class="carousel-caption-custom"><h3>ELLEX</h3><p>Precision in Medical Technology for a Lifetime of Excellence</p><a class="carousel-btn" href="https://ophthalmology.lumibird.com/" target="_blank">Explore Solutions <i class="fas fa-arrow-right"></i></a></div></div>
+                <div class="carousel-item" data-link="https://www.oertli-instruments.com/en-us" style="background-image: url('assets/carousel/oertli.jpg');"><div class="carousel-caption-custom"><h3>OERTLI</h3><p>Making the difference in eye surgery</p><a class="carousel-btn" href="https://www.oertli-instruments.com/en-us" target="_blank">Explore Solution <i class="fas fa-arrow-right"></i></a></div></div>
+                <div class="carousel-item" data-link="https://www.pentaxmedical.com/" style="background-image: url('assets/carousel/pentax.jpeg');"><div class="carousel-caption-custom"><h3>PENTAX MEDICAL</h3><p>Innovating endoscopy for a healthier future.</p><a class="carousel-btn" href="https://www.pentaxmedical.com/" target="_blank">Explore Solution <i class="fas fa-arrow-right"></i></a></div></div>
+                <div class="carousel-item" data-link="https://www.keelerusa.com/" style="background-image: url('assets/carousel/keeler.jpg');"><div class="carousel-caption-custom"><h3>KEELER</h3><p>Focused on you</p><a class="carousel-btn" href="https://www.keelerusa.com/" target="_blank">Explore Solution <i class="fas fa-arrow-right"></i></a></div></div>
+                <div class="carousel-item" data-link="https://www.huvitz.com/" style="background-image: url('assets/carousel/huvitz.png');"><div class="carousel-caption-custom"><h3>HUVITZ</h3><p>Connecting Sight, Connecting Success</p><a class="carousel-btn" href="https://www.huvitz.com/" target="_blank">Explore Solution <i class="fas fa-arrow-right"></i></a></div></div>
+            </div>
+            <button class="carousel-control-prev" type="button"><span class="carousel-control-prev-icon"></span></button>
+            <button class="carousel-control-next" type="button"><span class="carousel-control-next-icon"></span></button>
+        </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#mtcCarousel" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#mtcCarousel" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- BRAND PARTNERS CONTENT - ALL CARDS RESTORED -->
+        <div class="container mt-5 pt-3">
+            <div class="d-flex flex-wrap justify-content-between pb-3 mb-3">
+                <div><h1 class="section-title">Our Brand Partners</h1><p class="brand-sub mt-3">We work with trusted local and international manufacturers to provide quality healthcare products and equipment.</p></div>
+            </div>
+
+            <!-- CATEGORY 1: OPHTHALMOLOGY & OPTICAL -->
+            <div class="category-section mb-5">
+                <div class="category-header mb-4"><h2 class="category-title"><i class="fas fa-eye me-2"></i> OPHTHALMOLOGY & OPTICAL</h2><p class="category-desc">Advanced ophthalmic equipment, diagnostic imaging, surgical instruments, and vision care solutions</p></div>
+                <div class="brands-grid" id="ophthalmologyGrid"></div>
+            </div>
+
+            <!-- CATEGORY 2: FRAMES -->
+            <div class="category-section mb-5">
+                <div class="category-header mb-4"><h2 class="category-title"><i class="fas fa-glasses me-2"></i> FRAMES</h2><p class="category-desc">Premium eyewear frames, titanium perfection, and stylish optical collections from Japan</p></div>
+                <div class="brands-grid" id="framesGrid"></div>
+            </div>
+
+            <!-- CATEGORY 3: LENS -->
+            <div class="category-section mb-5">
+                <div class="category-header mb-4"><h2 class="category-title"><i class="fas fa-gem me-2"></i> LENS</h2><p class="category-desc">Premium ophthalmic lenses with advanced protection, clarity, and visual comfort</p></div>
+                <div class="brands-grid" id="lensGrid"></div>
+            </div>
+
+            <!-- CATEGORY 4: ENT AND HOSPITAL -->
+            <div class="category-section mb-5">
+                <div class="category-header mb-4"><h2 class="category-title"><i class="fas fa-hospital-user me-2"></i> ENT AND HOSPITAL</h2><p class="category-desc">ENT diagnostic equipment, hospital supplies, and medical facility solutions</p></div>
+                <div class="brands-grid" id="hospitalGrid"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <a href="index.html" class="flex items-center gap-2 mb-4">
+                        <img src="Assets/MTC%20LOGO.webp" alt="MTC Logo" class="h-10 w-auto object-contain">
+                        <span class="font-bold text-lg text-white">Maria Theresa Commercial Inc.</span>
+                    </a>
+                    <p class="text-sm text-white/80 leading-relaxed">Your Partner for Better Vision. Serving healthcare providers since 1969 with quality optical and medical equipment.</p>
+                    <div class="flex gap-4 mt-4">
+                        <a href="#" class="text-[#87ADD0] hover:text-white transition"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-[#87ADD0] hover:text-white transition"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="text-[#87ADD0] hover:text-white transition"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h6 class="text-white font-semibold mb-4">Quick Links</h6>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="index.html" class="text-white/70 hover:text-white transition">Home</a></li>
+                        <li><a href="about.html" class="text-white/70 hover:text-white transition">About Us</a></li>
+                        <li><a href="partners.html" class="text-white hover:text-rose-400 font-medium transition">Partners</a></li>
+                        <li><a href="404.html" class="text-white/70 hover:text-white transition">Products</a></li>
+                        <li><a href="location.html" class="text-white/70 hover:text-white transition">Branches</a></li>
+                        <li><a href="contact_us.html" class="text-white/70 hover:text-white transition">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h6 class="text-white font-semibold mb-4">Products</h6>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="404.html" class="text-white/70 hover:text-white transition">Ophthalmology</a></li>
+                        <li><a href="404.html" class="text-white/70 hover:text-white transition">Optical Instruments</a></li>
+                        <li><a href="404.html" class="text-white/70 hover:text-white transition">ENT Equipment</a></li>
+                        <li><a href="404.html" class="text-white/70 hover:text-white transition">Hospital Supplies</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h6 class="text-white font-semibold mb-4">Contact Us</h6>
+                    <ul class="space-y-2 text-sm text-white/70">
+                        <li class="flex items-center gap-2"><i class="fas fa-phone text-[#87ADD0]"></i> (02) 8123 4567</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-envelope text-[#87ADD0]"></i> info@mtcph.com</li>
+                        <li class="flex items-start gap-2"><i class="fas fa-map-marker-alt text-[#87ADD0] mt-1"></i> <span>OHI Bldg., 179 Yakal St., Makati City</span></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="border-white/10 my-8">
+            <div class="border-t border-white/10 mt-8 pt-6 text-center">
+                <p class="text-xs text-white/50">© 2026 MTC Opto-Medicine, Inc. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Brand Data
+        const ophthalmologyCards = [
+            {name:"HEIDELBERG ENGINEERING", tag:"retinal imaging | OCT", desc:"High-resolution retinal imaging & OCT systems. Global diagnostic leader in ophthalmology.", link:"https://www.heidelbergengineering.com/", img:"assets/partners/heidelberg.jpg"},
+            {name:"BRUMABA", tag:"surgical tables", desc:"Advanced operating table systems for surgical excellence, ergonomic positioning and patient safety.", link:"https://www.brumaba.com/", img:"assets/partners/brumaba.jpg"},
+            {name:"OERTLI", tag:"Swiss precision", desc:"Swiss precision surgical instruments and premium ophthalmology solutions since decades.", link:"https://www.oertli-instruments.com/en", img:"assets/partners/oertli.jpg"},
+            {name:"LIGHTMED", tag:"laser systems", desc:"Focused on you — advanced ophthalmic laser systems and surgical devices for precision care.", link:"https://www.lightmed.com/", img:"assets/partners/lightmed.jpg"},
+            {name:"EYEROBO (ADAPTICA)", tag:"robotic tech | AI", desc:"Powered by eyeROBO™, smart robotic-assisted ophthalmic technology for precision surgery.", link:"https://www.eyerobo.com/en", img:"assets/partners/eyerobo.png"},
+            {name:"HUVITZ", tag:"optometry | autorefractors", desc:"Cutting-edge ophthalmic equipment, autorefractors, lens edgers and diagnostic devices.", link:"https://www.huvitz.com/", img:"assets/partners/huvitz.jpg"},
+            {name:"OCULAR", tag:"surgical instruments", desc:"Premium ophthalmic instruments and surgical devices for anterior and posterior segment surgery.", link:"https://ocularinc.com/", img:"assets/partners/ocular.png"},
+            {name:"VOLK", tag:"diagnostic lenses", desc:"Legendary ophthalmic lenses, diagnostic and surgical visualization for over 40 years.", link:"https://volk.com/", img:"assets/partners/volk.png"},
+            {name:"KEELER", tag:"ophthalmoscopes | loupes", desc:"World-class indirect ophthalmoscopes, diagnostic instruments and surgical loupes.", link:"https://www.keelerusa.com/", img:"assets/partners/keeler.jpg"},
+            {name:"CHAROPS", tag:"diagnostic | surgical", desc:"Advanced ophthalmic diagnostic equipment and surgical accessories for modern eye care.", link:"", img:"assets/partners/charops.png"},
+            {name:"PRICON", tag:"healthcare solutions", desc:"We share healthcare — medical devices and sterilization solutions for clinics and hospitals.", link:"https://pricon.co.in/", img:"assets/partners/pricon.png"},
+            {name:"TECHARTMED", tag:"surgical tech", desc:"Surgical equipment & advanced therapeutic technologies for modern medicine.", link:"https://www.techartmed.com/", img:"assets/partners/techartmed.png"},
+            {name:"HAAG-STREIT SURGICAL", tag:"diagnostics | slit lamps", desc:"Surgical diagnostic excellence, renowned for slit lamps, surgical loupes and precision optics.", link:"https://www.haag-streit.com/", img:"assets/partners/hs.png"},
+            {name:"FREY", tag:"sterilization", desc:"Medical instrument sterilization and surgical workflow solutions for safety.", link:"https://www.freymedical.eu/", img:"assets/partners/frey.jpg"},
+            {name:"FORUS HEALTH", tag:"AI imaging | retinal", desc:"Technology delivering care — AI-driven retinal imaging solutions for early detection.", link:"https://www.forushealth.com/", img:"assets/partners/forus.png"},
+            {name:"ELLEX", tag:"laser | ultrasound", desc:"Pioneering ophthalmic laser and ultrasound technology by Lumibird Medical, global leader.", link:"https://ellex.com/", img:"assets/partners/ellex.jpg"},
+            {name:"SBM SISTEMI", tag:"OR management", desc:"Innovative surgical management and operating room solutions for modern hospitals.", link:"https://www.sbmsistemi.com/en/", img:"assets/partners/sbm.png"},
+            {name:"BVI (PhysiOL)", tag:"IOL | cataract", desc:"Advanced optic solutions & premium intraocular lenses for cataract surgery excellence.", link:"https://www.bvimedical.com/", img:"assets/partners/bvi.webp"}
+        ];
+        const framesCards = [
+            {name:"CHARMANT", tag:"titanium | eyewear", desc:"Titanium perfection eyewear & premium optical frames from Japan, blending style and function.", link:"https://www.charmant.com/", img:"assets/partners/charmant.jpg"},
+            {name:"EYESCLOUD", tag:"cloud | digital", desc:"Cloud-based ophthalmic data management & digital eyewear solutions for modern practices.", link:"https://www.eyescloud.jp/en", img:"assets/partners/eyescloud.png"},
+            {name:"MIRAI", tag:"fashion | eyewear", desc:"Fashion-forward eyewear collection featuring innovative designs and premium materials.", link:"", img:"assets/partners/mirai.png"},
+            {name:"EYEGLUX", tag:"luxury | eyewear", desc:"Luxury eyewear brand offering sophisticated frames for the discerning customer.", link:"https://www.hugozawa.jp/brands/eyeglux", img:"assets/partners/eyeglux.png"},
+            {name:"PEAK MOUNTAIN", tag:"outdoor | durable", desc:"Durable and stylish outdoor-inspired eyewear for active lifestyles.", link:"https://www.hugozawa.jp/brands/peakmountain", img:"assets/partners/peakmountain.png"},
+            {name:"LINE ART CHARMANT", tag:"minimalist | titanium", desc:"Minimalist elegance with precision engineering — ultra-light titanium frames.", link:"https://www.charmant.com/", img:"assets/partners/lineart.png"}
+        ];
+        const lensCards = [
+            {name:"420UVSR", tag:"blue light | UV protection", desc:"Blue light blocking lenses with UV protection for digital eye strain relief.", link:"", img:"assets/partners/uvsr.png"},
+            {name:"UV420", tag:"blue light filter", desc:"High-energy visible light filtering lenses protecting against harmful blue-violet light.", link:"", img:"assets/partners/uv420.png"},
+            {name:"HDPRORELAX", tag:"anti-fatigue", desc:"Anti-fatigue lenses designed for reduced visual stress during prolonged near work.", link:"", img:"assets/partners/hdprorelax.png"},
+            {name:"HDPRO", tag:"progressive | HD", desc:"High-definition progressive lenses with superior visual clarity and wide viewing angle.", link:"", img:"assets/partners/hdpro.png"},
+            {name:"EVO 2.0", tag:"photochromic", desc:"Next-generation photochromic lenses adapting to changing light conditions instantly.", link:"", img:"assets/partners/evo2.png"},
+            {name:"ELIFE 2.0", tag:"durable | scratch-resistant", desc:"Enhanced lifestyle lenses offering superior durability and scratch resistance.", link:"", img:"assets/partners/elife.png"},
+            {name:"EZ PRO", tag:"digital protection", desc:"Professional-grade lenses optimized for computer and digital device users.", link:"", img:"assets/partners/ezpro.png"},
+            {name:"LUMINEUX", tag:"anti-reflective", desc:"Premium anti-reflective coating for exceptional low-light vision and glare reduction.", link:"", img:"assets/partners/lumineux.png"},
+            {name:"POLY-LITE", tag:"lightweight | impact-resistant", desc:"Lightweight polycarbonate lenses with impact resistance and UV protection.", link:"", img:"assets/partners/polylite.png"}
+        ];
+        const hospitalCards = [
+            {name:"PENTAX MEDICAL", tag:"endoscopy | imaging", desc:"Endoscopy and medical imaging solutions, delivering diagnostic excellence worldwide.", link:"https://www.pentaxmedical.com/", img:"assets/partners/pentax.jpg"},
+            {name:"CHAMMED", tag:"ENT | surgical", desc:"Premium medical equipment and surgical instruments for ENT and general surgery.", link:"", img:"assets/partners/chammed.png"},
+            {name:"BONSS MEDICAL", tag:"ENT | surgical devices", desc:"ENT surgical devices, powered surgical instruments, and radiofrequency systems.", link:"https://en.bonss.com.cn/", img:"assets/partners/bonss.png"},
+            {name:"OUMAN MEDICAL", tag:"surgical equipment | OR", desc:"Reliable OR tables, surgical lights and pendants systems for optimal workflows.", link:"", img:"assets/partners/ouman.png"},
+            {name:"BESDATA", tag:"endoscope | airway management", desc:"Manufacturer of reliable medical endoscopes, specializing in airway management, ENT, urology, and single-use flexible scopes with advanced visualization.", link:"https://besdatatech.com/", img:"assets/partners/besdata.png"},
+            {name:"ANJUE", tag:"hospital furniture", desc:"High-quality hospital furniture and medical equipment for patient care.", link:"https://www.aj-medical.com/", img:"assets/partners/anjue.png"},
+            {name:"KAPS", tag:"medical devices", desc:"Innovative medical devices and solutions for modern healthcare.", link:"https://kaps-international.com/en/", img:"assets/partners/kaps.png"}
+        ];
+
+        function renderCards(containerId, cards) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            container.innerHTML = cards.map(card => `
+                <div class="flip-card" data-link="${card.link}">
+                    <div class="flip-card-inner">
+                        <div class="flip-front"><img class="brand-logo-img" src="${card.img}" alt="${card.name}" onerror="this.src='https://placehold.co/180x180?text=${card.name.slice(0,3)}'"></div>
+                        <div class="flip-back">
+                            <div class="brand-name-front">${card.name}</div>
+                            <div class="back-description">${card.desc}</div>
+                            <div class="brand-tag">${card.tag}</div>
+                            ${card.link ? '<div class="back-link-hint"><i class="bi bi-box-arrow-up-right"></i> Visit website</div>' : ''}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        renderCards('ophthalmologyGrid', ophthalmologyCards);
+        renderCards('framesGrid', framesCards);
+        renderCards('lensGrid', lensCards);
+        renderCards('hospitalGrid', hospitalCards);
+
+        // Mega Menu Functions
+        function initMegaMenu() {
+            const productsDropdown = document.querySelector('.products-dropdown');
+            if (window.innerWidth <= 1024 && productsDropdown) {
+                const productsLink = productsDropdown.querySelector('.products-trigger');
+                if (productsLink) {
+                    productsLink.addEventListener('click', function(e) { e.preventDefault(); productsDropdown.classList.toggle('active'); });
+                }
+            }
+            const flyoutItems = document.querySelectorAll('.has-flyout');
+            if (window.innerWidth <= 1024) {
+                flyoutItems.forEach(item => {
+                    const link = item.querySelector('> a');
+                    if (link) {
+                        link.addEventListener('click', function(e) { e.preventDefault(); item.classList.toggle('active'); });
+                    }
+                });
+            }
+        }
+
+        function initMobileMegaMenu() {
+            const mobileTrigger = document.getElementById('mobileProductsTrigger');
+            const mobileMegaMenu = document.getElementById('mobileMegaMenu');
+            if (mobileTrigger && mobileMegaMenu) {
+                mobileTrigger.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    mobileMegaMenu.style.display = mobileMegaMenu.style.display === 'none' ? 'block' : 'none';
+                });
+            }
+        }
+
+        function initCarouselNavigation() {
+            const items = document.querySelectorAll('.carousel-item');
+            const indicators = document.querySelectorAll('.carousel-indicators button');
+            const prevBtn = document.querySelector('.carousel-control-prev');
+            const nextBtn = document.querySelector('.carousel-control-next');
+            let currentIndex = 0;
+            let intervalId = null;
+            const intervalTime = 5000;
+
+            function showSlide(newIndex, direction = 'next') {
+                if (items.length === 0) return;
+
+                const oldIndex = currentIndex;
+                
+                items.forEach((item, i) => {
+                    item.classList.remove('active', 'carousel-item-prev', 'carousel-item-next');
+                    if (i === newIndex) {
+                        item.classList.add('active');
+                    } else if (i === oldIndex) {
+                        if (direction === 'next') {
+                            item.classList.add('carousel-item-prev');
+                        } else {
+                            item.classList.add('carousel-item-next');
+                        }
+                    }
+                });
+
+                indicators.forEach((ind, i) => {
+                    ind.classList.toggle('active', i === newIndex);
+                });
+                
+                currentIndex = newIndex;
+            }
+
+            function nextSlide() {
+                const nextIndex = (currentIndex + 1) % items.length;
+                showSlide(nextIndex, 'next');
+            }
+
+            function prevSlide() {
+                const prevIndex = (currentIndex - 1 + items.length) % items.length;
+                showSlide(prevIndex, 'prev');
+            }
+
+            function startAutoSlide() {
+                if (intervalId) clearInterval(intervalId);
+                intervalId = setInterval(nextSlide, intervalTime);
+            }
+
+            function resetAutoSlide() {
+                startAutoSlide();
+            }
+
+            if (items.length > 0) {
+                showSlide(0);
+                startAutoSlide();
+
+                const carouselInner = document.querySelector('.carousel-inner');
+                const carouselHeight = carouselInner ? carouselInner.offsetHeight : 600;
+                
+                items.forEach(item => {
+                    item.style.backgroundSize = 'cover';
+                    item.style.backgroundPosition = 'center center';
+                    item.style.height = carouselHeight + 'px';
+                });
+
+                if (nextBtn) nextBtn.addEventListener('click', () => { nextSlide(); resetAutoSlide(); });
+                if (prevBtn) prevBtn.addEventListener('click', () => { prevSlide(); resetAutoSlide(); });
+
+                indicators.forEach((ind, index) => {
+                    ind.addEventListener('click', () => { showSlide(index); resetAutoSlide(); });
+                });
+            }
+
+            document.querySelectorAll('.carousel-item').forEach(slide => {
+                const link = slide.getAttribute('data-link');
+                if (link) {
+                    slide.style.cursor = 'pointer';
+                    slide.addEventListener('click', (e) => {
+                        if (!e.target.closest('.carousel-control-prev') && !e.target.closest('.carousel-control-next') && !e.target.closest('.carousel-indicators') && !e.target.closest('.carousel-btn')) window.open(link, '_blank');
+                    });
+                }
+            });
+        }
+        
+        window.addEventListener('load', function() { setTimeout(() => { const loader = document.getElementById('pageLoader'); if (loader) loader.classList.add('hidden'); }, 500); });
+
+        function initFlipCardNavigation() {
+            document.querySelectorAll('.flip-card').forEach(card => {
+                const link = card.getAttribute('data-link');
+                if (link && link !== '#') card.addEventListener('click', (e) => { e.stopPropagation(); window.open(link, '_blank'); });
+            });
+        }
+
+        function initCarouselButtonAnimation() {
+            const prevBtn = document.querySelector('.carousel-control-prev');
+            const nextBtn = document.querySelector('.carousel-control-next');
+            if (prevBtn) prevBtn.addEventListener('click', () => { const icon = prevBtn.querySelector('.carousel-control-prev-icon'); if (icon) { icon.style.transform = 'scale(0.85)'; setTimeout(() => { icon.style.transform = ''; }, 150); } });
+            if (nextBtn) nextBtn.addEventListener('click', () => { const icon = nextBtn.querySelector('.carousel-control-next-icon'); if (icon) { icon.style.transform = 'scale(0.85)'; setTimeout(() => { icon.style.transform = ''; }, 150); } });
+        }
+
+        function initDarkMode() {
+            const toggles = [document.getElementById('darkModeToggle'), document.getElementById('darkModeToggleMobile'), document.getElementById('darkModeToggleFixed')];
+            const body = document.body;
+            const saved = localStorage.getItem('darkMode');
+            if (saved === 'true') body.classList.add('dark-mode');
+            toggles.forEach(t => t && t.addEventListener('click', () => {
+                body.classList.toggle('dark-mode');
+                localStorage.setItem('darkMode', body.classList.contains('dark-mode'));
+                updateDarkModeIcons(body.classList.contains('dark-mode'));
+            }));
+        }
+        
+        function updateDarkModeIcons(isDark) {
+            const toggles = [document.getElementById('darkModeToggle'), document.getElementById('darkModeToggleMobile'), document.getElementById('darkModeToggleFixed')];
+            toggles.forEach(toggle => {
+                if (toggle) {
+                    const sun = toggle.querySelector('.sun-icon');
+                    const moon = toggle.querySelector('.moon-icon');
+                    if (sun && moon) { if (isDark) { sun.style.display = 'none'; moon.style.display = 'block'; } else { sun.style.display = 'block'; moon.style.display = 'none'; } }
+                }
+            });
+        }
+
+        function initMobileMenu() {
+            const btn = document.getElementById('mobileMenuBtn');
+            const menu = document.getElementById('mobileMenu');
+            const icon = document.getElementById('mobileMenuIcon');
+            if (btn && menu) btn.addEventListener('click', () => {
+                menu.classList.toggle('hidden');
+                if (icon) {
+                    icon.classList.toggle('fa-times');
+                    icon.classList.toggle('fa-bars');
+                }
+            });
+        }
+
+        // Tablet menu toggle
+        function initTabletMenu() {
+            const tabletMenuBtn = document.getElementById('tabletMenuBtn');
+            const tabletMenu = document.getElementById('tabletMenu');
+            const tabletMenuIcon = document.getElementById('tabletMenuIcon');
+            
+            if (tabletMenuBtn && tabletMenu) {
+                tabletMenuBtn.addEventListener('click', () => {
+                    tabletMenu.classList.toggle('hidden');
+                    if (tabletMenuIcon) {
+                        if (tabletMenu.classList.contains('hidden')) {
+                            tabletMenuIcon.classList.remove('fa-times');
+                            tabletMenuIcon.classList.add('fa-bars');
+                        } else {
+                            tabletMenuIcon.classList.remove('fa-bars');
+                            tabletMenuIcon.classList.add('fa-times');
+                        }
+                    }
+                });
+                
+                tabletMenu.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', () => {
+                        tabletMenu.classList.add('hidden');
+                        if (tabletMenuIcon) {
+                            tabletMenuIcon.classList.remove('fa-times');
+                            tabletMenuIcon.classList.add('fa-bars');
+                        }
+                    });
+                });
+            }
+        }
+
+        function fixCarouselControls() {
+            const isMobile = window.innerWidth <= 768;
+            document.querySelectorAll('.carousel-control-prev, .carousel-control-next').forEach(ctrl => { if (isMobile) ctrl.style.opacity = '1'; });
+        }
+
+        function initCarouselHoverEffect() {
+            const container = document.querySelector('.carousel-container');
+            if (container) {
+                container.addEventListener('mouseenter', () => { if (window.innerWidth > 768) document.querySelectorAll('.carousel-control-prev, .carousel-control-next').forEach(c => c.style.opacity = '1'); });
+                container.addEventListener('mouseleave', () => { if (window.innerWidth > 768) document.querySelectorAll('.carousel-control-prev, .carousel-control-next').forEach(c => c.style.opacity = ''); });
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initCarouselNavigation();
+            initFlipCardNavigation();
+            initCarouselButtonAnimation();
+            initDarkMode();
+            initMobileMenu();
+            initTabletMenu();
+            fixCarouselControls();
+            initCarouselHoverEffect();
+            initMegaMenu();
+            initMobileMegaMenu();
+        });
+        window.addEventListener('resize', () => {
+            const items = document.querySelectorAll('.carousel-item');
+            const carouselInner = document.querySelector('.carousel-inner');
+            const carouselHeight = carouselInner ? carouselInner.offsetHeight : 600;
+            items.forEach(item => {
+                item.style.height = carouselHeight + 'px';
+            });
+        });
+    </script>
+</body>
+</html>

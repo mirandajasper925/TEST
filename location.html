@@ -1,0 +1,2691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Locations – Maria Theresa Commercial Inc.</title>
+    <link rel="icon" type="image/x-icon" href="Assets/MTC LOGO.ico">
+    <!-- Critical dark mode CSS - MUST be before any external resources -->
+    <style id="dark-mode-critical">
+        html.dark-mode, html.dark-mode body { background: #0f172a !important; color: #e2e8f0 !important; margin: 0 !important; padding: 0 !important; }
+        html.dark-mode header { background: rgba(30,41,59,0.95) !important; }
+        html.dark-mode .bg-white { background: #1e293b !important; }
+        html.dark-mode .bg-gray-50, html.dark-mode .bg-gray-100, html.dark-mode .bg-slate-50, html.dark-mode .bg-slate-100 { background: #0f172a !important; }
+        html.dark-mode .dark-mode-toggle, html.dark-mode .dark-mode-toggle-mobile { background: #334155 !important; border-color: #475569 !important; }
+        html.dark-mode .mobile-menu-bg, html.dark-mode #mobileMenu, html.dark-mode #tabletMenu { background: #1e293b !important; }
+        html.dark-mode .page-loader { background: rgba(15,23,42,0.95) !important; }
+    </style>
+    <!-- Dark mode pre-load -->
+    <script>
+        if (localStorage.getItem('darkMode') === 'true') {
+            document.documentElement.classList.add('dark-mode');
+            document.body.classList.add('dark-mode');
+        }
+    </script>
+    <!-- Tailwind CSS v3 + Font Awesome Icons + Google Fonts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Leaflet CSS + JS (modern interactive maps) -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <!-- Bootstrap 5 CSS + Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Font Awesome 6 (free icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        html { scroll-behavior: smooth; }
+        * {
+            font-family: 'Inter', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+        }
+        /* Smooth Dark Mode Transitions - only when dark mode is active */
+        body.dark-mode,
+        body.dark-mode main,
+        body.dark-mode header,
+        body.dark-mode footer,
+        body.dark-mode section,
+        body.dark-mode nav,
+        body.dark-mode div {
+            transition: none !important;
+        }
+        /* Smooth Page Transition Animation for Mobile/Tablet */
+        @media (max-width: 1024px) {
+            body {
+                animation: pageFadeIn 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+            }
+            @keyframes pageFadeIn {
+                from {
+                    opacity: 0;
+                }
+                to {
+                    opacity: 1;
+                }
+            }
+            /* Smooth entrance for main content */
+            body > main {
+                animation: pageSlideUp 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.1s both;
+            }
+            @keyframes pageSlideUp {
+                from {
+                    opacity: 0;
+                    transform: translateY(20px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+        }
+        .custom-marker {
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2));
+            transition: transform 0.2s ease;
+        }
+        .custom-marker:hover {
+            transform: scale(1.1);
+        }
+        .leaflet-popup-content-wrapper {
+            border-radius: 1rem;
+            font-family: 'Inter', sans-serif;
+            box-shadow: 0 12px 24px -8px rgba(0,0,0,0.15);
+        }
+        .leaflet-popup-content {
+            margin: 12px 16px;
+            font-weight: 500;
+        }
+        /* scrollbar modern */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        .branch-card {
+            transition: all 0.2s ease;
+        }
+        .branch-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 25px -12px rgba(0,0,0,0.1);
+        }
+        .collapsible-branch {
+            background: white;
+            border-radius: 12px;
+            margin: 8px;
+            border: 1px solid rgba(135, 173, 208, 0.2);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        body.dark-mode .collapsible-branch {
+            background: #1e293b;
+            border-color: #334155;
+        }
+        .collapsible-branch:hover {
+            border-color: rgba(135, 173, 208, 0.4);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        body.dark-mode .collapsible-branch:hover {
+            border-color: #475569;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+        .collapsible-branch.active {
+            border-color: #164487;
+        }
+        body.dark-mode .collapsible-branch.active {
+            border-color: #60a5fa;
+        }
+        .collapsible-branch .branch-header {
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            gap: 12px;
+        }
+        .collapsible-branch .branch-header:hover {
+            background: rgba(22, 68, 135, 0.03);
+        }
+        .collapsible-branch .branch-header i {
+            flex-shrink: 0;
+        }
+        .collapsible-branch.active .branch-header i {
+            transform: rotate(180deg);
+            transition: transform 0.3s ease;
+        }
+        .collapsible-branch .branch-details {
+            display: none;
+            padding: 12px;
+        }
+        .collapsible-branch.active .branch-details {
+            display: block;
+        }
+         .footer {
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 4rem 0 2rem 0;
+        }
+        .footer a {
+            text-decoration: none;
+        }
+        /* Dark Mode Styles */
+        body.dark-mode {
+            background: #0f172a !important;
+            color: #e2e8f0 !important;
+        }
+        /* Apply dark mode to all main content like contact_us.html */
+        body.dark-mode main,
+        body.dark-mode main * {
+            color: #e2e8f0 !important;
+        }
+        body.dark-mode main h1,
+        body.dark-mode main h2,
+        body.dark-mode main h3,
+        body.dark-mode main h4,
+        body.dark-mode main h5,
+        body.dark-mode main h6 {
+            color: #f1f5f9 !important;
+        }
+        body.dark-mode main p,
+        body.dark-mode main span,
+        body.dark-mode main li,
+        body.dark-mode main label,
+        body.dark-mode main div {
+            color: #cbd5e1 !important;
+        }
+        body.dark-mode main a {
+            color: #60a5fa !important;
+        }
+        body.dark-mode main a:hover {
+            color: #93c5fd !important;
+        }
+        
+        body.dark-mode .bg-gradient-to-br {
+            background: linear-gradient(to br, #1e293b, #0f172a) !important;
+        }
+        body.dark-mode header {
+            background: rgba(30, 41, 59, 0.95) !important;
+            border-bottom-color: #334155 !important;
+        }
+        body.dark-mode header a,
+        body.dark-mode header nav a,
+        body.dark-mode .products-dropdown > a {
+            color: #cbd5e1 !important;
+        }
+        body.dark-mode header a:hover,
+        body.dark-mode header nav a:hover,
+        body.dark-mode .products-dropdown > a:hover {
+            color: #87ADD0 !important;
+        }
+        body.dark-mode header .text-gray-600 {
+            color: #cbd5e1 !important;
+        }
+        body.dark-mode header .text-gray-500 {
+            color: #e2e8f0 !important;
+        }
+        body.dark-mode header .text-gray-800 {
+            color: #f1f5f9 !important;
+        }
+        body.dark-mode header .fa-chevron-down,
+        body.dark-mode header .fa-chevron-up,
+        body.dark-mode #mobileProductsTrigger .fa-chevron-down,
+        body.dark-mode #tabletProductsTrigger .fa-chevron-down {
+            color: #94a3b8 !important;
+        }
+        /* Main Content Dark Mode - All Text */
+        body.dark-mode main,
+        body.dark-mode main * {
+            color: #e2e8f0 !important;
+        }
+        body.dark-mode main h1,
+        body.dark-mode main h2,
+        body.dark-mode main h3,
+        body.dark-mode main h4,
+        body.dark-mode main h5,
+        body.dark-mode main h6 {
+            color: #f1f5f9 !important;
+        }
+        body.dark-mode main p,
+        body.dark-mode main span,
+        body.dark-mode main li,
+        body.dark-mode main label,
+        body.dark-mode main div {
+            color: #cbd5e1 !important;
+        }
+        body.dark-mode main a {
+            color: #60a5fa !important;
+        }
+        body.dark-mode main a:hover {
+            color: #93c5fd !important;
+        }
+        body.dark-mode .branch-card {
+            background: #1e293b !important;
+            border-color: #334155 !important;
+        }
+        body.dark-mode .branch-card h3 {
+            color: #f1f5f9 !important;
+        }
+        body.dark-mode .branch-card p,
+        body.dark-mode .branch-card a {
+            color: #cbd5e1 !important;
+        }
+        body.dark-mode .branch-card .text-rose-500 {
+            color: #87ADD0 !important;
+        }
+        body.dark-mode .map-container {
+            background: #1e293b !important;
+            border-color: #334155 !important;
+        }
+        body.dark-mode .mobile-menu-bg {
+            background: #1e293b !important;
+            border-top-color: #334155 !important;
+        }
+        body.dark-mode .mobile-menu-bg a {
+            color: #cbd5e1 !important;
+        }
+        body.dark-mode .footer {
+            background: #020617 !important;
+        }
+        body.dark-mode .footer h6 {
+            color: #ffffff !important;
+        }
+        body.dark-mode .footer a {
+            color: #94a3b8 !important;
+        }
+        body.dark-mode .footer a:hover {
+            color: #87ADD0 !important;
+        }
+        body.dark-mode .footer p,
+        body.dark-mode .footer span {
+            color: #ffffff !important;
+        }
+        /* All Text Color Classes */
+        body.dark-mode .text-gray-800,
+        body.dark-mode .text-gray-700 {
+            color: #f1f5f9 !important;
+        }
+        body.dark-mode .text-gray-600,
+        body.dark-mode .text-gray-500 {
+            color: #94a3b8 !important;
+        }
+        body.dark-mode .text-gray-400,
+        body.dark-mode .text-gray-300 {
+            color: #9ca3af !important;
+        }
+        body.dark-mode .text-gray-200,
+        body.dark-mode .text-gray-100 {
+            color: #e5e7eb !important;
+        }
+        body.dark-mode .text-rose-500,
+        body.dark-mode .text-rose-600 {
+            color: #87ADD0 !important;
+        }
+        body.dark-mode .text-blue-600,
+        body.dark-mode .text-blue-500 {
+            color: #60a5fa !important;
+        }
+        body.dark-mode .text-emerald-600,
+        body.dark-mode .text-emerald-500 {
+            color: #34d399 !important;
+        }
+        body.dark-mode .text-amber-600,
+        body.dark-mode .text-amber-500 {
+            color: #fbbf24 !important;
+        }
+        body.dark-mode .text-purple-600,
+        body.dark-mode .text-purple-500 {
+            color: #a78bfa !important;
+        }
+        body.dark-mode .text-teal-600,
+        body.dark-mode .text-teal-500 {
+            color: #2dd4bf !important;
+        }
+        body.dark-mode .text-slate-600,
+        body.dark-mode .text-slate-500 {
+            color: #94a3b8 !important;
+        }
+        body.dark-mode .text-slate-800,
+        body.dark-mode .text-slate-700 {
+            color: #cbd5e1 !important;
+        }
+        body.dark-mode .text-indigo-600,
+        body.dark-mode .text-indigo-500 {
+            color: #818cf8 !important;
+        }
+        body.dark-mode .text-red-600,
+        body.dark-mode .text-red-500 {
+            color: #f87171 !important;
+        }
+        body.dark-mode .text-orange-600,
+        body.dark-mode .text-orange-500 {
+            color: #fb923c !important;
+        }
+        body.dark-mode .text-cyan-600,
+        body.dark-mode .text-cyan-500 {
+            color: #22d3ee !important;
+        }
+        body.dark-mode .text-pink-600,
+        body.dark-mode .text-pink-500 {
+            color: #87ADD0 !important;
+        }
+        body.dark-mode .text-yellow-600,
+        body.dark-mode .text-yellow-500 {
+            color: #facc15 !important;
+        }
+        body.dark-mode .text-green-600,
+        body.dark-mode .text-green-500 {
+            color: #4ade80 !important;
+        }
+        /* Background Classes */
+        body.dark-mode .bg-white {
+            background: #1e293b !important;
+        }
+        body.dark-mode .bg-white\/70 {
+            background: rgba(30, 41, 59, 0.9) !important;
+        }
+        body.dark-mode .bg-white\/70.border-\[\#87ADD0\]\/30 {
+            border-color: rgba(96, 165, 250, 0.3) !important;
+        }
+        body.dark-mode .bg-white\/70 ~ .bg-gradient-to-r {
+            background: linear-gradient(to right, rgba(22, 68, 135, 0.15), rgba(135, 173, 208, 0.1)) !important;
+        }
+        body.dark-mode .bg-white\/70 .text-\[\#164487\] {
+            color: #60a5fa !important;
+        }
+        body.dark-mode .bg-white\/70 .text-lg {
+            color: #60a5fa !important;
+        }
+        body.dark-mode .bg-white\/70 .border-\[\#87ADD0\]\/30 {
+            border-color: rgba(96, 165, 250, 0.3) !important;
+        }
+        body.dark-mode .bg-white\/70 .font-bold {
+            color: #60a5fa !important;
+        }
+        body.dark-mode .bg-white\/70 .bg-\[\#164487\] {
+            background: #1e3a5f !important;
+        }
+        body.dark-mode .bg-white\/70 .text-white {
+            color: #ffffff !important;
+        }
+        body.dark-mode .bg-white\/70 .rounded-full {
+            background: #164487 !important;
+            color: #ffffff !important;
+        }
+        body.dark-mode .bg-gray-50,
+        body.dark-mode .bg-gray-100,
+        body.dark-mode .bg-gray-200 {
+            background: #1e293b !important;
+        }
+        body.dark-mode .border-gray-200,
+        body.dark-mode .border-gray-300 {
+            border-color: #334155 !important;
+        }
+        body.dark-mode .search-input,
+        body.dark-mode input,
+        body.dark-mode textarea {
+            background: #1e293b !important;
+            border-color: #334155 !important;
+            color: #e2e8f0 !important;
+        }
+        body.dark-mode .search-input:focus,
+        body.dark-mode input:focus,
+        body.dark-mode textarea:focus {
+            border-color: #87ADD0 !important;
+        }
+        body.dark-mode .bg-rose-50,
+        body.dark-mode .bg-rose-100 {
+            background: rgba(244, 63, 94, 0.1) !important;
+        }
+        body.dark-mode .bg-blue-50,
+        body.dark-mode .bg-blue-100 {
+            background: rgba(59, 130, 246, 0.1) !important;
+        }
+        body.dark-mode .bg-slate-50,
+        body.dark-mode .bg-slate-100 {
+            background: #1e293b !important;
+        }
+       
+        body.dark-mode .bg-gradient-to-br {
+            background: linear-gradient(to br, #1e293b, #0f172a) !important;
+        }
+        body.dark-mode header {
+            background: rgba(30, 41, 59, 0.95) !important;
+            border-bottom-color: #334155 !important;
+        }
+        body.dark-mode header a,
+        body.dark-mode header nav a {
+            color: #cbd5e1 !important;
+        }
+        body.dark-mode header a:hover,
+        body.dark-mode header nav a:hover {
+            color: #87ADD0 !important;
+        }
+        body.dark-mode .text-gray-600,
+        body.dark-mode header .text-gray-600 {
+            color: #f1f5f9 !important;
+        }
+        body.dark-mode .text-gray-500,
+        body.dark-mode header .text-gray-500 {
+            color: #e2e8f0 !important;
+        }
+        body.dark-mode .text-gray-800 {
+            color: #ffffff !important;
+        }
+        body.dark-mode .text-gray-700 {
+            color: #f1f5f9 !important;
+        }
+        body.dark-mode .text-gray-400,
+        body.dark-mode .text-gray-300 {
+            color: #cbd5e1 !important;
+        }
+        body.dark-mode .text-gray-200,
+        body.dark-mode .text-gray-100 {
+            color: #e2e8f0 !important;
+        }
+        body.dark-mode .text-rose-500,
+        body.dark-mode .text-rose-600 {
+            color: #87ADD0 !important;
+        }
+        body.dark-mode .text-blue-600,
+        body.dark-mode .text-blue-500 {
+            color: #60a5fa !important;
+        }
+        body.dark-mode .text-emerald-600,
+        body.dark-mode .text-emerald-500 {
+            color: #34d399 !important;
+        }
+        body.dark-mode .text-amber-600,
+        body.dark-mode .text-amber-500 {
+            color: #fbbf24 !important;
+        }
+        body.dark-mode .text-purple-600,
+        body.dark-mode .text-purple-500 {
+            color: #a78bfa !important;
+        }
+        body.dark-mode .text-teal-600,
+        body.dark-mode .text-teal-500 {
+            color: #2dd4bf !important;
+        }
+        body.dark-mode .text-slate-600,
+        body.dark-mode .text-slate-500 {
+            color: #cbd5e1 !important;
+        }
+        body.dark-mode .text-slate-800,
+        body.dark-mode .text-slate-700 {
+            color: #f1f5f9 !important;
+        }
+        body.dark-mode .text-slate-400,
+        body.dark-mode .text-slate-300 {
+            color: #e2e8f0 !important;
+        }
+        body.dark-mode .text-indigo-600,
+        body.dark-mode .text-indigo-500 {
+            color: #818cf8 !important;
+        }
+        body.dark-mode .text-red-600,
+        body.dark-mode .text-red-500 {
+            color: #f87171 !important;
+        }
+        body.dark-mode .text-orange-600,
+        body.dark-mode .text-orange-500 {
+            color: #fb923c !important;
+        }
+        body.dark-mode .branch-card,
+        body.dark-mode .map-container,
+        body.dark-mode .contact-card,
+        body.dark-mode .form-container {
+            background: #1e293b !important;
+            border-color: #334155 !important;
+        }
+        body.dark-mode .branch-card h3,
+        body.dark-mode .contact-card h3,
+        body.dark-mode .form-container h2,
+        body.dark-mode .form-container h3 {
+            color: #f1f5f9 !important;
+        }
+        body.dark-mode .branch-card p,
+        body.dark-mode .branch-card a,
+        body.dark-mode .contact-card p,
+        body.dark-mode .contact-card a {
+            color: #cbd5e1 !important;
+        }
+        body.dark-mode .mobile-menu-bg {
+            background: #1e293b !important;
+            border-top-color: #334155 !important;
+        }
+        body.dark-mode .mobile-menu-bg a {
+            color: #cbd5e1 !important;
+        }
+        body.dark-mode .footer {
+            background: #020617 !important;
+        }
+        body.dark-mode .footer h6 {
+            color: #ffffff !important;
+        }
+        body.dark-mode .footer a {
+            color: #94a3b8 !important;
+        }
+        body.dark-mode .footer a:hover {
+            color: #87ADD0 !important;
+        }
+        body.dark-mode .footer p,
+        body.dark-mode .footer span,
+        body.dark-mode .footer li {
+            color: #ffffff !important;
+        }
+        body.dark-mode .bg-white {
+            background: #1e293b !important;
+        }
+        body.dark-mode .bg-gray-50,
+        body.dark-mode .bg-gray-100,
+        body.dark-mode .bg-gray-200 {
+            background: #1e293b !important;
+        }
+        body.dark-mode .border-gray-200,
+        body.dark-mode .border-gray-300 {
+            border-color: #334155 !important;
+        }
+        body.dark-mode .search-input,
+        body.dark-mode input,
+        body.dark-mode textarea,
+        body.dark-mode select {
+            background: #1e293b !important;
+            border-color: #334155 !important;
+            color: #e2e8f0 !important;
+        }
+        body.dark-mode input:focus,
+        body.dark-mode textarea:focus,
+        body.dark-mode select:focus {
+            border-color: #87ADD0 !important;
+        }
+        body.dark-mode .bg-rose-50,
+        body.dark-mode .bg-rose-100 {
+            background: rgba(244, 63, 94, 0.15) !important;
+        }
+        body.dark-mode .bg-blue-50,
+        body.dark-mode .bg-blue-100 {
+            background: rgba(59, 130, 246, 0.15) !important;
+        }
+        body.dark-mode .bg-emerald-50,
+        body.dark-mode .bg-emerald-100 {
+            background: rgba(16, 185, 129, 0.15) !important;
+        }
+        body.dark-mode .bg-amber-50,
+        body.dark-mode .bg-amber-100 {
+            background: rgba(245, 158, 11, 0.15) !important;
+        }
+        body.dark-mode .bg-purple-50,
+        body.dark-mode .bg-purple-100 {
+            background: rgba(139, 92, 246, 0.15) !important;
+        }
+        body.dark-mode .bg-teal-50,
+        body.dark-mode .bg-teal-100 {
+            background: rgba(20, 184, 166, 0.1) !important;
+        }
+        body.dark-mode .bg-indigo-50,
+        body.dark-mode .bg-indigo-100 {
+            background: rgba(99, 102, 241, 0.15) !important;
+        }
+        /* Branch Cards - All Text Colors */
+        body.dark-mode .branch-card h3,
+        body.dark-mode .branch-card h4,
+        body.dark-mode .branch-card h5,
+        body.dark-mode .branch-card h6 {
+            color: #ffffff !important;
+        }
+        body.dark-mode .branch-card p,
+        body.dark-mode .branch-card span,
+        body.dark-mode .branch-card li,
+        body.dark-mode .branch-card div {
+            color: #e2e8f0 !important;
+        }
+        body.dark-mode .branch-card a {
+            color: #60a5fa !important;
+        }
+        body.dark-mode .branch-card a:hover {
+            color: #93c5fd !important;
+        }
+        /* Collapsible Branch Dark Mode */
+        body.dark-mode .collapsible-branch {
+            background: #1e293b !important;
+            border-color: #334155 !important;
+        }
+        body.dark-mode .collapsible-branch:hover {
+            border-color: #475569 !important;
+        }
+        body.dark-mode .collapsible-branch .branch-header {
+            background: transparent !important;
+        }
+        body.dark-mode .collapsible-branch .branch-header:hover {
+            background: rgba(255,255,255,0.05) !important;
+        }
+        body.dark-mode .collapsible-branch h4,
+        body.dark-mode .collapsible-branch p {
+            color: #ffffff !important;
+        }
+        body.dark-mode .collapsible-branch i.fa-map-marker-alt {
+            color: #60a5fa !important;
+        }
+        body.dark-mode .collapsible-branch i.fa-chevron-down {
+            color: #60a5fa !important;
+        }
+        body.dark-mode .collapsible-branch .branch-details {
+            background: transparent !important;
+        }
+        body.dark-mode .collapsible-branch .branch-details > div {
+            background: rgba(59, 130, 246, 0.15) !important;
+            border: 1px solid rgba(59, 130, 246, 0.2) !important;
+        }
+        body.dark-mode .collapsible-branch .branch-details p {
+            color: #ffffff !important;
+        }
+        body.dark-mode .collapsible-branch .branch-details .flex a {
+            background: #1e293b !important;
+            border-color: #334155 !important;
+            color: #60a5fa !important;
+        }
+body.dark-mode .collapsible-branch .branch-details .flex a:hover {
+            background: #164487 !important;
+            color: #ffffff !important;
+        }
+        /* Branch category labels */
+        body.dark-mode span.bg-gray-100.text-gray-500 {
+            background: #334155 !important;
+            color: #e2e8f0 !important;
+        }
+        /* Branch phone link buttons */
+        body.dark-mode .collapsible-branch a.text-xs {
+            background: #1e293b !important;
+            color: #60a5fa !important;
+        }
+        body.dark-mode .collapsible-branch a.text-xs:hover {
+            background: #164487 !important;
+            color: #ffffff !important;
+        }
+        /* Branch location text with opacity */
+        body.dark-mode .collapsible-branch .text-\[\#164487\]\/60 {
+            color: rgba(224, 232, 240, 0.7) !important;
+        }
+        /* Branch location text without opacity */
+        body.dark-mode .collapsible-branch .text-\[\#164487\] {
+            color: #60a5fa !important;
+        }
+        body.dark-mode .collapsible-branch .font-bold.text-\[\#164487\] {
+            color: #60a5fa !important;
+        }
+        body.dark-mode .collapsible-branch .font-semibold.text-\[\#164487\] {
+            color: #60a5fa !important;
+        }
+        /* Icon inside branch header */
+        body.dark-mode .collapsible-branch .branch-header i:not(.fa-chevron-down) {
+            color: #60a5fa !important;
+        }
+        body.dark-mode .collapsible-branch .fa-building {
+            color: #ffffff !important;
+        }
+        /* Branch details text */
+        body.dark-mode .collapsible-branch .text-sm {
+            color: #e2e8f0 !important;
+        }
+        body.dark-mode .collapsible-branch .text-xs {
+            color: #cbd5e1 !important;
+        }
+        /* Map marker icon */
+        body.dark-mode .bg-\[\#164487\]\/10 {                               /* MOBILE NAVBAR BACKGROUND COLOR */
+            background: rgba(96, 165, 250, 0.15) !important;
+        }
+        body.dark-mode .collapsible-branch .branch-details a {
+            background: #1e293b !important;
+            border-color: #334155 !important;
+            color: #60a5fa !important;
+        }
+        body.dark-mode .collapsible-branch .branch-details a:hover {
+            background: #164487 !important;
+            color: #ffffff !important;
+        }
+        body.dark-mode .collapsible-branch span.bg-\[\#87ADD0\]\/20 {
+            background: rgba(96, 165, 250, 0.2) !important;
+            color: #60a5fa !important;
+        }
+        /* Simplified Dark Mode Styles */
+        
+        /* Branch list container */
+        body.dark-mode .bg-white\/70 {
+            background: rgba(30, 41, 59, 0.9) !important;
+        }
+        
+        /* Branch titles in dark mode - white */
+        body.dark-mode .collapsible-branch h4,
+        body.dark-mode .collapsible-branch .font-bold,
+        body.dark-mode .collapsible-branch .font-semibold {
+            color: #ffffff !important;
+        }
+        
+        /* Branch addresses in dark mode - light gray */
+        body.dark-mode .collapsible-branch p,
+        body.dark-mode .collapsible-branch .text-xs {
+            color: #cbd5e1 !important;
+        }
+        
+        /* Icons stay blue in dark mode */
+        body.dark-mode .collapsible-branch i {
+            color: #60a5fa !important;
+        }
+        
+        /* Phone links in dark mode */
+        body.dark-mode .collapsible-branch a.text-xs {
+            background: #1e293b !important;
+            color: #60a5fa !important;
+        }
+        
+        /* Category labels in dark mode */
+        body.dark-mode .bg-gray-100.text-gray-500 {
+            background: #334155 !important;
+            color: #e2e8f0 !important;
+        }
+        /* Branch count badge */
+        body.dark-mode .bg-white\/70 .rounded-full {
+            background: #164487 !important;
+            color: #ffffff !important;
+        }
+        /* Phone links in dark mode - white text */
+        body.dark-mode .collapsible-branch a.text-xs {
+            background: #1e293b !important;
+            color: #60a5fa !important;
+            border-color: #334155 !important;
+        }
+        body.dark-mode .collapsible-branch a.text-xs:hover {
+            background: #164487 !important;
+            color: #ffffff !important;
+        }
+        /* Branch details background */
+        body.dark-mode .collapsible-branch .branch-details > div {
+            background: rgba(96, 165, 250, 0.1) !important;
+        }
+        /* Icons inside branch details */
+        body.dark-mode .collapsible-branch .branch-details i {
+            color: #60a5fa !important;
+        }
+        /* Location status text */
+        body.dark-mode #locationStatus {
+            color: #60a5fa !important;
+        }
+        /* Map header */
+        body.dark-mode .bg-white\/70 + div .font-semibold {
+            color: #60a5fa !important;
+        }
+        body.dark-mode .bg-white\/70 + div .text-\[\#87ADD0\] {
+            color: #60a5fa !important;
+        }
+        /* Branch list header gradient */
+        body.dark-mode .bg-gradient-to-r.from-\[\#164487\]\/5.to-\[\#87ADD0\]\/10 {
+            background: linear-gradient(to right, rgba(22, 68, 135, 0.15), rgba(135, 173, 208, 0.1)) !important;
+        }
+        body.dark-mode .from-\[\#164487\]\/5.to-\[\#87ADD0\]\/10,
+        body.dark-mode .bg-gradient-to-r.from-\[\#164487\]\/5.to-\[\#87ADD0\]\/10 {
+            background: linear-gradient(to right, rgba(22, 68, 135, 0.2), rgba(96, 165, 250, 0.15)) !important;
+        }
+        body.dark-mode .bg-gradient-to-r.from-\[\#164487\]\/5.to-\[\#87ADD0\]\/10 {
+            background: linear-gradient(to right, rgba(22, 68, 135, 0.2), rgba(96, 165, 250, 0.15)) !important;
+        }
+        /* Main Office section in branch list */
+        body.dark-mode .collapsible-branch .font-bold,
+        body.dark-mode .collapsible-branch .font-semibold {
+            color: #ffffff !important;
+        }
+        /* Text sizes in collapsible branches */
+        body.dark-mode .collapsible-branch .text-sm,
+        body.dark-mode .collapsible-branch .text-xs {
+            color: #e2e8f0 !important;
+        }
+        /* Section Headers Dark Mode */
+        body.dark-mode .bg-gray-100,
+        body.dark-mode span.bg-gray-100 {
+            background: #475569 !important;
+            color: #f1f5f9 !important;
+        }
+        body.dark-mode span.bg-gray-100.text-gray-500 {
+            color: #e2e8f0 !important;
+        }
+        /* Leaflet Map Dark Mode Fixes */
+        body.dark-mode .leaflet-container {
+            background: #1e293b !important;
+        }
+        body.dark-mode .leaflet-popup-content-wrapper,
+        body.dark-mode .leaflet-popup-tip {
+            background: #1e293b !important;
+            color: #f1f5f9 !important;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.4) !important;
+        }
+        body.dark-mode .leaflet-popup-content {
+            color: #f1f5f9 !important;
+        }
+        body.dark-mode .leaflet-popup-content strong {
+            color: #ffffff !important;
+        }
+        body.dark-mode .leaflet-popup-content span,
+        body.dark-mode .leaflet-popup-content a {
+            color: #e2e8f0 !important;
+        }
+        body.dark-mode .leaflet-popup-content a {
+            color: #60a5fa !important;
+        }
+        body.dark-mode .leaflet-control-zoom a {
+            background: #1e293b !important;
+            color: #f1f5f9 !important;
+            border-color: #334155 !important;
+        }
+        body.dark-mode .leaflet-control-zoom a:hover {
+            background: #334155 !important;
+        }
+        body.dark-mode .leaflet-control-attribution {
+            background: rgba(30, 41, 59, 0.8) !important;
+            color: #94a3b8 !important;
+        }
+        body.dark-mode .leaflet-control-attribution a {
+            color: #60a5fa !important;
+        }
+        body.dark-mode .leaflet-bar {
+            border-color: #334155 !important;
+        }
+        body.dark-mode .leaflet-touch .leaflet-bar a {
+            background: #1e293b !important;
+            color: #f1f5f9 !important;
+            border-color: #334155 !important;
+        }
+        body.dark-mode .leaflet-touch .leaflet-bar a:hover {
+            background: #334155 !important;
+        }
+        /* Main Content - All Text */
+        body.dark-mode main * {
+            color: inherit !important;
+        }
+        /* Dark Mode Toggle Button */
+        .dark-mode-toggle {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+        }
+        .dark-mode-toggle:hover {
+            background: #e2e8f0;
+            transform: scale(1.05);
+        }
+        body.dark-mode .dark-mode-toggle {
+            background: #334155;
+            border-color: #475569;
+            color: #fbbf24;
+        }
+        body.dark-mode .dark-mode-toggle:hover {
+            background: #475569;
+        }
+        .dark-mode-toggle i {
+            font-size: 1.1rem;
+            transition: transform 0.3s ease;
+        }
+        .dark-mode-toggle:hover i {
+            transform: rotate(15deg);
+        }
+        .dark-mode-toggle .moon-icon,
+        .dark-mode-toggle-mobile .moon-icon {
+            display: none;
+        }
+        body.dark-mode .dark-mode-toggle .sun-icon,
+        body.dark-mode .dark-mode-toggle-mobile .sun-icon {
+            display: none;
+        }
+        body.dark-mode .dark-mode-toggle .moon-icon,
+        body.dark-mode .dark-mode-toggle-mobile .moon-icon {
+            display: block;
+        }
+        /* Mobile Dark Mode Toggle */
+        .dark-mode-toggle-mobile {
+            border-radius: 10px;
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+        }
+        .dark-mode-toggle-mobile:hover {
+            background: #e2e8f0;
+        }
+        body.dark-mode .dark-mode-toggle-mobile {
+            background: #334155;
+            border-color: #475569;
+            color: #cbd5e1;
+        }
+        body.dark-mode .dark-mode-toggle-mobile:hover {
+            background: #475569;
+        }
+        body.dark-mode .dark-mode-toggle-mobile:hover {
+            color: #60a5fa;
+        }
+        /* Floating Dark Mode Toggle Button */
+        .dark-mode-toggle-fixed {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 9998;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: #ffffff;
+            border: 2px solid #e2e8f0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+        .dark-mode-toggle-fixed:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 24px rgba(0,0,0,0.2);
+        }
+        .dark-mode-toggle-fixed i {
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+        }
+        .dark-mode-toggle-fixed:hover i {
+            transform: rotate(15deg);
+        }
+        .dark-mode-toggle-fixed .moon-icon {
+            display: none;
+        }
+        body.dark-mode .dark-mode-toggle-fixed {
+            background: #1e293b;
+            border-color: #475569;
+        }
+        body.dark-mode .dark-mode-toggle-fixed .sun-icon {
+            display: none;
+        }
+        body.dark-mode .dark-mode-toggle-fixed .moon-icon {
+            display: block;
+            color: #fbbf24;
+        }
+        body.dark-mode .dark-mode-toggle-fixed:hover {
+            background: #334155;
+        }
+        
+        /* Hide floating toggle on mobile and tablet */
+        @media (max-width: 1024px) {
+            .dark-mode-toggle-fixed {
+                display: none !important;
+            }
+        }
+        /* Page Loader */
+        .page-loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 99999;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+        .page-loader.hidden {
+            opacity: 0 !important;
+            visibility: hidden !important;
+            pointer-events: none !important;
+            display: none !important;
+        }
+        body.dark-mode .page-loader {
+            background: rgba(15, 23, 42, 0.95);
+        }
+        @media (max-width: 1024px) {
+            .page-loader {
+                display: none !important;
+            }
+        }
+        body.dark-mode .loader {
+            --c:no-repeat linear-gradient(#87ADD0 0 0);
+            background:
+                var(--c),var(--c),var(--c),
+                var(--c),var(--c),var(--c),
+                var(--c),var(--c),var(--c);
+            background-size: 16px 16px;
+        }
+        .loader {
+            --c:no-repeat linear-gradient(#164487 0 0);
+            background: 
+                var(--c),var(--c),var(--c),
+                var(--c),var(--c),var(--c),
+                var(--c),var(--c),var(--c);
+            background-size: 16px 16px;
+            animation: 
+                l32-1 1s infinite,
+                l32-2 1s infinite;
+        }
+        @keyframes l32-1 {
+            0%,100% {width:45px;height: 45px}
+            35%,65% {width:65px;height: 65px}
+        }
+        @keyframes l32-2 {
+            0%,40%  {background-position: 0 0,0 50%, 0 100%,50% 100%,100% 100%,100% 50%,100% 0,50% 0,  50% 50% }
+            60%,100%{background-position: 0 50%, 0 100%,50% 100%,100% 100%,100% 50%,100% 0,50% 0,0 0,  50% 50% }
+        }
+        
+        /* Mega Menu Styles */
+        .products-dropdown { position: static; }
+        .products-trigger {
+            text-decoration: none;
+            color: #4a5568 !important;
+            font-weight: 500;
+            padding-bottom: 0;
+            border-bottom: none;
+            background: none;
+            font-size: 1rem;
+            transition: color 0.2s;
+        }
+        .products-trigger:hover { color: #164487 !important; }
+        .mega-menu-wrapper {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: #ffffff;
+            box-shadow: 0 20px 40px -15px rgba(0,0,0,0.12), 0 4px 12px rgba(0,0,0,0.05);
+            padding: 2rem 2rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.25s ease;
+            z-index: 1000;
+            border-top: 1px solid rgba(0,0,0,0.05);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        .products-dropdown:hover .mega-menu-wrapper,
+        .products-dropdown.active .mega-menu-wrapper,
+        .mega-menu-wrapper:hover {
+            opacity: 1;
+            visibility: visible;
+        }
+        .mega-grid {
+            display: flex;
+            gap: 2.5rem;
+            justify-content: center;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+        .mega-column { min-width: 190px; }
+        .mega-column h4 {
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 1.2rem;
+            color: #1a2c3e;
+            letter-spacing: -0.2px;
+            position: relative;
+            display: inline-block;
+        }
+        .mega-column h4::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 30px;
+            height: 2px;
+            background: #2c7da0;
+            border-radius: 2px;
+        }
+        .mega-column h4 a {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #1a2c3e;
+            text-decoration: none;
+        }
+        .mega-column ul { list-style: none; margin: 0; padding: 0; }
+        .mega-column ul li { margin-bottom: 0.7rem; position: relative; }
+        .mega-column ul li a {
+            font-size: 0.85rem;
+            color: #4a5568;
+            text-decoration: none;
+            transition: all 0.2s;
+            white-space: nowrap;
+            display: block;
+            padding: 4px 0;
+            font-weight: 450;
+            cursor: pointer;
+        }
+        .mega-column ul li a:hover { color: #2c7da0; transform: translateX(4px); }
+        .has-flyout { position: relative; }
+        .flyout-panel {
+            position: absolute;
+            top: -12px;
+            left: 100%;
+            margin-left: 12px;
+            background: rgba(255,255,255,0.98);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1);
+            padding: 0.9rem 1.2rem;
+            min-width: 210px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.2s cubic-bezier(0.2,0.9,0.4,1.1);
+            transform: translateX(-6px);
+            z-index: 1002;
+            border: 1px solid rgba(44,125,160,0.15);
+        }
+        .has-flyout:hover .flyout-panel {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(0);
+        }
+        .flyout-panel ul li a {
+            font-size: 0.8rem;
+            color: #2d3748;
+            text-decoration: none;
+            display: block;
+            padding: 6px 10px;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+        .flyout-panel ul li a:hover {
+            background: rgba(44,125,160,0.08);
+            color: #2c7da0;
+            transform: translateX(3px);
+        }
+        body.dark-mode .products-trigger { color: #cbd5e1 !important; }
+        body.dark-mode .products-trigger:hover { color: #60a5fa !important; }
+        body.dark-mode .mega-menu-wrapper {
+            background: #1e293b !important;
+            border-top-color: #334155 !important;
+            border-bottom-color: #334155 !important;
+        }
+body.dark-mode .mega-column h4, body.dark-mode .mega-column h4 a {
+            color: #e2e8f0 !important;
+        }
+        body.dark-mode .mega-column h4::after {
+            background: #60a5fa !important;
+        }
+        body.dark-mode .mega-column ul li a { color: #94a3b8 !important; }
+        body.dark-mode .mega-column ul li a:hover { color: #60a5fa !important; }
+        body.dark-mode .flyout-panel {
+            background: #1e293b !important;
+            border-color: #334155 !important;
+        }
+        body.dark-mode .flyout-panel ul li a { color: #94a3b8 !important; }
+        body.dark-mode .flyout-panel ul li a:hover {
+            background: rgba(96,165,250,0.1) !important;
+            color: #60a5fa !important;
+        }
+        /* Mobile Menu Dark Mode Hover */
+        body.dark-mode #mobileMenu nav a:hover,
+        body.dark-mode #tabletMenu nav a:hover {
+            background: rgba(96, 165, 250, 0.1) !important;
+            color: #60a5fa !important;
+        }
+        body.dark-mode #mobileProductsTrigger:hover,
+        body.dark-mode #tabletProductsTrigger:hover {
+            background: rgba(96, 165, 250, 0.1) !important;
+            color: #60a5fa !important;
+        }
+        
+        @media (max-width: 1024px) {
+            .products-dropdown { position: static; }
+            .mega-menu-wrapper {
+                position: static;
+                flex-direction: column;
+                padding: 1.2rem;
+                margin-top: 0.8rem;
+                box-shadow: none;
+                background: #f8fafc;
+                display: none;
+                width: 100%;
+                border: 1px solid #e2e8f0;
+            }
+            .products-dropdown.active .mega-menu-wrapper { display: block; }
+            .mega-grid { flex-direction: column; gap: 1.2rem; }
+            .has-flyout { position: relative; }
+            .flyout-panel {
+                position: static;
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+                box-shadow: none;
+                background: transparent;
+                padding-left: 15px;
+                display: none;
+            }
+            .has-flyout.active .flyout-panel { display: block; }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-50 to-gray-100 antialiased">
+
+    <!-- Page Loader -->
+    <div class="page-loader" id="pageLoader">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Responsive Navbar -->
+    <header class="bg-white/95 backdrop-blur-md shadow-sm sticky top-0 z-50 border-b border-gray-200/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 lg:h-20">
+                <a href="index.html" class="flex items-center gap-2 lg:gap-3">
+                    <img src="Assets/MTC%20LOGO.webp" alt="MTC Logo" class="h-9 sm:h-11 lg:h-14 w-auto object-contain">
+                    <div class="hidden sm:flex sm:flex-col">
+                        <span class="font-bold text-sm sm:text-base lg:text-xl tracking-tight leading-tight text-gray-800">Maria Theresa Commercial Inc.</span>
+                        <span class="text-[8px] sm:text-[9px] lg:text-[10px] text-gray-500 uppercase tracking-wider"> MTC Opto-Medic Inc.</span>
+                    </div>
+                </a>
+                
+                <!-- Desktop Navigation (lg and up) -->
+                <nav class="hidden lg:flex items-center gap-8">
+                    <a href="index.html" class="text-base font-medium text-gray-600 hover:text-[#164487] transition-colors">Home</a>
+                    <a href="about.html" class="text-base font-medium text-gray-600 hover:text-[#164487] transition-colors">About</a>
+                    <a href="partners.html" class="text-base font-medium text-gray-600 hover:text-[#164487] transition-colors">Partners</a>
+                    
+                    <!-- MEGA MENU DROPDOWN -->
+                    <div class="products-dropdown">
+                        <a href="products.html" class="text-base font-medium text-gray-600 hover:text-[#164487] transition-colors">Products</a>
+                        <div class="mega-menu-wrapper">
+                            <div class="mega-grid">
+                                <div class="mega-column">
+                                    <h4><a href="products.html#ophthalmology">Ophthalmology Equipment</a></h4>
+                                    <ul>
+                                        <li class="has-flyout">
+                                            <a href="products.html#diagnostics" data-category="diagnostics">Diagnostics</a>
+                                            <div class="flyout-panel">
+                                                <ul>
+                                                    <li><a href="products.html#posterior" data-subcat="posterior">Posterior/Anterior Imaging</a></li>
+                                                    <li><a href="products.html#ultrasound" data-subcat="ultrasound">Diagnostics Ultrasound</a></li>
+                                                    <li><a href="products.html#slitlamp" data-subcat="slitlamp">Slit Lamp</a></li>
+                                                </ul>
+                                            </div>
+                                        </li>
+                                        <li class="has-flyout">
+                                            <a href="products.html#lasers" data-category="lasers">Lasers</a>
+                                            <div class="flyout-panel">
+                                                <ul>
+                                                    <li><a href="products.html#yag" data-subcat="yag">YAG/SLT Lasers</a></li>
+                                                    <li><a href="products.html#retina" data-subcat="retina">Retina Lasers</a></li>
+                                                </ul>
+                                            </div>
+                                        </li>
+                                        <li class="has-flyout">
+                                            <a href="products.html#surgery" data-category="surgery">Surgery</a>
+                                            <div class="flyout-panel">
+                                                <ul>
+                                                    <li><a href="products.html#microscopes" data-subcat="microscopes">Surgical Microscopes</a></li>
+                                                    <li><a href="products.html#equipment" data-subcat="equipment">Surgical Equipment</a></li>
+                                                </ul>
+                                            </div>
+                                        </li>
+                                        <li class="has-flyout">
+                                            <a href="products.html#basic" data-category="basic">Basic Equipment</a>
+                                            <div class="flyout-panel">
+                                                <ul>
+                                                    <li><a href="products.html#basicautorefractors" data-subcat="autorefractors1">Autorefractors</a></li>
+                                                    <li><a href="products.html#basicslitlamps" data-subcat="slitlamps1">Slit Lamps</a></li>
+                                                    <li><a href="products.html#basicperimeters" data-subcat="perimeters1">Perimeters</a></li>
+                                                    <li><a href="products.html#basictonometers" data-subcat="tonometers1">Tonometers</a></li>
+                                                    <li><a href="products.html#basicloupes" data-subcat="loupes1">Loupes/Ophthalmoscope</a></li>
+                                                    <li><a href="products.html#eyewear" data-subcat="lenses1">Lenses</a></li>
+                                                </ul>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="mega-column">
+                                    <h4><a href="products.html#ent">ENT Instruments</a></h4>
+                                    <ul>
+                                        <li><a href="products.html#ent">PENTAX</a></li>
+                                        <li><a href="products.html#ent">CHAMMED</a></li>
+                                        <li><a href="products.html#ent">KAPS</a></li>
+                                        <li><a href="products.html#ent">OUMAN</a></li>
+                                    </ul>
+                                </div>
+                                <div class="mega-column">
+                                    <h4><a href="products.html#optical">Optical Instruments</a></h4>
+                                    <ul>
+                                        <li><a href="products.html#optautorefractors" data-optfilter="autorefractors2">AutoRefractors</a></li>
+                                        <li><a href="products.html#optslitlamps" data-optfilter="slitlamps2">Slit Lamps</a></li>
+                                        <li><a href="products.html#optperimeters" data-optfilter="perimeters2">Perimeters</a></li>
+                                        <li><a href="products.html#opttonometers" data-optfilter="tonometers2">Tonometers</a></li>
+                                        <li><a href="products.html#optloupes" data-optfilter="loupes2">Loupes/Ophthalmoscope</a></li>
+                                        <li><a href="products.html#optrefraction" data-optfilter="refraction">Refraction</a></li>
+                                        <li><a href="products.html#optedging" data-optfilter="edging">Edging Center</a></li>
+                                    </ul>
+                                </div>
+                                <div class="mega-column">
+                                    <h4><a href="products.html#hospital">Hospital Equipment</a></h4>
+                                    <ul>
+                                        <li><a href="products.html#hospital">Endoscope</a></li>
+                                        <li><a href="products.html#hospital">OR Lamps</a></li>
+                                        <li><a href="products.html#hospital">Vein Detector</a></li>
+                                        <li><a href="products.html#hospital">Anesthesia Machine</a></li>
+                                        <li><a href="products.html#hospital">Hospital Beds</a></li>
+                                        <li><a href="products.html#hospital">Blood Gas Analyzer</a></li>
+                                        <li><a href="products.html#hospital">Operating Tables</a></li>
+                                    </ul>
+                                </div>
+                                <div class="mega-column">
+                                    <h4><a href="products.html#eyewear">Ophthalmic Lenses & Eyewear</a></h4>
+                                    <ul>
+                                        <li><a href="products.html#eyewear">Ophthalmic Lenses</a></li>
+                                        <li><a href="products.html#eyewear">Eyewear</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <a href="location.html" class="text-base font-medium text-[#164487] border-b-2 border-[#164487] pb-1">Branches</a>
+                    <a href="contact_us.html" class="text-base font-medium text-gray-600 hover:text-[#164487] transition-colors">Contact</a>
+                </nav>
+
+                <!-- Tablet View: Hamburger Menu + Dark Mode Toggle -->
+                <div class="hidden md:flex lg:hidden items-center gap-2">
+                    <!-- Dark Mode Toggle (tablet) -->
+                    <button class="dark-mode-toggle-mobile flex items-center justify-center w-10 h-10 text-gray-600 hover:text-[#164487] transition-colors" id="darkModeToggleTablet" title="Toggle Dark Mode">
+                        <i class="fas fa-sun sun-icon text-amber-500"></i>
+                        <i class="fas fa-moon moon-icon text-yellow-400"></i>
+                    </button>
+                    
+                    <!-- Tablet Menu Button (Hamburger) -->
+                    <button class="flex items-center justify-center w-10 h-10 text-gray-600 hover:text-[#164487] transition-colors" id="tabletMenuBtn" aria-label="Toggle menu">
+                        <i class="fas fa-bars text-xl" id="tabletMenuIcon"></i>
+                    </button>
+                </div>
+                
+                <!-- Mobile View: Text Menu + Dark Mode Toggle -->
+                <div class="md:hidden flex items-center gap-2 pr-2">
+                    <!-- Dark Mode Toggle (mobile) -->
+                    <button class="dark-mode-toggle-mobile flex items-center justify-center w-10 h-10 text-gray-600 hover:text-[#164487] transition-colors" id="darkModeToggleMobile" title="Toggle Dark Mode">
+                        <i class="fas fa-sun sun-icon text-amber-500"></i>
+                        <i class="fas fa-moon moon-icon text-yellow-400"></i>
+                    </button>
+                    
+                    <!-- Mobile Menu Button (Text) -->
+                    <button class="flex items-center justify-center h-10 text-gray-600 hover:text-[#164487] transition-colors text-sm font-medium" id="mobileMenuBtn" aria-label="Toggle menu">
+                        <i class="fas fa-bars text-xl" id="mobileMenuIcon"></i>
+                    </button>
+                </div>
+                
+                <!-- Desktop Dark Mode Toggle (lg and up only) -->
+                <button class="dark-mode-toggle ml-2 hidden lg:block" id="darkModeToggle" title="Toggle Dark Mode">
+                    <i class="fas fa-sun sun-icon text-amber-500"></i>
+                    <i class="fas fa-moon moon-icon text-yellow-400"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Navigation Dropdown -->
+        <div class="md:hidden hidden bg-white shadow-lg mobile-menu-bg" id="mobileMenu">
+            <nav class="flex flex-col py-3 px-4 max-w-7xl mx-auto">
+                <a href="index.html" class="py-3 px-3 text-base font-medium text-gray-600 hover:text-[#164487] hover:bg-[#164487]/5 rounded-lg transition-colors">
+                    Home
+                </a>
+                <a href="about.html" class="py-3 px-3 text-base font-medium text-gray-600 hover:text-[#164487] hover:bg-[#164487]/5 rounded-lg transition-colors">
+                    About
+                </a>
+                <a href="partners.html" class="py-3 px-3 text-base font-medium text-gray-600 hover:text-[#164487] hover:bg-[#164487]/5 rounded-lg transition-colors">
+                    Partners
+                </a>
+                <div class="products-dropdown-mobile">
+                    <button type="button" class="w-full text-left py-3 px-3 text-base font-medium text-gray-600 hover:text-[#164487] hover:bg-[#164487]/5 rounded-lg transition-colors flex justify-between items-center" id="mobileProductsTrigger"><span>Products</span> <i class="fas fa-chevron-down text-xs"></i></button>
+                    <div id="mobileMegaMenu" class="hidden py-2 pl-4">
+                        <div class="py-2"><a href="products.html#ophthalmology" class="block py-3 px-3 text-sm font-medium text-gray-600 hover:text-white hover:bg-[#164487] rounded-lg transition-colors">Ophthalmology Equipment</a></div>
+                        <div class="py-2"><a href="products.html#ent" class="block py-3 px-3 text-sm font-medium text-gray-600 hover:text-white hover:bg-[#164487] rounded-lg transition-colors">ENT Instruments</a></div>
+                        <div class="py-2"><a href="products.html#optical" class="block py-3 px-3 text-sm font-medium text-gray-600 hover:text-white hover:bg-[#164487] rounded-lg transition-colors">Optical Instruments</a></div>
+                        <div class="py-2"><a href="products.html#hospital" class="block py-3 px-3 text-sm font-medium text-gray-600 hover:text-white hover:bg-[#164487] rounded-lg transition-colors">Hospital Equipment</a></div>
+                        <div class="py-2"><a href="products.html#eyewear" class="block py-3 px-3 text-sm font-medium text-gray-600 hover:text-white hover:bg-[#164487] rounded-lg transition-colors">Ophthalmic Lenses & Eyewear</a></div>
+                    </div>
+                </div>
+                <a href="location.html" class="py-3 px-3 text-base font-medium text-[#164487] border-l-4 border-[#164487] bg-[#164487]/5 rounded-lg transition-colors">
+                    Branches
+                </a>
+                <a href="contact_us.html" class="py-3 px-3 text-base font-medium text-gray-600 hover:text-[#164487] hover:bg-[#164487]/5 rounded-lg transition-colors">
+                    Contact
+                </a>
+            </nav>
+        </div>
+        
+        <!-- Tablet Navigation Dropdown -->
+        <div class="hidden lg:hidden bg-white shadow-lg" id="tabletMenu">
+            <nav class="flex flex-col py-3 px-4 max-w-7xl mx-auto">
+                <a href="index.html" class="py-3 px-3 text-base font-medium text-gray-600 hover:text-[#164487] hover:bg-[#164487]/5 rounded-lg transition-colors">
+                    Home
+                </a>
+                <a href="about.html" class="py-3 px-3 text-base font-medium text-gray-600 hover:text-[#164487] hover:bg-[#164487]/5 rounded-lg transition-colors">
+                    About
+                </a>
+                <a href="partners.html" class="py-3 px-3 text-base font-medium text-gray-600 hover:text-[#164487] hover:bg-[#164487]/5 rounded-lg transition-colors">
+                    Partners
+                </a>
+                <div class="products-dropdown-mobile">
+                    <button type="button" class="w-full text-left py-3 px-3 text-base font-medium text-gray-600 hover:text-[#164487] hover:bg-[#164487]/5 rounded-lg transition-colors flex justify-between items-center" id="tabletProductsTrigger"><span>Products</span> <i class="fas fa-chevron-down text-xs"></i></button>
+                    <div id="tabletMegaMenu" class="hidden py-2 pl-4">
+                        <div class="py-2"><a href="products.html#ophthalmology" class="block py-3 px-3 text-sm font-medium text-gray-600 hover:text-white hover:bg-[#164487] rounded-lg transition-colors">Ophthalmology Equipment</a></div>
+                        <div class="py-2"><a href="products.html#ent" class="block py-3 px-3 text-sm font-medium text-gray-600 hover:text-white hover:bg-[#164487] rounded-lg transition-colors">ENT Instruments</a></div>
+                        <div class="py-2"><a href="products.html#optical" class="block py-3 px-3 text-sm font-medium text-gray-600 hover:text-white hover:bg-[#164487] rounded-lg transition-colors">Optical Instruments</a></div>
+                        <div class="py-2"><a href="products.html#hospital" class="block py-3 px-3 text-sm font-medium text-gray-600 hover:text-white hover:bg-[#164487] rounded-lg transition-colors">Hospital Equipment</a></div>
+                        <div class="py-2"><a href="products.html#eyewear" class="block py-3 px-3 text-sm font-medium text-gray-600 hover:text-white hover:bg-[#164487] rounded-lg transition-colors">Ophthalmic Lenses & Eyewear</a></div>
+                    </div>
+                </div>
+                <a href="location.html" class="py-3 px-3 text-base font-medium text-[#164487] border-l-4 border-[#164487] bg-[#164487]/5 rounded-lg transition-colors">
+                    Branches
+                </a>
+                <a href="contact_us.html" class="py-3 px-3 text-base font-medium text-gray-600 hover:text-[#164487] hover:bg-[#164487]/5 rounded-lg transition-colors">
+                    Contact
+                </a>
+            </nav>
+        </div>
+    </header>
+    
+    <script>
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const darkModeToggleMobile = document.getElementById('darkModeToggleMobile');
+        const darkModeToggleTablet = document.getElementById('darkModeToggleTablet');
+        const body = document.body;
+        
+        // Check for saved preference for dark mode
+        const savedDarkMode = localStorage.getItem('darkMode');
+        if (savedDarkMode === 'true') {
+            body.classList.add('dark-mode');
+            document.documentElement.classList.add('dark-mode');
+        }
+
+        // Dark mode toggle functionality
+        function toggleDarkMode() {
+            body.classList.toggle('dark-mode');
+            document.documentElement.classList.toggle('dark-mode');
+            const isDark = body.classList.contains('dark-mode');
+            localStorage.setItem('darkMode', isDark ? 'true' : 'false');
+            updateMapPopupStyles();
+        }
+
+        if (darkModeToggle) {
+            darkModeToggle.addEventListener('click', toggleDarkMode);
+        }
+        if (darkModeToggleMobile) {
+            darkModeToggleMobile.addEventListener('click', toggleDarkMode);
+        }
+        if (darkModeToggleTablet) {
+            darkModeToggleTablet.addEventListener('click', toggleDarkMode);
+        }
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileMenuIcon = document.getElementById('mobileMenuIcon');
+
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+                if (mobileMenuIcon) {
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        mobileMenuIcon.classList.remove('fa-bars');
+                        mobileMenuIcon.classList.add('fa-times');
+                    } else {
+                        mobileMenuIcon.classList.remove('fa-times');
+                        mobileMenuIcon.classList.add('fa-bars');
+                    }
+                }
+            });
+
+            mobileMenu.querySelectorAll('a:not(#mobileProductsTrigger), button:not(#mobileProductsTrigger)').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    if (mobileMenuIcon) {
+                        mobileMenuIcon.classList.remove('fa-times');
+                        mobileMenuIcon.classList.add('fa-bars');
+                    }
+                });
+            });
+        }
+
+        // Mobile Products Dropdown Toggle
+        const mobileProductsTrigger = document.getElementById('mobileProductsTrigger');
+        const mobileMegaMenu = document.getElementById('mobileMegaMenu');
+        
+        if (mobileProductsTrigger && mobileMegaMenu) {
+            mobileProductsTrigger.addEventListener('click', () => {
+                mobileMegaMenu.classList.toggle('hidden');
+                const icon = mobileProductsTrigger.querySelector('i');
+                if (mobileMegaMenu.classList.contains('hidden')) {
+                    icon.classList.remove('fa-chevron-up');
+                    icon.classList.add('fa-chevron-down');
+                } else {
+                    icon.classList.remove('fa-chevron-down');
+                    icon.classList.add('fa-chevron-up');
+                }
+            });
+        }
+        
+        // Tablet Products Dropdown Toggle
+        const tabletProductsTrigger = document.getElementById('tabletProductsTrigger');
+        const tabletMegaMenu = document.getElementById('tabletMegaMenu');
+        const tabletMenuBtn = document.getElementById('tabletMenuBtn');
+        const tabletMenu = document.getElementById('tabletMenu');
+        const tabletMenuIcon = document.getElementById('tabletMenuIcon');
+
+        if (tabletProductsTrigger && tabletMegaMenu) {
+            tabletProductsTrigger.addEventListener('click', () => {
+                tabletMegaMenu.classList.toggle('hidden');
+                const icon = tabletProductsTrigger.querySelector('i');
+                if (tabletMegaMenu.classList.contains('hidden')) {
+                    icon.classList.remove('fa-chevron-up');
+                    icon.classList.add('fa-chevron-down');
+                } else {
+                    icon.classList.remove('fa-chevron-down');
+                    icon.classList.add('fa-chevron-up');
+                }
+            });
+        }
+
+        if (tabletMenuBtn && tabletMenu) {
+            tabletMenuBtn.addEventListener('click', () => {
+                tabletMenu.classList.toggle('hidden');
+                if (tabletMenuIcon) {
+                    if (!tabletMenu.classList.contains('hidden')) {
+                        tabletMenuIcon.classList.remove('fa-bars');
+                        tabletMenuIcon.classList.add('fa-times');
+                    } else {
+                        tabletMenuIcon.classList.remove('fa-times');
+                        tabletMenuIcon.classList.add('fa-bars');
+                    }
+                }
+            });
+        }
+        
+        // Hide page loader when everything is loaded
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                var loader = document.getElementById('pageLoader');
+                if (loader) {
+                    loader.classList.add('hidden');
+                    setTimeout(function() {
+                        if (loader) loader.style.display = 'none';
+                    }, 500);
+                }
+            }, 500);
+        });
+
+        // Fallback: Force hide loader after 3 seconds
+        setTimeout(function() {
+            var loader = document.getElementById('pageLoader');
+            if (loader && !loader.classList.contains('hidden')) {
+                loader.classList.add('hidden');
+                setTimeout(function() {
+                    if (loader) loader.style.display = 'none';
+                }, 500);
+            }
+        }, 3000);
+        
+// Send initial dark mode state to AI iframe
+        function sendInitialDarkMode() {
+            const aiFrame = document.getElementById('aiAssistantFrame');
+            if (aiFrame && aiFrame.contentWindow) {
+                const isDark = body.classList.contains('dark-mode');
+                aiFrame.contentWindow.postMessage({ type: 'darkMode', isDark: isDark }, '*');
+            }
+        }
+
+        // Mega menu navigation handlers
+        document.querySelectorAll('.mega-column ul li a[data-category]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                const isProductsPage = window.location.pathname.includes('products.html');
+                if (isProductsPage) {
+                    e.preventDefault();
+                    const category = this.dataset.category;
+                    const targetSection = document.getElementById('ophthalmology');
+                    if (targetSection) {
+                        targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        setTimeout(() => {
+                            const tab = document.querySelector(`#ophthTabs .filter-tab[data-filter="${category}"]`);
+                            if (tab) tab.click();
+                        }, 300);
+                    }
+                }
+            });
+        });
+
+        document.querySelectorAll('.flyout-panel ul li a[data-subcat]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                const isProductsPage = window.location.pathname.includes('products.html');
+                if (isProductsPage) {
+                    e.preventDefault();
+                    const subcat = this.dataset.subcat;
+                    const targetSection = document.getElementById('ophthalmology');
+                    if (targetSection) {
+                        targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        setTimeout(() => {
+                            let parentCategory = 'diagnostics';
+                            if (subcat === 'yag' || subcat === 'retina') parentCategory = 'lasers';
+                            else if (subcat === 'microscopes' || subcat === 'equipment') parentCategory = 'surgery';
+                            else if (['autorefractors', 'slitlamps', 'perimeters', 'tonometers', 'loupes', 'lenses'].includes(subcat)) parentCategory = 'basic';
+                            const tab = document.querySelector(`#ophthTabs .filter-tab[data-filter="${parentCategory}"]`);
+                            if (tab) tab.click();
+                            setTimeout(() => {
+                                const subTab = document.querySelector(`#${parentCategory}SubTabs .sub-filter-tab[data-subfilter="${subcat}"]`);
+                                if (subTab) subTab.click();
+                            }, 150);
+                        }, 300);
+                    }
+                }
+            });
+        });
+
+        document.querySelectorAll('.mega-column ul li a[data-optfilter]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                const isProductsPage = window.location.pathname.includes('products.html');
+                if (isProductsPage) {
+                    e.preventDefault();
+                    const optFilter = this.dataset.optfilter;
+                    const targetSection = document.getElementById('optical');
+                    if (targetSection) {
+                        targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        setTimeout(() => {
+                            const optTab = document.querySelector(`#opticalTabs .filter-tab[data-optfilter="${optFilter}"]`);
+                            if (optTab) optTab.click();
+                        }, 300);
+                    }
+                }
+            });
+        });
+
+        // Mobile/Tablet flyout toggle
+        const flyoutItems = document.querySelectorAll('.has-flyout');
+        flyoutItems.forEach(item => {
+            const link = item.querySelector('a');
+            if (link) {
+                link.addEventListener('click', function(e) {
+                    const isProductsPage = window.location.pathname.includes('products.html');
+                    if (isProductsPage) {
+                        e.preventDefault();
+                        item.classList.toggle('active');
+                    }
+                });
+            }
+        });
+    </script>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-14">
+        <!-- Hero section -->
+        <div class="text-center mb-8 md:mb-10">
+            <h1 class="text-4xl md:text-5xl font-extrabold mt-5 tracking-tight text-[#164487]">Our <span class="bg-[#164487] bg-clip-text text-transparent">Branches</span></h1>
+            <p class="text-[#164487]/70 max-w-2xl mx-auto mt-4 text-lg">Modern optical facilities, showrooms, and administrative hubs across the Philippines. Find the nearest MTC location.</p>
+            
+            <!-- GPS Location Button -->
+            <div class="mt-6 flex flex-wrap justify-center gap-4">
+                <button id="findNearestBtn" class="inline-flex items-center gap-2 bg-gradient-to-r from-[#164487] to-[#87ADD0] hover:from-[#87ADD0] hover:to-[#164487] text-white font-semibold px-6 py-3 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105">
+                    <i class="fas fa-location-crosshairs"></i>
+                    <span>Find Nearest Branch</span>
+                </button>
+                <button id="clearLocationBtn" class="hidden inline-flex items-center gap-2 bg-[#000000] hover:bg-[#164487] text-white font-semibold px-6 py-3 rounded-xl shadow-lg transition-all">
+                    <i class="fas fa-times"></i>
+                    <span>Clear Location</span>
+                </button>
+            </div>
+            <p id="locationStatus" class="mt-3 text-sm text-[#164487]/70"></p>
+        </div>
+
+        <!-- double column: map + branch list (modern card grid) -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-16">
+            <!-- Map column (takes 2/3 on large) -->
+            <div class="lg:col-span-2 bg-white rounded-2xl shadow-xl overflow-hidden border border-[#87ADD0]/30 transition-all">
+                <div class="bg-[#164487]/5 px-5 py-3 border-b border-[#87ADD0]/30 flex items-center gap-2">
+                    <i class="fas fa-location-dot text-[#164487]"></i>
+                    <span class="font-semibold text-[#164487]">MTC Branches</span>
+                 
+                </div>
+                <div id="branchMap" class="w-full h-[480px] md:h-[540px] z-10"></div>
+            </div>
+
+            <!-- Branch list - modern categorized cards -->
+            <div class="bg-white/70 backdrop-blur-sm rounded-2xl shadow-xl border border-[#87ADD0]/30 p-1 overflow-hidden">
+                <div class="bg-gradient-to-r from-[#164487]/5 to-[#87ADD0]/10 px-5 py-3 border-b border-[#87ADD0]/30 flex items-center gap-2">
+                    <i class="fas fa-list-ul text-[#164487]"></i>
+                    <h3 class="font-bold text-[#164487]/100 text-lg ">All Branches</h3>
+                    <span class="ml-auto bg-[#164487] text-white text-xs font-semibold px-2 py-1 rounded-full">17 locations</span>
+                </div>
+                <div class="max-h-[540px] overflow-y-auto custom-scroll px-1 py-2">
+                    <!-- Main Office (Makati) -->
+                    <div class="collapsible-branch" data-lat="14.563224550012086" data-lng="121.01516714829013" data-name="Main Office - Makati" data-addr="OHI Bldg., 179 Yakal St., San Antonio Village, Makati City">
+                        <div class="branch-header">
+                            <div class="flex items-center gap-3">
+                                <div class="bg-gradient-to-br from-[#164487] to-[#87ADD0] w-10 h-10 rounded-xl flex items-center justify-center text-white shadow-md"><i class="fas fa-building"></i></div>
+                                <div class="flex-1">
+                                    <h4 class="font-bold text-[#164487]/100">Main Office - Makati</h4>
+                                    <p class="text-xs text-[#164487]/60">OHI Bldg., 179 Yakal St., San Antonio Village, Makati City</p>
+                                </div>
+                            </div>
+                            <i class="fas fa-chevron-down text-[#164487] transition-transform duration-300"></i>
+                        </div>
+                        <div class="branch-details">
+                            <div class="p-3 bg-[#164487]/5 rounded-lg mt-2">
+                                <div class="mb-2">
+                                    <span class="text-[11px] font-mono bg-[#87ADD0]/20 px-2 py-0.5 rounded-full text-[#164487] inline-block mb-2">NCR - Metro Manila</span>
+                                </div>
+                                <p class="text-sm text-[#164487]/80 mb-2">Optical processing facility, instruments showroom & admin offices.</p>
+                                <div class="flex flex-wrap gap-2 mt-2">
+                                    <a href="tel:+63288131351" class="text-xs bg-white px-2 py-1 rounded border border-[#164487]/20 text-[#164487] hover:bg-[#164487] hover:text-white transition"><i class="fas fa-phone mr-1"></i>+632.8813 1351</a>
+                                    <a href="tel:+63288135353" class="text-xs bg-white px-2 py-1 rounded border border-[#164487]/20 text-[#164487] hover:bg-[#164487] hover:text-white transition"><i class="fas fa-phone mr-1"></i>+632.8813 5353</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Metro Manila -->
+                    <span class="block mt-4 mb-2 px-2 py-0.5 text-xs font-bold uppercase tracking-wider bg-gray-100 text-gray-500 rounded-full w-fit border-0 shadow-none">Metro Manila</span>
+                    
+                    <div class="collapsible-branch" data-lat="14.5995" data-lng="120.9842" data-name="MTC Manila" data-addr="631-635 Ronquillo St., Quiapo, Manila">
+                        <div class="branch-header">
+                            <div class="flex items-center gap-3">
+                                <div class="bg-[#164487]/10 w-8 h-8 rounded-lg flex items-center justify-center"><i class="fas fa-map-marker-alt text-[#164487]"></i></div>
+                                <div class="flex-1">
+                                    <h4 class="font-semibold text-[#164487]/100 text-sm">MTC Manila</h4>
+                                    <p class="text-xs text-[#164487]/60">631-635 Ronquillo St., Quiapo, Manila</p>
+                                </div>
+                            </div>
+                            <i class="fas fa-chevron-down text-[#164487] text-sm transition-transform duration-300"></i>
+                        </div>
+                        <div class="branch-details">
+                            <div class="p-3 bg-[#164487]/5 rounded-lg mt-2">
+                                <div class="flex flex-wrap gap-2">
+                                    <a href="tel:+639189405314" class="text-xs bg-white px-2 py-1 rounded border border-[#164487]/20 text-[#164487] hover:bg-[#164487] hover:text-white transition"><i class="fas fa-phone mr-1"></i>(0918) 940-5314</a>
+                                    <a href="tel:+639178325697" class="text-xs bg-white px-2 py-1 rounded border border-[#164487]/20 text-[#164487] hover:bg-[#164487] hover:text-white transition"><i class="fas fa-phone mr-1"></i>(0917) 832-5697</a>
+                                    <a href="tel:+632824141021" class="text-xs bg-white px-2 py-1 rounded border border-[#164487]/20 text-[#164487] hover:bg-[#164487] hover:text-white transition"><i class="fas fa-phone mr-1"></i>(02) 8241-4021</a>
+                                    <a href="tel:+632825161701" class="text-xs bg-white px-2 py-1 rounded border border-[#164487]/20 text-[#164487] hover:bg-[#164487] hover:text-white transition"><i class="fas fa-phone mr-1"></i>(02) 8251-6170</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="collapsible-branch" data-lat="14.3957" data-lng="121.0447" data-name="MTC Muntinlupa" data-addr="2F #50 National Rd. Brgy. Putatan, Muntinlupa City">
+                        <div class="branch-header">
+                            <div class="flex items-center gap-3">
+                                <div class="bg-[#164487]/10 w-8 h-8 rounded-lg flex items-center justify-center"><i class="fas fa-map-marker-alt text-[#164487]"></i></div>
+                                <div class="flex-1">
+                                    <h4 class="font-semibold text-[#164487]/100 text-sm">MTC Muntinlupa</h4>
+                                    <p class="text-xs text-[#164487]/60">2F #50 National Rd. Brgy. Putatan, Muntinlupa City</p>
+                                </div>
+                            </div>
+                            <i class="fas fa-chevron-down text-[#164487] text-sm transition-transform duration-300"></i>
+                        </div>
+                        <div class="branch-details">
+                            <div class="p-3 bg-[#164487]/5 rounded-lg mt-2">
+                                <div class="flex flex-wrap gap-2">
+                                    <a href="tel:+639228983164" class="text-xs bg-white px-2 py-1 rounded border border-[#164487]/20 text-[#164487] hover:bg-[#164487] hover:text-white transition"><i class="fas fa-phone mr-1"></i>(0922) 898-3164</a>
+                                    <a href="tel:+639273707749" class="text-xs bg-white px-2 py-1 rounded border border-[#164487]/20 text-[#164487] hover:bg-[#164487] hover:text-white transition"><i class="fas fa-phone mr-1"></i>(0927) 370-7749</a>
+                                    <a href="tel:+63288617202" class="text-xs bg-white px-2 py-1 rounded border border-[#164487]/20 text-[#164487] hover:bg-[#164487] hover:text-white transition"><i class="fas fa-phone mr-1"></i>(02) 8861-7202</a>
+                                    <a href="tel:+63288617201" class="text-xs bg-white px-2 py-1 rounded border border-[#164487]/20 text-[#164487] hover:bg-[#164487] hover:text-white transition"><i class="fas fa-phone mr-1"></i>(02) 8861-7201</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CALABARZON -->
+                    <span class="block mt-4 mb-2 px-2 py-0.5 text-xs font-bold uppercase tracking-wider bg-gray-100 text-gray-500 rounded-full w-fit border-0 shadow-none">CALABARZON</span>
+
+                    <div class="collapsible-branch" data-lat="14.2053" data-lng="121.1544" data-name="MTC Calamba" data-addr="2F Tabamo Bldg., Calamba Crossing, Brgy. Real, Calamba City">
+                        <div class="branch-header">
+                            <div class="flex items-center gap-3">
+                                <div class="bg-[#164487]/10 w-8 h-8 rounded-lg flex items-center justify-center"><i class="fas fa-map-marker-alt text-[#164487]"></i></div>
+                                <div class="flex-1">
+                                    <h4 class="font-semibold text-[#164487]/100 text-sm">MTC Calamba</h4>
+                                    <p class="text-xs text-[#164487]/60">2F Tabamo Bldg., Calamba Crossing, Brgy. Real, Calamba City</p>
+                                </div>
+                            </div>
+                            <i class="fas fa-chevron-down text-[#164487] text-sm transition-transform duration-300"></i>
+                        </div>
+                        <div class="branch-details">
+                            <div class="p-3 bg-[#164487]/5 rounded-lg mt-2">
+                                <div class="flex flex-wrap gap-2">
+                                    <a href="tel:+639992262975" class="text-xs bg-white px-2 py-1 rounded border border-[#164487]/20 text-[#164487] hover:bg-[#164487] hover:text-white transition"><i class="fas fa-phone mr-1"></i>(0999) 226-2975</a>
+                                    <a href="tel:+639177039102" class="text-xs bg-white px-2 py-1 rounded border border-[#164487]/20 text-[#164487] hover:bg-[#164487] hover:text-white transition"><i class="fas fa-phone mr-1"></i>(0917) 703-9102</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="collapsible-branch" data-lat="14.4109" data-lng="120.9400" data-name="MTC Cavite" data-addr="2F Lemanz Bldg. Km 21 Aguinaldo Hi-way, Bayan Luma 7, Imus, Cavite">
+                        <div class="branch-header">
+                            <div class="flex items-center gap-3">
+                                <div class="bg-[#164487]/10 w-8 h-8 rounded-lg flex items-center justify-center"><i class="fas fa-map-marker-alt text-[#164487]"></i></div>
+                                <div class="flex-1">
+                                    <h4 class="font-semibold text-[#164487]/100 text-sm">MTC Cavite</h4>
+                                    <p class="text-xs text-[#164487]/60">2F Lemanz Bldg. Km 21 Aguinaldo Hi-way, Bayan Luma 7, Imus, Cavite</p>
+                                </div>
+                            </div>
+                            <i class="fas fa-chevron-down text-[#164487] text-sm transition-transform duration-300"></i>
+                        </div>
+                        <div class="branch-details">
+                            <div class="p-3 bg-[#164487]/5 rounded-lg mt-2">
+                                <div class="flex flex-wrap gap-2">
+                                    <a href="tel:+639177013809" class="text-xs bg-white px-2 py-1 rounded border border-[#164487]/20 text-[#164487] hover:bg-[#164487] hover:text-white transition"><i class="fas fa-phone mr-1"></i>(0917) 701-3809</a>
+                                    <a href="tel:+639985846159" class="text-xs bg-white px-2 py-1 rounded border border-[#164487]/20 text-[#164487] hover:bg-[#164487] hover:text-white transition"><i class="fas fa-phone mr-1"></i>(0998) 584-6159</a>
+                                    <a href="tel:+63469865605" class="text-xs bg-white px-2 py-1 rounded border border-[#164487]/20 text-[#164487] hover:bg-[#164487] hover:text-white transition"><i class="fas fa-phone mr-1"></i>(046) 986-5605</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="collapsible-branch" data-lat="13.9440" data-lng="121.1628" data-name="MTC Lipa" data-addr="3F LMJ Bldg., T.M. Kalaw St., Brgy. 3, Lipa City">
+                        <div class="branch-header">
+                            <div class="flex items-center gap-3">
+                                <div class="bg-[#164487]/10 w-8 h-8 rounded-lg flex items-center justify-center"><i class="fas fa-map-marker-alt text-[#164487]"></i></div>
+                                <div class="flex-1">
+                                    <h4 class="font-semibold text-[#164487]/100 text-sm">MTC Lipa</h4>
+                                    <p class="text-xs text-[#164487]/60">3F LMJ Bldg., T.M. Kalaw St., Brgy. 3, Lipa City</p>
+                                </div>
+                            </div>
+                            <i class="fas fa-chevron-down text-[#164487] text-sm transition-transform duration-300"></i>
+                        </div>
+                        <div class="branch-details">
+                            <div class="p-3 bg-[#164487]/5 rounded-lg mt-2">
+                                <div class="flex flex-wrap gap-2">
+                                    <a href="tel:+639228983161" class="text-xs bg-white px-2 py-1 rounded border border-[#164487]/20 text-[#164487] hover:bg-[#164487] hover:text-white transition"><i class="fas fa-phone mr-1"></i>(0922) 898-3161</a>
+                                    <a href="tel:+639055815034" class="text-xs bg-white px-2 py-1 rounded border border-[#164487]/20 text-[#164487] hover:bg-[#164487] hover:text-white transition"><i class="fas fa-phone mr-1"></i>(0905) 581-5034</a>
+                                    <a href="tel:+63437576248" class="text-xs bg-white px-2 py-1 rounded border border-[#164487]/20 text-[#164487] hover:bg-[#164487] hover:text-white transition"><i class="fas fa-phone mr-1"></i>(043) 757-6248</a>
+                                    <a href="tel:+63437841303" class="text-xs bg-white px-2 py-1 rounded border border-[#164487]/20 text-[#164487] hover:bg-[#164487] hover:text-white transition"><i class="fas fa-phone mr-1"></i>(043) 784-1303</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- LUZON -->
+                    <span class="block mt-4 mb-2 px-2 py-0.5 text-xs font-bold uppercase tracking-wider bg-gray-100 text-gray-500 rounded-full w-fit border-0 shadow-none">LUZON</span>
+
+                    <div class="collapsible-branch" data-lat="15.1402" data-lng="120.5877" data-name="MTC Angeles" data-addr="3F B10 L9 (PB1) Henson St. Brgy. Lourdes, Angeles City">
+                        <div class="branch-header">
+                            <div class="flex items-center gap-3">
+                                <div class="bg-[#164487]/10 w-8 h-8 rounded-lg flex items-center justify-center"><i class="fas fa-map-marker-alt text-[#164487]"></i></div>
+                                <div class="flex-1">
+                                    <h4 class="font-semibold text-[#164487]/100 text-sm">MTC Angeles</h4>
+                                    <p class="text-xs text-[#164487]/60">3F B10 L9 (PB1) Henson St. Brgy. Lourdes, Angeles City</p>
+                                </div>
+                            </div>
+                            <i class="fas fa-chevron-down text-[#164487] text-sm transition-transform duration-300"></i>
+                        </div>
+                        <div class="branch-details">
+                            <div class="p-3 bg-[#164487]/5 rounded-lg mt-2">
+                                <div class="flex flex-wrap gap-2">
+                                    <a href="tel:+639177014969" class="text-xs bg-white px-2 py-1 rounded border border-[#164487]/20 text-[#164487] hover:bg-[#164487] hover:text-white transition"><i class="fas fa-phone mr-1"></i>(0917) 701-4969</a>
+                                    <a href="tel:+639992295012" class="text-xs bg-white px-2 py-1 rounded border border-[#164487]/20 text-[#164487] hover:bg-[#164487] hover:text-white transition"><i class="fas fa-phone mr-1"></i>(0999) 229-5012</a>
+                                    <a href="tel:+63454075247" class="text-xs bg-white px-2 py-1 rounded border border-[#164487]/20 text-[#164487] hover:bg-[#164487] hover:text-white transition"><i class="fas fa-phone mr-1"></i>(045) 407-5247</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="collapsible-branch" data-lat="14.7980" data-lng="120.9297" data-name="MTC Bocaue" data-addr="329 Gov. Halili Ave., Binang 2nd, Bocaue">
+                        <div class="branch-header">
+                            <div class="flex items-center gap-3">
+                                <div class="bg-[#164487]/10 w-8 h-8 rounded-lg flex items-center justify-center"><i class="fas fa-map-marker-alt text-[#164487]"></i></div>
+                                <div class="flex-1">
+                                    <h4 class="font-semibold text-[#164487]/100 text-sm">MTC Bocaue</h4>
+                                    <p class="text-xs text-[#164487]/60">329 Gov. Halili Ave., Binang 2nd, Bocaue</p>
+                                </div>
+                            </div>
+                            <i class="fas fa-chevron-down text-[#164487] text-sm transition-transform duration-300"></i>
+                        </div>
+                        <div class="branch-details">
+                            <div class="p-3 bg-[#164487]/5 rounded-lg mt-2">
+                                <div class="flex flex-wrap gap-2">
+                                    <a href="tel:+639178325679" class="text-xs bg-white px-2 py-1 rounded border border-[#164487]/20 text-[#164487] hover:bg-[#164487] hover:text-white transition"><i class="fas fa-phone mr-1"></i>(0917) 832-5679</a>
+                                    <a href="tel:+639189859655" class="text-xs bg-white px-2 py-1 rounded border border-[#164487]/20 text-[#164487] hover:bg-[#164487] hover:text-white transition"><i class="fas fa-phone mr-1"></i>(0918) 985-9655</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="collapsible-branch" data-lat="13.1456" data-lng="123.7525" data-name="MTC Legazpi" data-addr="2F Tyler Bldg., J.P. Rizal St., Legazpi City">
+                        <div class="branch-header">
+                            <div class="flex items-center gap-3">
+                                <div class="bg-[#164487]/10 w-8 h-8 rounded-lg flex items-center justify-center"><i class="fas fa-map-marker-alt text-[#164487]"></i></div>
+                                <div class="flex-1">
+                                    <h4 class="font-semibold text-[#164487]/100 text-sm">MTC Legazpi</h4>
+                                    <p class="text-xs text-[#164487]/60">2F Tyler Bldg., J.P. Rizal St., Legazpi City</p>
+                                </div>
+                            </div>
+                            <i class="fas fa-chevron-down text-[#164487] text-sm transition-transform duration-300"></i>
+                        </div>
+                        <div class="branch-details">
+                            <div class="p-3 bg-[#164487]/5 rounded-lg mt-2">
+                                <div class="flex flex-wrap gap-2">
+                                    <a href="tel:+639176388997" class="text-xs bg-white px-2 py-1 rounded border border-[#164487]/20 text-[#164487] hover:bg-[#164487] hover:text-white transition"><i class="fas fa-phone mr-1"></i>(0917) 638-8997</a>
+                                    <a href="tel:+639230816649" class="text-xs bg-white px-2 py-1 rounded border border-[#164487]/20 text-[#164487] hover:bg-[#164487] hover:text-white transition"><i class="fas fa-phone mr-1"></i>(0923) 081-6649</a>
+                                    <a href="tel:+63527421521" class="text-xs bg-white px-2 py-1 rounded border border-[#164487]/20 text-[#164487] hover:bg-[#164487] hover:text-white transition"><i class="fas fa-phone mr-1"></i>(052) 742-1521</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="collapsible-branch" data-lat="14.8843" data-lng="120.8672" data-name="MTC Plaridel" data-addr="3F BN Bldg., Cagayan Valley Rd. Banga 1st, Plaridel">
+                        <div class="branch-header">
+                            <div class="flex items-center gap-3">
+                                <div class="bg-[#164487]/10 w-8 h-8 rounded-lg flex items-center justify-center"><i class="fas fa-map-marker-alt text-[#164487]"></i></div>
+                                <div class="flex-1">
+                                    <h4 class="font-semibold text-[#164487]/100 text-sm">MTC Plaridel</h4>
+                                    <p class="text-xs text-[#164487]/60">3F BN Bldg., Cagayan Valley Rd. Banga 1st, Plaridel</p>
+                                </div>
+                            </div>
+                            <i class="fas fa-chevron-down text-[#164487] text-sm transition-transform duration-300"></i>
+                        </div>
+                        <div class="branch-details">
+                            <div class="p-3 bg-[#164487]/5 rounded-lg mt-2">
+                                <div class="flex flex-wrap gap-2">
+                                    <a href="tel:+639230816650" class="text-xs bg-white px-2 py-1 rounded border border-[#164487]/20 text-[#164487] hover:bg-[#164487] hover:text-white transition"><i class="fas fa-phone mr-1"></i>(0923) 081-6650</a>
+                                    <a href="tel:+639176506298" class="text-xs bg-white px-2 py-1 rounded border border-[#164487]/20 text-[#164487] hover:bg-[#164487] hover:text-white transition"><i class="fas fa-phone mr-1"></i>(0917) 650-6298</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="collapsible-branch" data-lat="15.4947" data-lng="120.5972" data-name="MTC Tarlac" data-addr="3F Fire Brigade Volunteers Bldg., cor. Del Pilar St. Mc Arthur Hi-way, Tarlac City">
+                        <div class="branch-header">
+                            <div class="flex items-center gap-3">
+                                <div class="bg-[#164487]/10 w-8 h-8 rounded-lg flex items-center justify-center"><i class="fas fa-map-marker-alt text-[#164487]"></i></div>
+                                <div class="flex-1">
+                                    <h4 class="font-semibold text-[#164487]/100 text-sm">MTC Tarlac</h4>
+                                    <p class="text-xs text-[#164487]/60">3F Fire Brigade Volunteers Bldg., cor. Del Pilar St. Mc Arthur Hi-way, Tarlac City</p>
+                                </div>
+                            </div>
+                            <i class="fas fa-chevron-down text-[#164487] text-sm transition-transform duration-300"></i>
+                        </div>
+                        <div class="branch-details">
+                            <div class="p-3 bg-[#164487]/5 rounded-lg mt-2">
+                                <div class="flex flex-wrap gap-2">
+                                    <a href="tel:+639992295011" class="text-xs bg-white px-2 py-1 rounded border border-[#164487]/20 text-[#164487] hover:bg-[#164487] hover:text-white transition"><i class="fas fa-phone mr-1"></i>(0999) 229-5011</a>
+                                    <a href="tel:+639177025107" class="text-xs bg-white px-2 py-1 rounded border border-[#164487]/20 text-[#164487] hover:bg-[#164487] hover:text-white transition"><i class="fas fa-phone mr-1"></i>(0917) 702-5107</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- VISAYAS -->
+                    <span class="block mt-4 mb-2 px-2 py-0.5 text-xs font-bold uppercase tracking-wider bg-gray-100 text-gray-500 rounded-full w-fit border-0 shadow-none">VISAYAS</span>
+
+                    <div class="collapsible-branch" data-lat="10.3127" data-lng="123.8917" data-name="MTC Cebu" data-addr="Unit 307 Long Se Temple Bldg. Osmena Blvd., Cebu City">
+                        <div class="branch-header">
+                            <div class="flex items-center gap-3">
+                                <div class="bg-[#164487]/10 w-8 h-8 rounded-lg flex items-center justify-center"><i class="fas fa-map-marker-alt text-[#164487]"></i></div>
+                                <div class="flex-1">
+                                    <h4 class="font-semibold text-[#164487]/100 text-sm">MTC Cebu</h4>
+                                    <p class="text-xs text-[#164487]/60">Unit 307 Long Se Temple Bldg. Osmena Blvd., Cebu City</p>
+                                </div>
+                            </div>
+                            <i class="fas fa-chevron-down text-[#164487] text-sm transition-transform duration-300"></i>
+                        </div>
+                        <div class="branch-details">
+                            <div class="p-3 bg-[#164487]/5 rounded-lg mt-2">
+                                <div class="flex flex-wrap gap-2">
+                                    <a href="tel:+639228983165" class="text-xs bg-white px-2 py-1 rounded border border-[#164487]/20 text-[#164487] hover:bg-[#164487] hover:text-white transition"><i class="fas fa-phone mr-1"></i>(0922) 898-3165</a>
+                                    <a href="tel:+639075709598" class="text-xs bg-white px-2 py-1 rounded border border-[#164487]/20 text-[#164487] hover:bg-[#164487] hover:text-white transition"><i class="fas fa-phone mr-1"></i>(0907) 570-9598</a>
+                                    <a href="tel:+63322544272" class="text-xs bg-white px-2 py-1 rounded border border-[#164487]/20 text-[#164487] hover:bg-[#164487] hover:text-white transition"><i class="fas fa-phone mr-1"></i>(032) 254-4272</a>
+                                    <a href="tel:+63322544275" class="text-xs bg-white px-2 py-1 rounded border border-[#164487]/20 text-[#164487] hover:bg-[#164487] hover:text-white transition"><i class="fas fa-phone mr-1"></i>(032) 254-4275</a>
+                                    <a href="tel:+63322563045" class="text-xs bg-white px-2 py-1 rounded border border-[#164487]/20 text-[#164487] hover:bg-[#164487] hover:text-white transition"><i class="fas fa-phone mr-1"></i>(032) 256-3045</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="collapsible-branch" data-lat="10.6848" data-lng="122.9544" data-name="MTC Bacolod" data-addr="B.S. Aquino Dr., Ramos Lacson St., Bacolod City">
+                        <div class="branch-header">
+                            <div class="flex items-center gap-3">
+                                <div class="bg-[#164487]/10 w-8 h-8 rounded-lg flex items-center justify-center"><i class="fas fa-map-marker-alt text-[#164487]"></i></div>
+                                <div class="flex-1">
+                                    <h4 class="font-semibold text-[#164487]/100 text-sm">MTC Bacolod</h4>
+                                    <p class="text-xs text-[#164487]/60">B.S. Aquino Dr., Ramos Lacson St., Bacolod City</p>
+                                </div>
+                            </div>
+                            <i class="fas fa-chevron-down text-[#164487] text-sm transition-transform duration-300"></i>
+                        </div>
+                        <div class="branch-details">
+                            <div class="p-3 bg-[#164487]/5 rounded-lg mt-2">
+                                <div class="flex flex-wrap gap-2">
+                                    <a href="tel:+639177034438" class="text-xs bg-white px-2 py-1 rounded border border-[#164487]/20 text-[#164487] hover:bg-[#164487] hover:text-white transition"><i class="fas fa-phone mr-1"></i>(0917) 703-4438</a>
+                                    <a href="tel:+639992262974" class="text-xs bg-white px-2 py-1 rounded border border-[#164487]/20 text-[#164487] hover:bg-[#164487] hover:text-white transition"><i class="fas fa-phone mr-1"></i>(0999) 226-2974</a>
+                                    <a href="tel:+63347074467" class="text-xs bg-white px-2 py-1 rounded border border-[#164487]/20 text-[#164487] hover:bg-[#164487] hover:text-white transition"><i class="fas fa-phone mr-1"></i>(034) 707-4467</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="collapsible-branch" data-lat="10.6948" data-lng="122.5708" data-name="MTC Iloilo" data-addr="Unit 3A, E. Villanueva Intl. Bldg. Aldeguer cor. J.M. Basa St., Iloilo City">
+                        <div class="branch-header">
+                            <div class="flex items-center gap-3">
+                                <div class="bg-[#164487]/10 w-8 h-8 rounded-lg flex items-center justify-center"><i class="fas fa-map-marker-alt text-[#164487]"></i></div>
+                                <div class="flex-1">
+                                    <h4 class="font-semibold text-[#164487]/100 text-sm">MTC Iloilo</h4>
+                                    <p class="text-xs text-[#164487]/60">Unit 3A, E. Villanueva Intl. Bldg. Aldeguer cor. J.M. Basa St., Iloilo City</p>
+                                </div>
+                            </div>
+                            <i class="fas fa-chevron-down text-[#164487] text-sm transition-transform duration-300"></i>
+                        </div>
+                        <div class="branch-details">
+                            <div class="p-3 bg-[#164487]/5 rounded-lg mt-2">
+                                <div class="flex flex-wrap gap-2">
+                                    <a href="tel:+639177011623" class="text-xs bg-white px-2 py-1 rounded border border-[#164487]/20 text-[#164487] hover:bg-[#164487] hover:text-white transition"><i class="fas fa-phone mr-1"></i>(0917) 701-1623</a>
+                                    <a href="tel:+639338740029" class="text-xs bg-white px-2 py-1 rounded border border-[#164487]/20 text-[#164487] hover:bg-[#164487] hover:text-white transition"><i class="fas fa-phone mr-1"></i>(0933) 874-0029</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- MINDANAO -->
+                    <span class="block mt-4 mb-2 px-2 py-0.5 text-xs font-bold uppercase tracking-wider bg-gray-100 text-gray-500 rounded-full w-fit border-0 shadow-none">MINDANAO</span>
+
+                    <div class="collapsible-branch" data-lat="8.4776" data-lng="124.6452" data-name="MTC Cagayan de Oro" data-addr="3F Hallasgo Bldg., Pabayo Tirso Neri St. Cagayan de Oro City">
+                        <div class="branch-header">
+                            <div class="flex items-center gap-3">
+                                <div class="bg-[#164487]/10 w-8 h-8 rounded-lg flex items-center justify-center"><i class="fas fa-map-marker-alt text-[#164487]"></i></div>
+                                <div class="flex-1">
+                                    <h4 class="font-semibold text-[#164487]/100 text-sm">MTC Cagayan de Oro</h4>
+                                    <p class="text-xs text-[#164487]/60">3F Hallasgo Bldg., Pabayo Tirso Neri St. Cagayan de Oro City</p>
+                                </div>
+                            </div>
+                            <i class="fas fa-chevron-down text-[#164487] text-sm transition-transform duration-300"></i>
+                        </div>
+                        <div class="branch-details">
+                            <div class="p-3 bg-[#164487]/5 rounded-lg mt-2">
+                                <div class="flex flex-wrap gap-2">
+                                    <a href="tel:+639228983166" class="text-xs bg-white px-2 py-1 rounded border border-[#164487]/20 text-[#164487] hover:bg-[#164487] hover:text-white transition"><i class="fas fa-phone mr-1"></i>(0922) 898-3166</a>
+                                    <a href="tel:+639063500173" class="text-xs bg-white px-2 py-1 rounded border border-[#164487]/20 text-[#164487] hover:bg-[#164487] hover:text-white transition"><i class="fas fa-phone mr-1"></i>(0906) 350-0173</a>
+                                    <a href="tel:+63888819954" class="text-xs bg-white px-2 py-1 rounded border border-[#164487]/20 text-[#164487] hover:bg-[#164487] hover:text-white transition"><i class="fas fa-phone mr-1"></i>(088) 881-9954</a>
+                                    <a href="tel:+63888000669" class="text-xs bg-white px-2 py-1 rounded border border-[#164487]/20 text-[#164487] hover:bg-[#164487] hover:text-white transition"><i class="fas fa-phone mr-1"></i>(088) 880-0669</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="collapsible-branch" data-lat="7.0671" data-lng="125.6078" data-name="MTC Davao" data-addr="3F Piatos Bldg., cor. Anda and Rizal St. Davao City">
+                        <div class="branch-header">
+                            <div class="flex items-center gap-3">
+                                <div class="bg-[#164487]/10 w-8 h-8 rounded-lg flex items-center justify-center"><i class="fas fa-map-marker-alt text-[#164487]"></i></div>
+                                <div class="flex-1">
+                                    <h4 class="font-semibold text-[#164487]/100 text-sm">MTC Davao</h4>
+                                    <p class="text-xs text-[#164487]/60">3F Piatos Bldg., cor. Anda and Rizal St. Davao City</p>
+                                </div>
+                            </div>
+                            <i class="fas fa-chevron-down text-[#164487] text-sm transition-transform duration-300"></i>
+                        </div>
+                        <div class="branch-details">
+                            <div class="p-3 bg-[#164487]/5 rounded-lg mt-2">
+                                <div class="flex flex-wrap gap-2">
+                                    <a href="tel:+639228983167" class="text-xs bg-white px-2 py-1 rounded border border-[#164487]/20 text-[#164487] hover:bg-[#164487] hover:text-white transition"><i class="fas fa-phone mr-1"></i>(0922) 898-3167</a>
+                                    <a href="tel:+639176506289" class="text-xs bg-white px-2 py-1 rounded border border-[#164487]/20 text-[#164487] hover:bg-[#164487] hover:text-white transition"><i class="fas fa-phone mr-1"></i>(0917) 650-6289</a>
+                                    <a href="tel:+63823263492" class="text-xs bg-white px-2 py-1 rounded border border-[#164487]/20 text-[#164487] hover:bg-[#164487] hover:text-white transition"><i class="fas fa-phone mr-1"></i>(082) 326-3492</a>
+                                    <a href="tel:+63823335120" class="text-xs bg-white px-2 py-1 rounded border border-[#164487]/20 text-[#164487] hover:bg-[#164487] hover:text-white transition"><i class="fas fa-phone mr-1"></i>(082) 333-5120</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="collapsible-branch" data-lat="6.1160" data-lng="125.1791" data-name="MTC General Santos" data-addr="2F Santiago Blvd. cor. Laurel Ave. Brgy. Dadiangas East, South Cotabato City">
+                        <div class="branch-header">
+                            <div class="flex items-center gap-3">
+                                <div class="bg-[#164487]/10 w-8 h-8 rounded-lg flex items-center justify-center"><i class="fas fa-map-marker-alt text-[#164487]"></i></div>
+                                <div class="flex-1">
+                                    <h4 class="font-semibold text-[#164487]/100 text-sm">MTC General Santos</h4>
+                                    <p class="text-xs text-[#164487]/60">2F Santiago Blvd. cor. Laurel Ave. Brgy. Dadiangas East, South Cotabato City</p>
+                                </div>
+                            </div>
+                            <i class="fas fa-chevron-down text-[#164487] text-sm transition-transform duration-300"></i>
+                        </div>
+                        <div class="branch-details">
+                            <div class="p-3 bg-[#164487]/5 rounded-lg mt-2">
+                                <div class="flex flex-wrap gap-2">
+                                    <a href="tel:+639177030003" class="text-xs bg-white px-2 py-1 rounded border border-[#164487]/20 text-[#164487] hover:bg-[#164487] hover:text-white transition"><i class="fas fa-phone mr-1"></i>(0917) 703-0003</a>
+                                    <a href="tel:+639992262976" class="text-xs bg-white px-2 py-1 rounded border border-[#164487]/20 text-[#164487] hover:bg-[#164487] hover:text-white transition"><i class="fas fa-phone mr-1"></i>(0999) 226-2976</a>
+                                    <a href="tel:+63838780601" class="text-xs bg-white px-2 py-1 rounded border border-[#164487]/20 text-[#164487] hover:bg-[#164487] hover:text-white transition"><i class="fas fa-phone mr-1"></i>(083) 878-0601</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <a href="index.html" class="flex items-center gap-2 mb-4">
+                        <img src="Assets/MTC%20LOGO.webp" alt="MTC Logo" class="h-10 w-auto object-contain">
+                        <span class="font-bold text-lg text-white">Maria Theresa Commercial Inc.</span>
+                    </a>
+                    <p class="text-sm text-white/80 leading-relaxed">
+                        Your Partner for Better Vision. Serving healthcare providers since 1969 with quality optical and medical equipment.
+                    </p>
+                    <div class="flex gap-4 mt-4">
+                        <a href="https://www.facebook.com/mtcoptomedicinc" target="_blank" rel="noopener noreferrer" class="text-[#87ADD0] hover:text-white transition"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-[#87ADD0] hover:text-white transition"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="text-[#87ADD0] hover:text-white transition"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h6 class="text-white font-semibold mb-4">Quick Links</h6>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="index.html" class="text-white/70 hover:text-white transition">Home</a></li>
+                        <li><a href="about.html" class="text-white/70 hover:text-white transition">About Us</a></li>
+                        <li><a href="partners.html" class="text-white/70 hover:text-white transition">Partners</a></li>
+                        <li><a href="products.html" class="text-white/70 hover:text-white transition">Products</a></li>
+                        <li><a href="location.html" class="text-white hover:text-rose-400 transition font-medium">Branches</a></li>
+                        <li><a href="contact_us.html" class="text-white/70 hover:text-white transition">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h6 class="text-white font-semibold mb-4">Products</h6>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="products.html#ophthalmology" class="text-white/70 hover:text-white transition">Ophthalmology Equipments</a></li>
+                        <li><a href="products.html#ent" class="text-white/70 hover:text-white transition">ENT Instruments</a></li>
+                        <li><a href="products.html#optical" class="text-white/70 hover:text-white transition">Optical Instruments</a></li>
+                        <li><a href="products.html#hospital" class="text-white/70 hover:text-white transition">Hospital Equipments</a></li>
+                        <li><a href="products.html#eyewear" class="text-white/70 hover:text-white transition">Lenses & Eyewear</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h6 class="text-white font-semibold mb-4">Contact Us</h6>
+                    <ul class="space-y-2 text-sm text-white/70">
+                        <li class="flex items-center gap-2"><i class="fas fa-phone text-[#87ADD0]"></i> +632 8 813 1351</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-envelope text-[#87ADD0]"></i> sales@mtcph.com</li>
+                        <li class="flex items-start gap-2"><i class="fas fa-map-marker-alt text-[#87ADD0] mt-1"></i> <span>OHI Bldg., 179 Yakal St., Makati City</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-white/10 mt-8 pt-6 text-center">
+                <p class="text-xs text-white/50">© 2026 MTC Opto-Medic Inc., All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    
+
+    <!-- AI ASSISTANT INTEGRATION -->
+    <script src="AI/ai-assistant-loader.js"></script>
+
+    <script>
+        // ---------- Leaflet Map with all branches from the official list + coordinates (accurately mapped to PH cities)
+        const branchesData = [
+            { name: "Main Office - Makati", lat: 14.5632, lng: 121.0151, address: "Makati CBD, Optical processing facility & showroom", type: "Main" },
+            { name: "Manila, Metro Manila", lat: 14.6005, lng: 120.9822, address: "Manila, Metro Manila", type: "Branch" },
+            { name: "Muntinlupa, Metro Manila", lat: 14.3957, lng: 121.0447, address: "Muntinlupa City, Metro Manila", type: "Branch" },
+            { name: "Imus, Cavite", lat: 14.4109, lng: 120.9400, address: "Imus, Cavite", type: "Branch" },
+            { name: "Bocaue, Bulacan", lat: 14.7980, lng: 120.9297, address: "Bocaue, Bulacan", type: "Branch" },
+            { name: "Plaridel, Bulacan", lat: 14.8843, lng: 120.8672, address: "Plaridel, Bulacan", type: "Branch" },
+            { name: "Calamba, Laguna", lat: 14.2053, lng: 121.1544, address: "Calamba, Laguna", type: "Branch" },
+            { name: "Tarlac City, Tarlac", lat: 15.4947, lng: 120.5972, address: "Tarlac City", type: "Branch" },
+            { name: "Angeles, Pampanga", lat: 15.1402, lng: 120.5877, address: "Angeles City, Pampanga", type: "Branch" },
+            { name: "Lipa, Batangas", lat: 13.9440, lng: 121.1628, address: "Lipa City, Batangas", type: "Branch" },
+            { name: "Legazpi, Albay", lat: 13.1456, lng: 123.7525, address: "Legazpi City, Albay", type: "Branch" },
+            { name: "Cebu City, Cebu", lat: 10.3127, lng: 123.8917, address: "Cebu City", type: "Branch" },
+            { name: "Iloilo City, Iloilo", lat: 10.6948, lng: 122.5708, address: "Iloilo City", type: "Branch" },
+            { name: "Bacolod City, Negros Occidental", lat: 10.6848, lng: 122.9544, address: "Bacolod City", type: "Branch" },
+            { name: "Davao City, Davao del Sur", lat: 7.0671, lng: 125.6078, address: "Davao City", type: "Branch" },
+            { name: "Cagayan de Oro, Misamis Oriental", lat: 8.4776, lng: 124.6452, address: "Cagayan de Oro", type: "Branch" },
+            { name: "General Santos, South Cotabato", lat: 6.1160, lng: 125.1791, address: "General Santos City", type: "Branch" }
+        ];
+
+        // Initialize map centered on Philippines
+        const map = L.map('branchMap').setView([12.8797, 121.7740], 6.2);
+
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> &copy; CartoDB',
+            subdomains: 'abcd',
+            maxZoom: 19,
+            minZoom: 5
+        }).addTo(map);
+
+        // ========== GPS LOCATION FEATURE ==========
+        let userMarker = null;
+        let userCircle = null;
+        let routeLine = null;
+        let nearestBranchMarker = null;
+        
+        const findNearestBtn = document.getElementById('findNearestBtn');
+        const clearLocationBtn = document.getElementById('clearLocationBtn');
+        const locationStatus = document.getElementById('locationStatus');
+        
+        // User location icon
+        const userIcon = L.divIcon({
+            className: 'user-marker',
+            html: `<div class="flex items-center justify-center w-6 h-6 bg-blue-500 text-white rounded-full shadow-lg border-2 border-white animate-pulse">
+                <i class="fas fa-user text-[10px]"></i>
+            </div>`,
+            iconSize: [24, 24],
+            iconAnchor: [12, 12]
+        });
+        
+        // Nearest branch highlight icon 
+        const nearestIcon = L.divIcon({
+            className: 'nearest-marker',
+            html: `<div class="flex items-center justify-center w-10 h-10 bg-blue-500 text-white rounded-full shadow-lg border-2 border-white animate-bounce">
+                <i class="fas fa-star text-sm"></i> 
+            </div>`,
+            iconSize: [40, 40],
+            iconAnchor: [20, 20]
+        });
+
+        // Calculate distance between two points (Haversine formula)
+        function calculateDistance(lat1, lng1, lat2, lng2) {
+            const R = 6371; // Earth's radius in km
+            const dLat = (lat2 - lat1) * Math.PI / 180;
+            const dLng = (lng2 - lng1) * Math.PI / 180;
+            const a = Math.sin(dLat/2) * Math.sin(dLat/2) +
+                      Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+                      Math.sin(dLng/2) * Math.sin(dLng/2);
+            const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+            return R * c;
+        }
+
+        // Find nearest branch
+        function findNearestBranch(userLat, userLng) {
+            let nearest = null;
+            let minDistance = Infinity;
+            
+            branchesData.forEach(branch => {
+                const distance = calculateDistance(userLat, userLng, branch.lat, branch.lng);
+                if (distance < minDistance) {
+                    minDistance = distance;
+                    nearest = branch;
+                }
+            });
+            
+            return { branch: nearest, distance: minDistance };
+        }
+
+        // Draw route from user location to branch (using OSRM for real routing)
+        async function drawRoute(userLat, userLng, branchLat, branchLng, map) {
+            try {
+                // Use OSRM public demo server for free routing
+                const url = `https://router.project-osrm.org/route/v1/driving/${userLng},${userLat};${branchLng},${branchLat}?overview=full&geometries=geojson`;
+                const response = await fetch(url);
+                const data = await response.json();
+                
+                if (data.routes && data.routes.length > 0) {
+                    const route = data.routes[0].geometry;
+                    
+                    // Remove existing route
+                    if (routeLine) {
+                        map.removeLayer(routeLine);
+                    }
+                    
+                    // Draw new route
+                    routeLine = L.geoJSON(route, {
+                        style: {
+                            color: '#87ADD0', //Path location Color
+                            weight: 5,
+                            opacity: 0.8,
+                            dashArray: '10, 10'
+                        }
+                    }).addTo(map);
+                    
+                    return data.routes[0].distance / 1000; // Return distance in km
+                }
+            } catch (error) {
+                console.warn('OSRM routing failed, using straight line:', error);
+            }
+            
+            // Fallback: Draw straight line
+            if (routeLine) {
+                map.removeLayer(routeLine);
+            }
+            routeLine = L.polyline([[userLat, userLng], [branchLat, branchLng]], {
+                color: '#87ADD0',
+                weight: 4,
+                opacity: 0.7,
+                dashArray: '10, 10'
+            }).addTo(map);
+            
+            return calculateDistance(userLat, userLng, branchLat, branchLng);
+        }
+
+        // Find nearest branch button click handler
+        findNearestBtn.addEventListener('click', () => {
+            if (!navigator.geolocation) {
+                locationStatus.innerHTML = '<span class="text-red-500">Geolocation is not supported by your browser</span>';
+                return;
+            }
+            
+            locationStatus.innerHTML = '<span class="text-blue-500"><i class="fas fa-spinner fa-spin mr-1"></i> Getting your location...</span>';
+            
+            navigator.geolocation.getCurrentPosition(
+                async (position) => {
+                    const userLat = position.coords.latitude;
+                    const userLng = position.coords.longitude;
+                    
+                    // Add user marker
+                    if (userMarker) map.removeLayer(userMarker);
+                    if (userCircle) map.removeLayer(userCircle);
+                    
+                    userMarker = L.marker([userLat, userLng], { icon: userIcon }).addTo(map);
+                    userLocation = { lat: userLat, lng: userLng }; // Store user location for branch card calculations
+                    userCircle = L.circle([userLat, userLng], {
+                        radius: position.coords.accuracy,
+                        color: '#3b82f6',
+                        fillColor: '#3b82f6',
+                        fillOpacity: 0.1,
+                        weight: 2
+                    }).addTo(map);
+                    
+                    // Find nearest branch
+                    const { branch, distance } = findNearestBranch(userLat, userLng);
+                    
+                    // Highlight nearest branch
+                    if (nearestBranchMarker) map.removeLayer(nearestBranchMarker);
+                    
+                    // Find the existing marker and highlight it
+                    markersLayer.forEach(item => {
+                        if (item.name === branch.name) {
+                            // Add highlight effect
+                            nearestBranchMarker = L.marker([branch.lat, branch.lng], { 
+                                icon: nearestIcon 
+                            }).addTo(map);
+                            
+                            // Update popup with distance info
+                            const distanceText = distance < 1 
+                                ? `${Math.round(distance * 1000)} meters away` 
+                                : `${distance.toFixed(1)} km away`;
+                            
+                            item.marker.bindPopup(`
+                                <div style="font-family:Inter">
+                                    <strong style="font-size:1rem">${branch.name}</strong><br/>
+                                    <span class="text-gray-600 text-sm">${branch.address}</span><br/>
+                                    <span class="text-blue-600 text-sm font-semibold mt-2 block">
+                                        <i class="fas fa-route mr-1"></i> ${distanceText} from your location
+                                    </span>
+                                    <a href="https://www.google.com/maps/dir/?api=1&origin=${userLat},${userLng}&destination=${branch.lat},${branch.lng}"
+                                       target="_blank"
+                                       class="inline-block mt-2 bg-[#164487] text-white px-3 py-1 rounded-lg text-xs hover:bg-[#1a5f8a]">
+                                        <i class="fas fa-directions mr-1"></i> Get Directions
+                                    </a>
+                                </div>
+                            `).openPopup();
+                        }
+                    });
+                    
+                    // Draw route
+                    const routeDistance = await drawRoute(userLat, userLng, branch.lat, branch.lng, map);
+                    
+                    // Fit map to show both user and branch
+                    const bounds = L.latLngBounds([
+                        [userLat, userLng],
+                        [branch.lat, branch.lng]
+                    ]);
+                    map.fitBounds(bounds, { padding: [50, 50] });
+                    
+                    // Update status
+                    const distanceText = distance < 1 
+                        ? `${Math.round(distance * 1000)} meters` 
+                        : `${distance.toFixed(1)} km`;
+                    
+                    locationStatus.innerHTML = `
+                        <span class="text-blue-600">
+                            <i class="fas fa-check-circle mr-1"></i>
+                            Nearest branch: <strong>${branch.name}</strong> (${distanceText})
+                        </span>
+                    `;
+                    
+                    // Show clear button
+                    clearLocationBtn.classList.remove('hidden');
+                    clearLocationBtn.classList.add('inline-flex');
+                    
+                },
+                (error) => {
+                    let errorMsg = 'Unable to get your location. ';
+                    switch(error.code) {
+                        case error.PERMISSION_DENIED:
+                            errorMsg += 'Please enable location access in your browser settings.';
+                            break;
+                        case error.POSITION_UNAVAILABLE:
+                            errorMsg += 'Location information is unavailable.';
+                            break;
+                        case error.TIMEOUT:
+                            errorMsg += 'Location request timed out.';
+                            break;
+                    }
+                    locationStatus.innerHTML = `<span class="text-red-500">${errorMsg}</span>`;
+                },
+                {
+                    enableHighAccuracy: true,
+                    timeout: 10000,
+                    maximumAge: 0
+                }
+            );
+        });
+
+        // Clear location button
+        clearLocationBtn.addEventListener('click', () => {
+            if (userMarker) map.removeLayer(userMarker);
+            if (userCircle) map.removeLayer(userCircle);
+            if (routeLine) map.removeLayer(routeLine);
+            if (nearestBranchMarker) map.removeLayer(nearestBranchMarker);
+            
+            userMarker = null;
+            userCircle = null;
+            routeLine = null;
+            nearestBranchMarker = null;
+            userLocation = null;
+            
+            locationStatus.innerHTML = '';
+            clearLocationBtn.classList.add('hidden');
+            clearLocationBtn.classList.remove('inline-flex');
+            
+            // Reset map view to fit all branches
+            const allLatLngs = branchesData.map(b => [b.lat, b.lng]);
+            const bounds = L.latLngBounds(allLatLngs);
+            map.fitBounds(bounds.pad(0.3));
+        });
+
+        // Custom icons
+        const mtcIcon = L.divIcon({
+            className: 'custom-marker',
+            html: `<div class="flex items-center justify-center w-8 h-8 bg-[#87ADD0] text-white rounded-full shadow-lg border-2 border-white text-sm font-bold"><i class="fas fa-store text-[14px]"></i></div>`,
+            iconSize: [32, 32],
+            popupAnchor: [0, -12]
+        });
+        
+        const mainIcon = L.divIcon({
+            className: 'custom-marker',
+            html: `<div class="flex items-center justify-center w-10 h-10 bg-[#164487] text-white rounded-full shadow-lg border-2 border-white text-base"><i class="fas fa-building"></i></div>`,
+            iconSize: [40, 40],
+            popupAnchor: [0, -14]
+        });
+
+        // add markers
+        const markersLayer = [];
+        
+        // Branch phone numbers lookup
+        const branchPhones = {
+            "Main Office - Makati": ["+632.8813 1351", "+632.8813 5353"],
+            "Manila, Metro Manila": ["(0918) 940-5314", "(0917) 832-5697", "(02) 8241-4021", "(02) 8251-6170"],
+            "Muntinlupa, Metro Manila": ["(0922) 898-3164", "(0927) 370-7749", "(02) 8861-7202", "(02) 8861-7201"],
+            "Imus, Cavite": ["(0917) 701-3809", "(0998) 584-6159", "(046) 986-5605"],
+            "Bocaue, Bulacan": ["(0917) 832-5679", "(0918) 985-9655"],
+            "Plaridel, Bulacan": ["(0923) 081-6650", "(0917) 650-6298"],
+            "Calamba, Laguna": ["(0999) 226-2975", "(0917) 703-9102"],
+            "Tarlac City, Tarlac": ["(0999) 229-5011", "(0917) 702-5107"],
+            "Angeles, Pampanga": ["(0917) 701-4969", "(0999) 229-5012", "(045) 407-5247"],
+            "Lipa, Batangas": ["(0922) 898-3161", "(0905) 581-5034", "(043) 757-6248", "(043) 784-1303"],
+            "Legazpi, Albay": ["(0917) 638-8997", "(0923) 081-6649", "(052) 742-1521"],
+            "Cebu City, Cebu": ["(0922) 898-3165", "(0907) 570-9598", "(032) 254-4272", "(032) 254-4275", "(032) 256-3045"],
+            "Iloilo City, Iloilo": ["(0917) 701-1623", "(0933) 874-0029"],
+            "Bacolod City, Negros Occidental": ["(0917) 703-4438", "(0999) 226-2974", "(034) 707-4467"],
+            "Davao City, Davao del Sur": ["(0922) 898-3167", "(0917) 650-6289", "(082) 326-3492", "(082) 333-5120"],
+            "Cagayan de Oro, Misamis Oriental": ["(0922) 898-3166", "(0906) 350-0173", "(088) 881-9954", "(088) 880-0669"],
+            "General Santos, South Cotabato": ["(0917) 703-0003", "(0999) 226-2976", "(083) 878-0601"]
+        };
+        
+        branchesData.forEach(branch => {
+            const isMain = branch.name.includes("Main Office");
+            const iconUsed = isMain ? mainIcon : mtcIcon;
+            const marker = L.marker([branch.lat, branch.lng], { icon: iconUsed }).addTo(map);
+            
+            const phones = branchPhones[branch.name] || [];
+            let phoneLinks = '';
+            if (phones.length > 0) {
+                phoneLinks = '<div style="margin-top:8px;padding-top:8px;border-top:1px solid #e2e8f0;">';
+                phones.forEach(p => {
+                    const tel = p.replace(/[^0-9]/g, '');
+                    phoneLinks += '<a href="tel:' + tel + '" style="display:inline-block;margin-right:4px;margin-top:4px;padding:4px 8px;background:#f1f5f9;color:#164487;text-decoration:none;border-radius:4px;font-size:0.7rem;"><i class="fas fa-phone" style="margin-right:3px;"></i>' + p + '</a>';
+                });
+                phoneLinks += '</div>';
+            }
+            
+            let popupContent = '<div style="background:#ffffff;color:#1e293b;padding:12px 16px;border-radius:8px;font-family:Inter;min-width:220px;border:1px solid #e2e8f0;box-shadow:0 4px 12px rgba(0,0,0,0.1);">' +
+                '<strong style="font-size:1rem;color:#164487">' + branch.name + '</strong><br/>' +
+                '<span style="color:#64748b;font-size:0.875rem">' + branch.address + '</span><br/>';
+            
+            if (isMain) {
+                popupContent += '<span style="font-size:0.75rem;color:#164487;margin-top:4px;display:inline-block">★ Head Office / Showroom</span><br/>';
+            } else {
+                popupContent += '<span style="font-size:0.75rem;color:#87ADD0;margin-top:4px;display:inline-block"><i class="fas fa-location-dot"></i> MTC Branch</span><br/>';
+            }
+            
+            popupContent += phoneLinks +
+                '<a href="https://www.google.com/maps/dir/?api=1&destination=' + branch.lat + ',' + branch.lng + '" target="_blank" style="display:inline-block;margin-top:8px;padding:6px 12px;background-color:#164487 !important;color:#ffffff !important;text-decoration:none;border-radius:6px;font-size:0.8rem;font-weight:600;width:100%;text-align:center;box-sizing:border-box;">' +
+                '<i class="fas fa-directions" style="color:#ffffff;margin-right:4px;"></i> Get Direction' +
+                '</a></div>';
+            
+            marker.bindPopup(popupContent);
+            markersLayer.push({ marker, lat: branch.lat, lng: branch.lng, name: branch.name, element: null });
+        });
+
+        // Apply dark mode to map popups when dark mode changes
+        function updateMapPopupStyles() {
+            const isDark = document.body.classList.contains('dark-mode');
+            const bgColor = isDark ? '#1e293b' : '#ffffff';
+            const textColor = isDark ? '#f1f5f9' : '#1e293b';
+            const subtitleColor = isDark ? '#94a3b8' : '#64748b';
+            const accentColor = isDark ? '#60a5fa' : '#164487';
+            const borderColor = isDark ? '#475569' : '#e2e8f0';
+            const btnBg = isDark ? '#164487' : '#164487';
+            const btnText = '#ffffff';
+            const phoneBg = isDark ? '#334155' : '#f1f5f9';
+            
+            markersLayer.forEach(item => {
+                const isMain = item.name.includes("Main Office");
+                const phones = branchPhones[item.name] || [];
+                let phoneLinks = '';
+                if (phones.length > 0) {
+                    phoneLinks = '<div style="margin-top:8px;padding-top:8px;border-top:1px solid ' + borderColor + ';">';
+                    phones.forEach(p => {
+                        const tel = p.replace(/[^0-9]/g, '');
+                        phoneLinks += '<a href="tel:' + tel + '" style="display:inline-block;margin-right:4px;margin-top:4px;padding:4px 8px;background:' + phoneBg + ';color:' + accentColor + ';text-decoration:none;border-radius:4px;font-size:0.7rem;"><i class="fas fa-phone" style="margin-right:3px;"></i>' + p + '</a>';
+                    });
+                    phoneLinks += '</div>';
+                }
+                
+                const branchData = branchesData.find(b => b.name === item.name);
+                const address = branchData ? branchData.address : '';
+                
+                let popupContent = '<div style="background:' + bgColor + ';color:' + textColor + ';padding:12px 16px;border-radius:8px;font-family:Inter;min-width:220px;border:1px solid ' + borderColor + ';box-shadow:0 4px 12px rgba(0,0,0,0.1);">' +
+                    '<strong style="font-size:1rem;color:' + accentColor + '">' + item.name + '</strong><br/>' +
+                    '<span style="color:' + subtitleColor + ';font-size:0.875rem">' + address + '</span><br/>';
+                
+                if (isMain) {
+                    popupContent += '<span style="font-size:0.75rem;color:#87ADD0;margin-top:4px;display:inline-block">★ Head Office / Showroom</span><br/>';
+                } else {
+                    popupContent += '<span style="font-size:0.75rem;color:' + accentColor + ';margin-top:4px;display:inline-block"><i class="fas fa-location-dot"></i> MTC Branch</span><br/>';
+                }
+                
+                popupContent += phoneLinks +
+                    '<a href="https://www.google.com/maps/dir/?api=1&destination=' + branchData.lat + ',' + branchData.lng + '" target="_blank" style="display:inline-block;margin-top:8px;padding:6px 12px;background-color:' + btnBg + ' !important;color:' + btnText + ' !important;text-decoration:none;border-radius:6px;font-size:0.8rem;font-weight:600;width:100%;text-align:center;box-sizing:border-box;">' +
+                    '<i class="fas fa-directions" style="color:' + btnText + ';margin-right:4px;"></i> Get Direction' +
+                    '</a></div>';
+                
+                item.marker.setPopupContent(popupContent);
+            });
+        }
+        
+        // Initial popup style update
+        updateMapPopupStyles();
+
+        // Map marker click - highlight corresponding branch card
+        markersLayer.forEach(item => {
+            item.marker.on('click', () => {
+                // Find and activate the corresponding branch card
+                document.querySelectorAll('.collapsible-branch').forEach(branch => {
+                    if (branch.dataset.name === item.name) {
+                        branch.classList.add('active');
+                        setTimeout(() => {
+                            branch.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                        }, 300);
+                    }
+                });
+            });
+        });
+        
+        // Collapsible Branch Cards - Click to expand and center on map
+        document.querySelectorAll('.collapsible-branch').forEach(branch => {
+            const header = branch.querySelector('.branch-header');
+            header.addEventListener('click', (e) => {
+                // Don't toggle if clicking on a phone link
+                if (e.target.closest('a')) return;
+                
+                // Get branch data
+                const lat = parseFloat(branch.dataset.lat);
+                const lng = parseFloat(branch.dataset.lng);
+                const name = branch.dataset.name;
+                
+                // Check if this branch is already active
+                const isActive = branch.classList.contains('active');
+                
+                // Close all other branches
+                document.querySelectorAll('.collapsible-branch').forEach(b => {
+                    b.classList.remove('active');
+                });
+                
+                // Toggle the clicked branch
+                if (!isActive) {
+                    branch.classList.add('active');
+                    
+                    // Center map on branch with animation
+                    map.flyTo([lat, lng], 13, {
+                        animate: true,
+                        duration: 0.8
+                    });
+                    
+                    // Find and open the marker popup
+                    setTimeout(() => {
+                        markersLayer.forEach(item => {
+                            if (item.name === name) {
+                                item.marker.openPopup();
+                            }
+                        });
+                    }, 500);
+                    
+                    // Scroll to show the branch details smoothly
+                    setTimeout(() => {
+                        branch.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    }, 200);
+                }
+            });
+        });
+        
+        // Add cursor pointer style
+        const branchStyle = document.createElement('style');
+        branchStyle.innerHTML = `.collapsible-branch .branch-header { cursor: pointer; }`;
+        document.head.appendChild(branchStyle);
+        
+        L.control.scale({ metric: true, imperial: false, position: 'bottomleft' }).addTo(map);
+        
+        const allLatLngs = branchesData.map(b => [b.lat, b.lng]);
+        const bounds = L.latLngBounds(allLatLngs);
+        map.fitBounds(bounds.pad(0.3));
+        
+        // Send initial dark mode state to AI iframe
+        setTimeout(sendInitialDarkMode, 1000);
+        
+        console.log("MTC Locations Map Loaded — 17 branches active");
+    </script>
+</body>
+</html>

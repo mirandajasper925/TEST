@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>MTC Locations | Modern Branches & Map</title>
+    <link rel="icon" type="image/x-icon" href="Assets/icon.ico">
+    <!-- Pre-load dark mode to prevent flash -->
+    <script>
+        if (localStorage.getItem('darkMode') === 'true') {
+            document.documentElement.classList.add('dark-mode');
+        }
+    </script>
+    <!-- Tailwind CSS v3 + Font Awesome Icons + Google Fonts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Leaflet CSS + JS (modern interactive maps) -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <!-- Font Awesome 6 (free icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Inter', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+        }
+        .custom-marker {
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2));
+            transition: transform 0.2s ease;
+        }
+        .custom-marker:hover {
+            transform: scale(1.1);
+        }
+        .leaflet-popup-content-wrapper {
+            border-radius: 1rem;
+            font-family: 'Inter', sans-serif;
+            box-shadow: 0 12px 24px -8px rgba(0,0,0,0.15);
+        }
+        .leaflet-popup-content {
+            margin: 12px 16px;
+            font-weight: 500;
+        }
+        /* scrollbar modern */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        .branch-card {
+            transition: all 0.2s ease;
+        }
+        .branch-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 25px -12px rgba(0,0,0,0.1);
+        }
+        .collapsible-branch {
+            background: white;
+            border-radius: 12px;
+            margin: 8px;
+            border: 1px solid rgba(135, 173, 208, 0.2);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        .collapsible-branch:hover {
+            border-color: rgba(135, 173, 208, 0.4);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        .collapsible-branch.active {
+            border-color: #164487;
+        }
+        .collapsible-branch .branch-header {
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            gap: 12px;
+        }
+        .collapsible-branch .branch-header:hover {
+            background: rgba(22, 68, 135, 0.03);
+        }
+        .collapsible-branch .branch-header i {
+            flex-shrink: 0;
+        }
+        .collapsible-branch.active .branch-header i {
+            transform: rotate(180deg);
+            transition: transform 0.3s ease;
+        }
+        .collapsible-branch .branch-details {
+            display: none;
+            padding: 12px;
+        }
+        .collapsible-branch.active .branch-details {
+            display: block;
+        }
+         .footer {
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 4rem 0 2rem 0;
+        }
+        .footer a {
+            text-decoration: none;
+        }
+        /* Dark Mode Styles */
+        body.dark-mode {
+            background: #0f172a !important;
+            color: #e2e8f0 !important;
+        }
+        body.dark-mode * {
+            border-color: #334155 !important;
+        }
+        body.dark-mode .bg-gradient-to-br {
+            background: linear-gradient(to br, #1e293b, #0f172a) !important;
+        }
+        body.dark-mode header {
+            background: rgba(30, 41, 59, 0.95) !important;
+            border-bottom-color: #334155 !important;
+        }
+        body.dark-mode header a,
+        body.dark-mode header nav a {
+            color: #cbd5e1 !important;
+        }
+        body.dark-mode header a:hover,
+        body.dark-mode header nav a:hover {
+            color: #87ADD0 !important;
+        }
+        body.dark-mode header .text-gray-600 {
+            color: #cbd5e1 !important;
+        }
+        body.dark-mode header .text-gray-500 {
+            color: #94a3b8 !important;
+        }
+        /* Main Content Dark Mode - All Text */
+        body.dark-mode main,
+        body.dark-mode main * {
+            color: #e2e8f0 !important;
+        }
+        body.dark-mode main h1,
+        body.dark-mode main h2,
+        body.dark-mode main h3,
+        body.dark-mode main h4,
+        body.dark-mode main h5,
+        body.dark-mode main h6 {
+            color: #f1f5f9 !important;
+        }
+        body.dark-mode main p,
+        body.dark-mode main span,
+        body.dark-mode main li,
+        body.dark-mode main label,
+        body.dark-mode main div {
+            color: #cbd5e1 !important;
+        }
+        body.dark-mode main a {
+            color: #60a5fa !important;
+        }
+        body.dark-mode main a:hover {
+            color: #93c5fd !important;
+        }
+        body.dark-mode .branch-card {
+            background: #1e293b !important;
+            border-color: #334155 !important;
+        }
+        body.dark-mode .branch-card h3 {
+            color: #f1f5f9 !important;
+        }
+        body.dark-mode .branch-card p,
+        body.dark-mode .branch-card a {
+            color: #cbd5e1 !important;
+        }
+        body.dark-mode .branch-card .text-rose-500 {
+            color: #87ADD0 !important;
+        }
+        body.dark-mode .map-container {
+            background: #1e293b !important;
+            border-color: #334155 !important;
+        }
+        body.dark-mode .mobile-menu-bg {
+            background: #1e293b !important;
+            border-top-color: #334155 !important;
+        }
+        body.dark-mode .mobile-menu-bg a {
+            color: #cbd5e1 !important;
+        }
+        body.dark-mode #tabletMenu {
+            background: #1e293b !important;
+            border-top-color: #334155 !important;
+        }
+        body.dark-mode #tabletMenu a {
+            color: #cbd5e1 !important;
+        }
+        body.dark-mode .footer {
+            background: #020617 !important;
+        }
+        body.dark-mode .footer h6 {
+            color: #f1f5f9 !important;
+        }
+        body.dark-mode .footer a {
+            color: #94a3b8 !important;
+        }
+        body.dark-mode .footer a:hover {
+            color: #87ADD0 !important;
+        }
+        body.dark-mode .footer p,
+        body.dark-mode .footer span {
+            color: #ffffff !important;
+        }
+        /* All Text Color Classes */
+        body.dark-mode .text-gray-800,
+        body.dark-mode .text-gray-700 {
+            color: #f1f5f9 !important;
+        }
+        body.dark-mode .text-gray-600,
+        body.dark-mode .text-gray-500 {
+            color: #94a3b8 !important;
+        }
+        body.dark-mode .text-gray-400,
+        body.dark-mode .text-gray-300 {
+            color: #9ca3af !important;
+        }
+        body.dark-mode .text-gray-200,
+        body.dark-mode .text-gray-100 {
+            color: #e5e7eb !important;
+        }
+        body.dark-mode .text-rose-500,
+        body.dark-mode .text-rose-600 {
+            color: #87ADD0 !important;
+        }
+        body.dark-mode .text-blue-600,
+        body.dark-mode .text-blue-500 {
+            color: #60a5fa !important;
+        }
+        body.dark-mode .text-emerald-600,
+        body.dark-mode .text-emerald-500 {
+            color: #34d399 !important;
+        }
+        body.dark-mode .text-amber-600,
+        body.dark-mode .text-amber-500 {
+            color: #fbbf24 !important;
+        }
+        body.dark-mode .text-purple-600,
+        body.dark-mode .text-purple-500 {
+            color: #a78bfa !important;
+        }
+        body.dark-mode .text-teal-600,
+        body.dark-mode .text-teal-500 {
+            color: #2dd4bf !important;
+        }
+        body.dark-mode .text-slate-600,
+        body.dark-mode .text-slate-500 {
+            color: #94a3b8 !important;
+        }
+        body.dark-mode .text-slate-800,
+        body.dark-mode .text-slate-700 {
+            color: #cbd5e1 !important;
+        }
+        body.dark-mode .text-indigo-600,
+        body.dark-mode .text-indigo-500 {
+            color: #818cf8 !important;
+        }
+        body.dark-mode .text-red-600,
+        body.dark-mode .text-red-500 {
+            color: #f87171 !important;
+        }
+        body.dark-mode .text-orange-600,
+        body.dark-mode .text-orange-500 {
+            color: #fb923c !important;
+        }
+        body.dark-mode .text-cyan-600,
+        body.dark-mode .text-cyan-500 {
+            color: #22d3ee !important;
+        }
+        body.dark-mode .text-pink-600,
+        body.dark-mode .text-pink-500 {
+            color: #87ADD0 !important;
+        }
+        body.dark-mode .text-yellow-600,
+        body.dark-mode .text-yellow-500 {
+            color: #facc15 !important;
+        }
+        body.dark-mode .text-green-600,
+        body.dark-mode .text-green-500 {
+            color: #4ade80 !important;
+        }
+        /* Background Classes */
+        body.dark-mode .bg-white {
+            background: #1e293b !important;
+        }
+        body.dark-mode .bg-gray-50,
+        body.dark-mode .bg-gray-100,
+        body.dark-mode .bg-gray-200 {
+            background: #1e293b !important;
+        }
+        body.dark-mode .border-gray-200,
+        body.dark-mode .border-gray-300 {
+            border-color: #334155 !important;
+        }
+        body.dark-mode .search-input,
+        body.dark-mode input,
+        body.dark-mode textarea {
+            background: #1e293b !important;
+            border-color: #334155 !important;
+            color: #e2e8f0 !important;
+        }
+        body.dark-mode .search-input:focus,
+        body.dark-mode input:focus,
+        body.dark-mode textarea:focus {
+            border-color: #87ADD0 !important;
+        }
+        body.dark-mode .bg-rose-50,
+        body.dark-mode .bg-rose-100 {
+            background: rgba(244, 63, 94, 0.1) !important;
+        }
+        body.dark-mode .bg-blue-50,
+        body.dark-mode .bg-blue-100 {
+            background: rgba(59, 130, 246, 0.1) !important;
+        }
+        body.dark-mode .bg-slate-50,
+        body.dark-mode .bg-slate-100 {
+            background: #1e293b !important;
+        }
+        body.dark-mode * {
+            border-color: #334155 !important;
+        }
+        body.dark-mode .bg-gradient-to-br {
+            background: linear-gradient(to br, #1e293b, #0f172a) !important;
+        }
+        body.dark-mode header {
+            background: rgba(30, 41, 59, 0.95) !important;
+            border-bottom-color: #334155 !important;
+        }
+        body.dark-mode header a,
+        body.dark-mode header nav a {
+            color: #cbd5e1 !important;
+        }
+        body.dark-mode header a:hover,
+        body.dark-mode header nav a:hover {
+            color: #87ADD0 !important;
+        }
+        body.dark-mode .text-gray-600,
+        body.dark-mode header .text-gray-600 {
+            color: #f1f5f9 !important;
+        }
+        body.dark-mode .text-gray-500,
+        body.dark-mode header .text-gray-500 {
+            color: #e2e8f0 !important;
+        }
+        body.dark-mode .text-gray-800 {
+            color: #ffffff !important;
+        }
+        body.dark-mode .text-gray-700 {
+            color: #f1f5f9 !important;
+        }
+        body.dark-mode .text-gray-400,
+        body.dark-mode .text-gray-300 {
+            color: #cbd5e1 !important;
+        }
+        body.dark-mode .text-gray-200,
+        body.dark-mode .text-gray-100 {
+            color: #e2e8f0 !important;
+        }
+        body.dark-mode .text-rose-500,
+        body.dark-mode .text-rose-600 {
+            color: #87ADD0 !important;
+        }
+        body.dark-mode .text-blue-600,
+        body.dark-mode .text-blue-500 {
+            color: #60a5fa !important;
+        }
+        body.dark-mode .text-emerald-600,
+        body.dark-mode .text-emerald-500 {
+            color: #34d399 !important;
+        }
+        body.dark-mode .text-amber-600,
+        body.dark-mode .text-amber-500 {
+            color: #fbbf24 !important;
+        }
+        body.dark-mode .text-purple-600,
+        body.dark-mode .text-purple-500 {
+            color: #a78bfa !important;
+        }
+        body.dark-mode .text-teal-600,
+        body.dark-mode .text-teal-500 {
+            color: #2dd4bf !important;
+        }
+        body.dark-mode .text-slate-600,
+        body.dark-mode .text-slate-500 {
+            color: #cbd5e1 !important;
+        }
+        body.dark-mode .text-slate-800,
+        body.dark-mode .text-slate-700 {
+            color: #f1f5f9 !important;
+        }
+        body.dark-mode .text-slate-400,
+        body.dark-mode .text-slate-300 {
+            color: #e2e8f0 !important;
+        }
+        body.dark-mode .text-indigo-600,
+        body.dark-mode .text-indigo-500 {
+            color: #818cf8 !important;
+        }
+        body.dark-mode .text-red-600,
+        body.dark-mode .text-red-500 {
+            color: #f87171 !important;
+        }
+        body.dark-mode .text-orange-600,
+        body.dark-mode .text-orange-500 {
+            color: #fb923c !important;
+        }
+        body.dark-mode .branch-card,
+        body.dark-mode .map-container,
+        body.dark-mode .contact-card,
+        body.dark-mode .form-container {
+            background: #1e293b !important;
+            border-color: #334155 !important;
+        }
+        body.dark-mode .branch-card h3,
+        body.dark-mode .contact-card h3,
+        body.dark-mode .form-container h2,
+        body.dark-mode .form-container h3 {
+            color: #f1f5f9 !important;
+        }
+        body.dark-mode .branch-card p,
+        body.dark-mode .branch-card a,
+        body.dark-mode .contact-card p,
+        body.dark-mode .contact-card a {
+            color: #cbd5e1 !important;
+        }
+        body.dark-mode .mobile-menu-bg {
+            background: #1e293b !important;
+            border-top-color: #334155 !important;
+        }
+        body.dark-mode .mobile-menu-bg a {
+            color: #cbd5e1 !important;
+        }
+        body.dark-mode .footer {
+            background: #020617 !important;
+        }
+        body.dark-mode .footer h6 {
+            color: #f1f5f9 !important;
+        }
+        body.dark-mode .footer a {
+            color: #94a3b8 !important;
+        }
+        body.dark-mode .footer a:hover {
+            color: #87ADD0 !important;
+        }
+        body.dark-mode .footer p,
+        body.dark-mode .footer span,
+        body.dark-mode .footer li {
+            color: #ffffff !important;
+        }
+        body.dark-mode .bg-white {
+            background: #1e293b !important;
+        }
+        body.dark-mode .bg-gray-50,
+        body.dark-mode .bg-gray-100,
+        body.dark-mode .bg-gray-200 {
+            background: #1e293b !important;
+        }
+        body.dark-mode .border-gray-200,
+        body.dark-mode .border-gray-300 {
+            border-color: #334155 !important;
+        }
+        body.dark-mode .search-input,
+        body.dark-mode input,
+        body.dark-mode textarea,
+        body.dark-mode select {
+            background: #1e293b !important;
+            border-color: #334155 !important;
+            color: #e2e8f0 !important;
+        }
+        body.dark-mode input:focus,
+        body.dark-mode textarea:focus,
+        body.dark-mode select:focus {
+            border-color: #87ADD0 !important;
+        }
+        body.dark-mode .bg-rose-50,
+        body.dark-mode .bg-rose-100 {
+            background: rgba(244, 63, 94, 0.15) !important;
+        }
+        body.dark-mode .bg-blue-50,
+        body.dark-mode .bg-blue-100 {
+            background: rgba(59, 130, 246, 0.15) !important;
+        }
+        body.dark-mode .bg-emerald-50,
+        body.dark-mode .bg-emerald-100 {
+            background: rgba(16, 185, 129, 0.15) !important;
+        }
+        body.dark-mode .bg-amber-50,
+        body.dark-mode .bg-amber-100 {
+            background: rgba(245, 158, 11, 0.15) !important;
+        }
+        body.dark-mode .bg-purple-50,
+        body.dark-mode .bg-purple-100 {
+            background: rgba(139, 92, 246, 0.15) !important;
+        }
+        body.dark-mode .bg-teal-50,
+        body.dark-mode .bg-teal-100 {
+            background: rgba(20, 184, 166, 0.1) !important;
+        }
+        body.dark-mode .bg-indigo-50,
+        body.dark-mode .bg-indigo-100 {
+            background: rgba(99, 102, 241, 0.15) !important;
+        }
+        /* Branch Cards - All Text Colors */
+        body.dark-mode .branch-card h3,
+        body.dark-mode .branch-card h4,
+        body.dark-mode .branch-card h5,
+        body.dark-mode .branch-card h6 {
+            color: #ffffff !important;
+        }
+        body.dark-mode .branch-card p,
+        body.dark-mode .branch-card span,
+        body.dark-mode .branch-card li,
+        body.dark-mode .branch-card div {
+            color: #e2e8f0 !important;
+        }
+        body.dark-mode .branch-card a {
+            color: #60a5fa !important;
+        }
+        body.dark-mode .branch-card a:hover {
+            color: #93c5fd !important;
+        }
+        /* Collapsible Branch Dark Mode */
+        body.dark-mode .collapsible-branch {
+            background: #1e293b !important;
+            border-color: #334155 !important;
+        }
+        body.dark-mode .collapsible-branch:hover {
+            border-color: #475569 !important;
+        }
+        body.dark-mode .collapsible-branch .branch-header {
+            background: transparent !important;
+        }
+        body.dark-mode .collapsible-branch .branch-header:hover {
+            background: rgba(255,255,255,0.05) !important;
+        }
+        body.dark-mode .collapsible-branch h4,
+        body.dark-mode .collapsible-branch p {
+            color: #e2e8f0 !important;
+        }
+        body.dark-mode .collapsible-branch i.fa-map-marker-alt {
+            color: #60a5fa !important;
+        }
+        body.dark-mode .collapsible-branch i.fa-chevron-down {
+            color: #60a5fa !important;
+        }
+        body.dark-mode .collapsible-branch .branch-details {
+            background: transparent !important;
+        }
+        body.dark-mode .collapsible-branch .branch-details > div {
+            background: rgba(59, 130, 246, 0.15) !important;
+            border: 1px solid rgba(59, 130, 246, 0.2) !important;
+        }
+        body.dark-mode .collapsible-branch .branch-details p {
+            color: #e2e8f0 !important;
+        }
+        body.dark-mode .collapsible-branch .branch-details .flex a {
+            background: #1e293b !important;
+            border-color: #334155 !important;
+            color: #60a5fa !important;
+        }
+        body.dark-mode .collapsible-branch .branch-details .flex a:hover {
+            background: #164487 !important;
+            color: #ffffff !important;
+        }
+        body.dark-mode .collapsible-branch .branch-details a {
+            background: #1e293b !important;
+            border-color: #334155 !important;
+            color: #60a5fa !important;
+        }
+        body.dark-mode .collapsible-branch .branch-details a:hover {
+            background: #164487 !important;
+            color: #ffffff !important;
+        }
+        body.dark-mode .collapsible-branch span.bg-\[\#87ADD0\]\/20 {
+            background: rgba(96, 165, 250, 0.2) !important;
+            color: #60a5fa !important;
+        }
+        /* Section Headers Dark Mode */
+        body.dark-mode .bg-gray-100,
+        body.dark-mode span.bg-gray-100 {
+            background: #475569 !important;
+            color: #f1f5f9 !important;
+        }
+        /* Leaflet Map Dark Mode Fixes */
+        body.dark-mode .leaflet-container {
+            background: #1e293b !important;
+        }
+        body.dark-mode .leaflet-popup-content-wrapper,
+        body.dark-mode .leaflet-popup-tip {
+            background: #1e293b !important;
+            color: #f1f5f9 !important;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.4) !important;
+        }
+        body.dark-mode .leaflet-popup-content {
+            color: #f1f5f9 !important;
+        }
+        body.dark-mode .leaflet-popup-content strong {
+            color: #ffffff !important;
+        }
+        body.dark-mode .leaflet-popup-content span,
+        body.dark-mode .leaflet-popup-content a {
+            color: #e2e8f0 !important;
+        }
+        body.dark-mode .leaflet-popup-content a {
+            color: #60a5fa !important;
+        }
+        body.dark-mode .leaflet-control-zoom a {
+            background: #1e293b !important;
+            color: #f1f5f9 !important;
+            border-color: #334155 !important;
+        }
+        body.dark-mode .leaflet-control-zoom a:hover {
+            background: #334155 !important;
+        }
+        body.dark-mode .leaflet-control-attribution {
+            background: rgba(30, 41, 59, 0.8) !important;
+            color: #94a3b8 !important;
+        }
+        body.dark-mode .leaflet-control-attribution a {
+            color: #60a5fa !important;
+        }
+        body.dark-mode .leaflet-bar {
+            border-color: #334155 !important;
+        }
+        body.dark-mode .leaflet-touch .leaflet-bar a {
+            background: #1e293b !important;
+            color: #f1f5f9 !important;
+            border-color: #334155 !important;
+        }
+        body.dark-mode .leaflet-touch .leaflet-bar a:hover {
+            background: #334155 !important;
+        }
+        /* Main Content - All Text */
+        body.dark-mode main * {
+            color: inherit !important;
+        }
+        /* Dark Mode Toggle Button */
+        .dark-mode-toggle {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+        }
+        .dark-mode-toggle:hover {
+            background: #e2e8f0;
+            transform: scale(1.05);
+        }
+        body.dark-mode .dark-mode-toggle {
+            background: #334155;
+            border-color: #475569;
+            color: #fbbf24;
+        }
+        body.dark-mode .dark-mode-toggle:hover {
+            background: #475569;
+        }
+        .dark-mode-toggle i {
+            font-size: 1.1rem;
+            transition: transform 0.3s ease;
+        }
+        .dark-mode-toggle:hover i {
+            transform: rotate(15deg);
+        }
+        .dark-mode-toggle .moon-icon,
+        .dark-mode-toggle-mobile .moon-icon {
+            display: none;
+        }
+        body.dark-mode .dark-mode-toggle .sun-icon,
+        body.dark-mode .dark-mode-toggle-mobile .sun-icon {
+            display: none;
+        }
+        body.dark-mode .dark-mode-toggle .moon-icon,
+        body.dark-mode .dark-mode-toggle-mobile .moon-icon {
+            display: block;
+        }
+        /* Mobile Dark Mode Toggle */
+        .dark-mode-toggle-mobile {
+            border-radius: 10px;
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+        }
+        .dark-mode-toggle-mobile:hover {
+            background: #e2e8f0;
+        }
+        body.dark-mode .dark-mode-toggle-mobile {
+            background: #334155;
+            border-color: #475569;
+        }
+        body.dark-mode .dark-mode-toggle-mobile:hover {
+            background: #475569;
+        }
+        /* Tablet Dark Mode Toggle */
+        .dark-mode-toggle-mobile {
+            border-radius: 10px;
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+        }
+        .dark-mode-toggle-mobile:hover {
+            background: #e2e8f0;
+        }
+        body.dark-mode .dark-mode-toggle-mobile {
+            background: #334155;
+            border-color: #475569;
+        }
+        body.dark-mode .dark-mode-toggle-mobile:hover {
+            background: #475569;
+        }
+        /* Floating Dark Mode Toggle Button */
+        .dark-mode-toggle-fixed {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 9998;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: #ffffff;
+            border: 2px solid #e2e8f0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+        .dark-mode-toggle-fixed:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 24px rgba(0,0,0,0.2);
+        }
+        .dark-mode-toggle-fixed i {
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+        }
+        .dark-mode-toggle-fixed:hover i {
+            transform: rotate(15deg);
+        }
+        .dark-mode-toggle-fixed .moon-icon {
+            display: none;
+        }
+        body.dark-mode .dark-mode-toggle-fixed {
+            background: #1e293b;
+            border-color: #475569;
+        }
+        body.dark-mode .dark-mode-toggle-fixed .sun-icon {
+            display: none;
+        }
+        body.dark-mode .dark-mode-toggle-fixed .moon-icon {
+            display: block;
+            color: #fbbf24;
+        }
+        body.dark-mode .dark-mode-toggle-fixed:hover {
+            background: #334155;
+        }
+        
+        /* Hide floating toggle on mobile and tablet */
+        @media (max-width: 1024px) {
+            .dark-mode-toggle-fixed {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-50 to-gray-100 antialiased">
+
+    <!-- Responsive Navbar -->
+    <header class="bg-white/95 backdrop-blur-md shadow-sm sticky top-0 z-50 border-b border-gray-200/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 lg:h-20">
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center gap-2 lg:gap-3">
+                    <img src="Assets/MTC%20LOGO.webp" alt="MTC Logo" class="h-9 sm:h-11 lg:h-14 w-auto object-contain">
+                    <div class="hidden sm:flex sm:flex-col">
+                        <span class="font-bold text-sm sm:text-base lg:text-xl tracking-tight leading-tight text-gray-800">Maria Theresa Commercial Inc.</span>
+                        <span class="text-[8px] sm:text-[9px] lg:text-[10px] text-gray-500 uppercase tracking-wider">Opto-Medicine Inc.</span>
+                    </div>
+                </a>
+                
+                <!-- Desktop Navigation (lg and up) -->
+                <nav class="hidden lg:flex items-center gap-8">
+                    <a href="index.html" class="text-base font-medium text-gray-600 hover:text-[#164487] transition-colors">Home</a>
+                    <a href="about.html" class="text-base font-medium text-gray-600 hover:text-[#164487] transition-colors">About</a>
+                    <a href="products.html" class="text-base font-medium text-gray-600 hover:text-[#164487] transition-colors">Products</a>
+                    <a href="location.html" class="text-base font-medium text-[#164487] border-b-2 border-[#164487] pb-1">Branches</a>
+                    <a href="contact_us.html" class="text-base font-medium text-gray-600 hover:text-[#164487] transition-colors">Contact</a>
+                </nav>
+
+                <!-- Tablet View: Hamburger Menu + Dark Mode Toggle -->
+                <div class="hidden md:flex lg:hidden items-center gap-2">
+                    <!-- Dark Mode Toggle (tablet) -->
+                    <button class="dark-mode-toggle-mobile flex items-center justify-center w-10 h-10 text-gray-600 hover:text-[#164487] transition-colors" id="darkModeToggleTablet" title="Toggle Dark Mode">
+                        <i class="fas fa-sun sun-icon text-amber-500"></i>
+                        <i class="fas fa-moon moon-icon text-yellow-400"></i>
+                    </button>
+                    
+                    <!-- Tablet Menu Button (Hamburger) -->
+                    <button class="flex items-center justify-center w-10 h-10 text-gray-600 hover:text-[#164487] transition-colors" id="tabletMenuBtn" aria-label="Toggle menu">
+                        <i class="fas fa-bars text-xl" id="tabletMenuIcon"></i>
+                    </button>
+                </div>
+                
+                <!-- Mobile View: Text Menu + Dark Mode Toggle -->
+                <div class="md:hidden flex items-center gap-2">
+                    <!-- Dark Mode Toggle (mobile) -->
+                    <button class="dark-mode-toggle-mobile flex items-center justify-center w-10 h-10 text-gray-600 hover:text-[#164487] transition-colors" id="darkModeToggleMobile" title="Toggle Dark Mode">
+                        <i class="fas fa-sun sun-icon text-amber-500"></i>
+                        <i class="fas fa-moon moon-icon text-yellow-400"></i>
+                    </button>
+                    
+                    <!-- Mobile Menu Button (Text) -->
+                    <button class="flex items-center justify-center h-10 text-gray-600 hover:text-[#164487] transition-colors text-sm font-medium" id="mobileMenuBtn" aria-label="Toggle menu">
+                        Menu
+                    </button>
+                </div>
+                
+                <!-- Desktop Dark Mode Toggle (lg and up only) -->
+                <button class="dark-mode-toggle ml-2 hidden lg:block" id="darkModeToggle" title="Toggle Dark Mode">
+                    <i class="fas fa-sun sun-icon text-amber-500"></i>
+                    <i class="fas fa-moon moon-icon text-yellow-400"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Navigation Dropdown -->
+        <div class="md:hidden hidden bg-white border-t border-gray-100 shadow-lg mobile-menu-bg" id="mobileMenu">
+            <nav class="flex flex-col py-3 px-4 max-w-7xl mx-auto">
+                <a href="index.html" class="py-3 px-3 text-base font-medium text-gray-600 hover:text-[#164487] hover:bg-[#164487]/5 rounded-lg transition-colors">
+                    Home
+                </a>
+                <a href="about.html" class="py-3 px-3 text-base font-medium text-gray-600 hover:text-[#164487] hover:bg-[#164487]/5 rounded-lg transition-colors">
+                    About
+                </a>
+                <a href="products.html" class="py-3 px-3 text-base font-medium text-gray-600 hover:text-[#164487] hover:bg-[#164487]/5 rounded-lg transition-colors">
+                    Products
+                </a>
+                <a href="location.html" class="py-3 px-3 text-base font-medium text-[#164487] bg-[#164487]/10 rounded-lg">
+                    Branches
+                </a>
+                <a href="contact_us.html" class="py-3 px-3 text-base font-medium text-gray-600 hover:text-[#164487] hover:bg-[#164487]/5 rounded-lg transition-colors">
+                    Contact
+                </a>
+            </nav>
+        </div>
+        <!-- Tablet Navigation Dropdown -->
+        <div class="hidden lg:hidden bg-white border-t border-gray-100 shadow-lg" id="tabletMenu">
+            <nav class="flex flex-col py-3 px-4 max-w-7xl mx-auto">
+                <a href="index.html" class="py-3 px-3 text-base font-medium text-gray-600 hover:text-[#164487] hover:bg-[#164487]/5 rounded-lg transition-colors">
+                    Home
+                </a>
+                <a href="about.html" class="py-3 px-3 text-base font-medium text-gray-600 hover:text-[#164487] hover:bg-[#164487]/5 rounded-lg transition-colors">
+                    About
+                </a>
+                <a href="products.html" class="py-3 px-3 text-base font-medium text-gray-600 hover:text-[#164487] hover:bg-[#164487]/5 rounded-lg transition-colors">
+                    Products
+                </a>
+                <a href="location.html" class="py-3 px-3 text-base font-medium text-[#164487] bg-[#164487]/10 rounded-lg">
+                    Branches
+                </a>
+                <a href="contact_us.html" class="py-3 px-3 text-base font-medium text-gray-600 hover:text-[#164487] hover:bg-[#164487]/5 rounded-lg transition-colors">
+                    Contact
+                </a>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- Floating Dark Mode Toggle Button -->
+    <button class="dark-mode-toggle-fixed" id="darkModeToggleFixed" title="Toggle Dark Mode">
+        <i class="fas fa-sun text-amber-500"></i>
+        <i class="fas fa-moon text-yellow-400"></i>
+    </button>
+    
+    <script>
+        // Floating Dark Mode Toggle
+        const darkModeToggleFixed = document.getElementById('darkModeToggleFixed');
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const darkModeToggleMobile = document.getElementById('darkModeToggleMobile');
+        const body = document.body;
+        
+        // Check for saved preference or system preference
+        const savedDarkMode = localStorage.getItem('darkMode');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (savedDarkMode === 'true') {
+            body.classList.add('dark-mode');
+        }
+        
+        // Send initial dark mode state to AI iframe
+        function sendInitialDarkMode() {
+            const aiFrame = document.getElementById('aiAssistantFrame');
+            if (aiFrame && aiFrame.contentWindow) {
+                const isDark = body.classList.contains('dark-mode');
+                aiFrame.contentWindow.postMessage({ type: 'darkMode', isDark: isDark }, '*');
+            }
+        }
+        
+        // Toggle dark mode function
+        function toggleDarkMode() {
+            body.classList.toggle('dark-mode');
+            const isDark = body.classList.contains('dark-mode');
+            localStorage.setItem('darkMode', isDark);
+            // Update map popup styles
+            if (typeof updateMapPopupStyles === 'function') {
+                updateMapPopupStyles();
+            }
+            // Sync dark mode to AI iframe
+            const aiFrame = document.getElementById('aiAssistantFrame');
+            if (aiFrame && aiFrame.contentWindow) {
+                aiFrame.contentWindow.postMessage({ type: 'darkMode', isDark: isDark }, '*');
+            }
+        }
+        
+        // All toggles work (synced)
+        darkModeToggleFixed.addEventListener('click', toggleDarkMode);
+darkModeToggle.addEventListener('click', toggleDarkMode);
+        darkModeToggleMobile.addEventListener('click', toggleDarkMode);
+        
+        // Tablet dark mode toggle
+        const darkModeToggleTablet = document.getElementById('darkModeToggleTablet');
+        if (darkModeToggleTablet) {
+            darkModeToggleTablet.addEventListener('click', toggleDarkMode);
+        }
+        
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+        }
+        
+        // Tablet menu toggle
+        if (tabletMenuBtn && tabletMenu) {
+            tabletMenuBtn.addEventListener('click', () => {
+                tabletMenu.classList.toggle('hidden');
+                if (tabletMenu.classList.contains('hidden')) {
+                    tabletMenuIcon.classList.remove('fa-times');
+                    tabletMenuIcon.classList.add('fa-bars');
+                } else {
+                    tabletMenuIcon.classList.remove('fa-bars');
+                    tabletMenuIcon.classList.add('fa-times');
+                }
+            });
+            
+            // Close menu when clicking on a link
+            tabletMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    tabletMenu.classList.add('hidden');
+                    tabletMenuIcon.classList.remove('fa-times');
+                    tabletMenuIcon.classList.add('fa-bars');
+                });
+            });
+        }
+    </script>
+
+    <!-- MAIN CONTENT REMOVED - ONLY NAVBAR AND FOOTER REMAIN -->
+    <!-- (All maps, branch cards, hero sections, location finder, and interactive elements have been removed as requested) -->
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <a href="index.html" class="flex items-center gap-2 mb-4">
+                        <img src="Assets/MTC%20LOGO.webp" alt="MTC Logo" class="h-10 w-auto object-contain">
+                        <span class="font-bold text-lg text-white">Maria Theresa Commercial Inc.</span>
+                    </a>
+                    <p class="text-sm text-white/80 leading-relaxed">
+                        Your Partner for Better Vision. Serving healthcare providers since 1969 with quality optical and medical equipment.
+                    </p>
+                    <div class="flex gap-4 mt-4">
+                        <a href="#" class="text-[#87ADD0] hover:text-white transition"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-[#87ADD0] hover:text-white transition"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="text-[#87ADD0] hover:text-white transition"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h6 class="text-white font-semibold mb-4">Quick Links</h6>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="index.html" class="text-white/70 hover:text-white transition">Home</a></li>
+                        <li><a href="about.html" class="text-white/70 hover:text-white transition">About Us</a></li>
+                        <li><a href="products.html" class="text-white/70 hover:text-white transition">Products</a></li>
+                        <li><a href="location.html" class="text-white/70 hover:text-white transition">Branches</a></li>
+                        <li><a href="contact_us.html" class="text-white/70 hover:text-white transition">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h6 class="text-white font-semibold mb-4">Products</h6>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="products.html" class="text-white/70 hover:text-white transition">Ophthalmology</a></li>
+                        <li><a href="products.html" class="text-white/70 hover:text-white transition">Optical Instruments</a></li>
+                        <li><a href="products.html" class="text-white/70 hover:text-white transition">ENT Equipment</a></li>
+                        <li><a href="products.html" class="text-white/70 hover:text-white transition">Hospital Supplies</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h6 class="text-white font-semibold mb-4">Contact Us</h6>
+                    <ul class="space-y-2 text-sm text-white/70">
+                        <li class="flex items-center gap-2"><i class="fas fa-phone text-[#87ADD0]"></i> (02) 8123 4567</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-envelope text-[#87ADD0]"></i> info@mtcph.com</li>
+                        <li class="flex items-start gap-2"><i class="fas fa-map-marker-alt text-[#87ADD0] mt-1"></i> <span>OHI Bldg., 179 Yakal St., Makati City</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-white/10 mt-8 pt-6 text-center">
+                <p class="text-xs text-white/50">© 2026 MTC Opto-Medicine, Inc. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AI ASSISTANT INTEGRATION -->
+    <script src="AI/ai-assistant-loader.js"></script>
+
+    <style>
+        .input-focus-effect:focus { box-shadow: 0 0 0 3px rgba(22,68,135,0.15); border-color: #164487; }
+        .contact-card, .branch-card { cursor: default; }
+        #formStatus { transition: all 0.2s; }
+    </style>
+</body>
+</html>

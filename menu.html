@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>MTC Mega Menu - Standalone Component</title>
+    <!-- Tailwind CSS v3 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            background: #f8fafc;
+            min-height: 100vh;
+        }
+
+        /* Demo header to show mega menu in context */
+        .demo-header {
+            background: white;
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 0 2rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.25rem;
+            color: #164487;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .logo img {
+            height: 40px;
+            width: auto;
+            object-fit: contain;
+        }
+        
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .logo-text span:first-child {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #1a2c3e;
+        }
+        
+        .logo-text span:last-child {
+            font-size: 0.7rem;
+            color: #6b7280;
+            letter-spacing: 0.5px;
+        }
+
+        /* ================= MEGA MENU STYLES ================= */
+        .products-dropdown {
+            position: static;
+        }
+
+        .products-trigger {
+            text-decoration: none;
+            color: #164487;
+            font-weight: 600;
+            padding-bottom: 4px;
+            border-bottom: 2px solid #164487;
+            transition: color 0.2s;
+            cursor: pointer;
+        }
+
+        .products-trigger:hover {
+            color: #2c7da0;
+        }
+
+        .mega-menu-wrapper {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: #ffffff;
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.12), 0 4px 12px rgba(0, 0, 0, 0.05);
+            padding: 2rem 2rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.25s ease;
+            z-index: 1000;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            border-radius: 0;
+        }
+
+        .products-dropdown:hover .mega-menu-wrapper {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .mega-grid {
+            display: flex;
+            gap: 2.5rem;
+            justify-content: center;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .mega-column {
+            min-width: 190px;
+        }
+
+        .mega-column h4 {
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 1.2rem;
+            color: #1a2c3e;
+            letter-spacing: -0.2px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .mega-column h4::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 30px;
+            height: 2px;
+            background: #2c7da0;
+            border-radius: 2px;
+        }
+
+        .mega-column h4 a {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #1a2c3e;
+            text-decoration: none;
+        }
+
+        .mega-column ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .mega-column ul li {
+            margin-bottom: 0.7rem;
+            position: relative;
+        }
+
+        .mega-column ul li a {
+            font-size: 0.85rem;
+            color: #4a5568;
+            text-decoration: none;
+            transition: all 0.2s;
+            white-space: nowrap;
+            display: block;
+            padding: 4px 0;
+            font-weight: 450;
+        }
+
+        .mega-column ul li a:hover {
+            color: #2c7da0;
+            transform: translateX(4px);
+        }
+
+        /* Secondary Flyout Panel */
+        .has-flyout {
+            position: relative;
+        }
+
+        .flyout-panel {
+            position: absolute;
+            top: -12px;
+            left: 100%;
+            margin-left: 12px;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.1);
+            padding: 0.9rem 1.2rem;
+            min-width: 210px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            transform: translateX(-6px);
+            z-index: 1002;
+            border-radius: 0;
+            border: 1px solid rgba(44, 125, 160, 0.15);
+        }
+
+        .has-flyout:hover .flyout-panel {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(0);
+        }
+
+        .flyout-panel ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .flyout-panel ul li {
+            margin-bottom: 0.6rem;
+        }
+
+        .flyout-panel ul li:last-child {
+            margin-bottom: 0;
+        }
+
+        .flyout-panel ul li a {
+            font-size: 0.8rem;
+            color: #2d3748;
+            text-decoration: none;
+            display: block;
+            padding: 6px 10px;
+            transition: all 0.2s;
+            white-space: nowrap;
+            border-radius: 0;
+            font-weight: 450;
+        }
+
+        .flyout-panel ul li a:hover {
+            background: rgba(44, 125, 160, 0.08);
+            color: #2c7da0;
+            transform: translateX(3px);
+        }
+
+        /* Dark Mode Support for Mega Menu */
+        body.dark-mode .demo-header {
+            background: #1e293b !important;
+            border-bottom-color: #334155 !important;
+        }
+
+        body.dark-mode .logo-text span:first-child {
+            color: #e2e8f0 !important;
+        }
+
+        body.dark-mode .logo-text span:last-child {
+            color: #94a3b8 !important;
+        }
+
+        body.dark-mode .products-trigger {
+            color: #93c5fd !important;
+        }
+
+        body.dark-mode .mega-menu-wrapper {
+            background: #1e293b !important;
+            border-top-color: #334155 !important;
+            border-bottom-color: #334155 !important;
+        }
+
+        body.dark-mode .mega-column h4,
+        body.dark-mode .mega-column h4 a {
+            color: #e2e8f0 !important;
+        }
+
+        body.dark-mode .mega-column ul li a {
+            color: #94a3b8 !important;
+        }
+
+        body.dark-mode .mega-column ul li a:hover {
+            color: #60a5fa !important;
+        }
+
+        body.dark-mode .flyout-panel {
+            background: #1e293b !important;
+            border-color: #334155 !important;
+        }
+
+        body.dark-mode .flyout-panel ul li a {
+            color: #94a3b8 !important;
+        }
+
+        body.dark-mode .flyout-panel ul li a:hover {
+            background: rgba(96, 165, 250, 0.1) !important;
+            color: #60a5fa !important;
+        }
+
+        /* Dark Mode Toggle Button */
+        .dark-mode-toggle {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: #4a5568;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .dark-mode-toggle:hover {
+            background: #e2e8f0;
+        }
+
+        body.dark-mode .dark-mode-toggle {
+            color: #e2e8f0;
+        }
+
+        body.dark-mode .dark-mode-toggle:hover {
+            background: #334155;
+        }
+
+        /* Demo content */
+        .demo-content {
+            max-width: 1280px;
+            margin: 2rem auto;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .demo-content h1 {
+            font-size: 2rem;
+            color: #1a2c3e;
+            margin-bottom: 1rem;
+        }
+
+        body.dark-mode .demo-content h1 {
+            color: #e2e8f0;
+        }
+
+        .demo-content p {
+            color: #4a5568;
+        }
+
+        body.dark-mode .demo-content p {
+            color: #94a3b8;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .products-dropdown {
+                position: static;
+            }
+            
+            .mega-menu-wrapper {
+                position: static;
+                flex-direction: column;
+                padding: 1.2rem;
+                margin-top: 0.8rem;
+                box-shadow: none;
+                background: #f8fafc;
+                display: none;
+                width: 100%;
+                border: 1px solid #e2e8f0;
+                border-radius: 0;
+            }
+            
+            .products-dropdown.active .mega-menu-wrapper {
+                display: block;
+            }
+            
+            .mega-grid {
+                flex-direction: column;
+                gap: 1.2rem;
+            }
+            
+            .has-flyout {
+                position: relative;
+            }
+            
+            .flyout-panel {
+                position: static;
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+                box-shadow: none;
+                background: transparent;
+                backdrop-filter: none;
+                padding-left: 1rem;
+                margin-top: 0.4rem;
+                margin-left: 0;
+                display: none;
+                min-width: auto;
+                border-radius: 0;
+                border: none;
+            }
+            
+            .has-flyout.active .flyout-panel {
+                display: block;
+            }
+            
+            .has-flyout > a::after {
+                content: " ▼";
+                font-size: 10px;
+            }
+            
+            .mobile-trigger {
+                cursor: pointer;
+            }
+            
+            .desktop-nav-links {
+                display: none !important;
+            }
+            
+            .mobile-menu-btn {
+                display: block !important;
+            }
+        }
+        
+        @media (min-width: 1025px) {
+            .desktop-nav-links {
+                display: flex !important;
+            }
+            .mobile-menu-btn {
+                display: none !important;
+            }
+            .mobile-menu-panel {
+                display: none !important;
+            }
+        }
+        
+        .mobile-menu-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #164487;
+        }
+        
+        .mobile-menu-panel {
+            position: fixed;
+            top: 70px;
+            left: 0;
+            right: 0;
+            background: white;
+            z-index: 99;
+            padding: 1rem;
+            border-top: 1px solid #e2e8f0;
+            max-height: calc(100vh - 70px);
+            overflow-y: auto;
+        }
+        
+        body.dark-mode .mobile-menu-panel {
+            background: #1e293b;
+            border-top-color: #334155;
+        }
+        
+        .mobile-menu-panel a {
+            display: block;
+            padding: 0.75rem;
+            text-decoration: none;
+            color: #4a5568;
+            border-radius: 8px;
+        }
+        
+        body.dark-mode .mobile-menu-panel a {
+            color: #cbd5e1;
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER WITH MEGA MENU - EXTRACTED CODE -->
+    <div class="demo-header">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="https://placehold.co/50x50/164487/white?text=MTC" alt="MTC Logo">
+                <div class="logo-text">
+                    <span>Maria Theresa Commercial Inc.</span>
+                    <span>Opto-Medic</span>
+                </div>
+            </div>
+            
+            <!-- Desktop Navigation with Mega Menu -->
+            <nav class="desktop-nav-links" style="display: flex; gap: 2rem; align-items: center;">
+                <a href="#" style="text-decoration: none; color: #4a5568; font-weight: 500;">Home</a>
+                <a href="#" style="text-decoration: none; color: #4a5568; font-weight: 500;">About</a>
+                <a href="#" style="text-decoration: none; color: #4a5568; font-weight: 500;">Partners</a>
+                
+                <!-- ================= MEGA MENU DROPDOWN ================= -->
+                <div class="products-dropdown">
+                    <a href="#" class="products-trigger" style="text-decoration: none;">Products</a>
+                    <div class="mega-menu-wrapper">
+                        <div class="mega-grid">
+                            <!-- Column 1: Ophthalmology Equipment -->
+                            <div class="mega-column">
+                                <h4><a href="#">Ophthalmology Equipment</a></h4>
+                                <ul>
+                                    <li class="has-flyout">
+                                        <a href="#">Diagnostics</a>
+                                        <div class="flyout-panel">
+                                            <ul>
+                                                <li><a href="#">Posterior/Anterior Imaging</a></li>
+                                                <li><a href="#">Diagnostics Ultrasound</a></li>
+                                                <li><a href="#">Slit Lamp</a></li>
+                                            </ul>
+                                        </div>
+                                    </li>
+                                    <li class="has-flyout">
+                                        <a href="#">Lasers</a>
+                                        <div class="flyout-panel">
+                                            <ul>
+                                                <li><a href="#">YAG/SLT Lasers</a></li>
+                                                <li><a href="#">Retina Lasers</a></li>
+                                            </ul>
+                                        </div>
+                                    </li>
+                                    <li class="has-flyout">
+                                        <a href="#">Surgery</a>
+                                        <div class="flyout-panel">
+                                            <ul>
+                                                <li><a href="#">Surgical Microscopes</a></li>
+                                                <li><a href="#">Surgical Equipment</a></li>
+                                            </ul>
+                                        </div>
+                                    </li>
+                                    <li class="has-flyout">
+                                        <a href="#">Basic Equipment</a>
+                                        <div class="flyout-panel">
+                                            <ul>
+                                                <li><a href="#">Autorefractors</a></li>
+                                                <li><a href="#">Slit Lamps</a></li>
+                                                <li><a href="#">Perimeters</a></li>
+                                                <li><a href="#">Tonometers</a></li>
+                                                <li><a href="#">Loupes/Ophthalmoscope</a></li>
+                                                <li><a href="#">Lenses</a></li>
+                                            </ul>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <!-- Column 2: ENT Instruments -->
+                            <div class="mega-column">
+                                <h4><a href="#">ENT Instruments</a></h4>
+                                <ul>
+                                    <li><a href="#">PENTAX</a></li>
+                                    <li><a href="#">CHAMMED</a></li>
+                                    <li><a href="#">KAPS</a></li>
+                                    <li><a href="#">OUMAN</a></li>
+                                </ul>
+                            </div>
+
+                            <!-- Column 3: Optical Instruments -->
+                            <div class="mega-column">
+                                <h4><a href="#">Optical Instruments</a></h4>
+                                <ul>
+                                    <li><a href="#">AutoRefractors</a></li>
+                                    <li><a href="#">Slit Lamps</a></li>
+                                    <li><a href="#">Perimeters</a></li>
+                                    <li><a href="#">Tonometers</a></li>
+                                    <li><a href="#">Loupes/Ophthalmoscope</a></li>
+                                    <li><a href="#">Refraction</a></li>
+                                </ul>
+                            </div>
+
+                            <!-- Column 4: Ophthalmic Lenses & Eyewear -->
+                            <div class="mega-column">
+                                <h4><a href="#">Ophthalmic Lenses & Eyewear</a></h4>
+                                <ul>
+                                    <li><a href="#">Ophthalmic Lenses</a></li>
+                                    <li><a href="#">Eyewear</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- ================= END MEGA MENU ================= -->
+                
+                <a href="#" style="text-decoration: none; color: #4a5568; font-weight: 500;">Branches</a>
+                <a href="#" style="text-decoration: none; color: #4a5568; font-weight: 500;">Contact</a>
+            </nav>
+            
+            <!-- Dark Mode Toggle & Mobile Menu Button -->
+            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                <button class="dark-mode-toggle" id="darkModeToggle">
+                    <i class="fas fa-sun"></i>
+                    <i class="fas fa-moon" style="display: none;"></i>
+                </button>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Mobile Menu Panel -->
+    <div class="mobile-menu-panel hidden" id="mobileMenuPanel">
+        <a href="#">Home</a>
+        <a href="#">About</a>
+        <a href="#">Partners</a>
+        <a href="#" id="mobileProductsTrigger">Products <i class="fas fa-chevron-down"></i></a>
+        <div id="mobileMegaMenu" style="padding-left: 1rem; margin-top: 0.5rem; display: none;">
+            <div style="margin-bottom: 1rem;">
+                <a href="#" style="font-weight: 700;">Ophthalmology Equipment</a>
+                <div style="padding-left: 1rem;">
+                    <a href="#">Diagnostics</a>
+                    <a href="#">Lasers</a>
+                    <a href="#">Surgery</a>
+                    <a href="#">Basic Equipment</a>
+                </div>
+            </div>
+            <div style="margin-bottom: 1rem;">
+                <a href="#" style="font-weight: 700;">ENT Instruments</a>
+                <div style="padding-left: 1rem;">
+                    <a href="#">PENTAX</a>
+                    <a href="#">CHAMMED</a>
+                    <a href="#">KAPS</a>
+                    <a href="#">OUMAN</a>
+                </div>
+            </div>
+            <div style="margin-bottom: 1rem;">
+                <a href="#" style="font-weight: 700;">Optical Instruments</a>
+                <div style="padding-left: 1rem;">
+                    <a href="#">AutoRefractors</a>
+                    <a href="#">Slit Lamps</a>
+                    <a href="#">Perimeters</a>
+                    <a href="#">Tonometers</a>
+                </div>
+            </div>
+            <div>
+                <a href="#" style="font-weight: 700;">Ophthalmic Lenses & Eyewear</a>
+            </div>
+        </div>
+        <a href="#">Branches</a>
+        <a href="#">Contact</a>
+    </div>
+
+    <!-- Demo Content -->
+    <div class="demo-content">
+        <h1>Mega Menu Dropdown Component</h1>
+        <p>Hover over <strong>"Products"</strong> in the navigation bar above to see the mega menu.</p>
+        <p style="margin-top: 1rem;">The mega menu includes 4 columns with flyout sub-menus on the first column.</p>
+        <p style="margin-top: 1rem;">On mobile/tablet (below 1024px), click to expand the menu.</p>
+        <p style="margin-top: 1rem; font-size: 0.9rem; color: #6b7280;">
+            <i class="fas fa-code"></i> This is the complete extracted mega menu code from your original UI.
+        </p>
+    </div>
+
+    <script>
+        // ================= DARK MODE TOGGLE =================
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const body = document.body;
+        const sunIcon = darkModeToggle.querySelector('.fa-sun');
+        const moonIcon = darkModeToggle.querySelector('.fa-moon');
+        
+        function updateDarkModeIcons(isDark) {
+            if (isDark) {
+                sunIcon.style.display = 'none';
+                moonIcon.style.display = 'block';
+            } else {
+                sunIcon.style.display = 'block';
+                moonIcon.style.display = 'none';
+            }
+        }
+        
+        const savedDarkMode = localStorage.getItem('darkMode');
+        if (savedDarkMode === 'true') {
+            body.classList.add('dark-mode');
+            updateDarkModeIcons(true);
+        }
+        
+        darkModeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+            const isDark = body.classList.contains('dark-mode');
+            localStorage.setItem('darkMode', isDark);
+            updateDarkModeIcons(isDark);
+        });
+        
+        // ================= MOBILE MENU TOGGLE =================
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenuPanel = document.getElementById('mobileMenuPanel');
+        const mobileProductsTrigger = document.getElementById('mobileProductsTrigger');
+        const mobileMegaMenu = document.getElementById('mobileMegaMenu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenuPanel.classList.toggle('hidden');
+        });
+        
+        mobileProductsTrigger.addEventListener('click', (e) => {
+            e.preventDefault();
+            if (mobileMegaMenu.style.display === 'none') {
+                mobileMegaMenu.style.display = 'block';
+            } else {
+                mobileMegaMenu.style.display = 'none';
+            }
+        });
+        
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(event) {
+            if (mobileMenuPanel && !mobileMenuPanel.classList.contains('hidden')) {
+                const isClickInsideMenu = mobileMenuPanel.contains(event.target);
+                const isClickOnButton = mobileMenuBtn && mobileMenuBtn.contains(event.target);
+                
+                if (!isClickInsideMenu && !isClickOnButton) {
+                    mobileMenuPanel.classList.add('hidden');
+                }
+            }
+        });
+        
+        // ================= MEGA MENU RESPONSIVE (from your original code) =================
+        const productsDropdown = document.querySelector('.products-dropdown');
+        
+        function initMegaMenu() {
+            if (window.innerWidth <= 1024 && productsDropdown) {
+                const productsLink = productsDropdown.querySelector('.products-trigger');
+                productsLink.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    productsDropdown.classList.toggle('active');
+                });
+            }
+        }
+        
+        function initFlyouts() {
+            const flyoutItems = document.querySelectorAll('.has-flyout');
+            if (window.innerWidth <= 1024) {
+                flyoutItems.forEach(item => {
+                    const link = item.querySelector('> a');
+                    link.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        item.classList.toggle('active');
+                    });
+                });
+            }
+        }
+        
+        initMegaMenu();
+        initFlyouts();
+        
+        // Handle window resize - reinitialize mobile listeners
+        window.addEventListener('resize', function() {
+            const isMobile = window.innerWidth <= 1024;
+            const productsDropdownEl = document.querySelector('.products-dropdown');
+            const flyoutItemsEl = document.querySelectorAll('.has-flyout');
+            
+            if (isMobile && productsDropdownEl) {
+                const productsLink = productsDropdownEl.querySelector('.products-trigger');
+                productsLink.removeEventListener('click', function() {});
+                productsLink.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    productsDropdownEl.classList.toggle('active');
+                });
+                
+                flyoutItemsEl.forEach(item => {
+                    const link = item.querySelector('> a');
+                    link.removeEventListener('click', function() {});
+                    link.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        item.classList.toggle('active');
+                    });
+                });
+            }
+        });
+        
+        console.log('✅ Mega menu component loaded successfully!');
+        console.log('✅ Features: hover-to-open on desktop, click-to-open on mobile, flyout sub-menus, dark mode support');
+    </script>
+</body>
+</html>

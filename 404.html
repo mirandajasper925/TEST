@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>MTC | Page Not Found – 404 Error</title>
+    <link rel="icon" type="image/x-icon" href="Assets/MTC LOGO.ico">
+    <!-- Pre-load dark mode to prevent flash -->
+    <script>
+        if (localStorage.getItem('darkMode') === 'true') {
+            document.documentElement.classList.add('dark-mode');
+        }
+    </script>
+    <!-- Tailwind CSS v3 + Font Awesome Icons + Google Fonts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Leaflet CSS + JS (for contact map, kept for consistency but not used on 404) -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Bootstrap 5 CSS + Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Inter', 'Plus Jakarta Sans', system-ui, sans-serif;
+        }
+        /* Light scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a0aec0;
+        }
+        .contact-card {
+            transition: all 0.25s ease;
+        }
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 30px -12px rgba(0,0,0,0.15);
+        }
+        .input-focus-effect:focus {
+            box-shadow: 0 0 0 4px rgba(190, 18, 31, 0.15);
+            border-color: #b21f1f;
+            outline: none;
+        }
+        .submit-btn {
+            background: linear-gradient(105deg, #164487 0%, #87ADD0 100%);
+            transition: all 0.2s ease;
+        }
+        .submit-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 12px 20px -8px rgba(22,68,135,0.4);
+        }
+        .leaflet-popup-content-wrapper {
+            border-radius: 1rem;
+            font-family: 'Inter', sans-serif;
+        }
+        .footer {
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 4rem 0 2rem 0;
+        }
+        .footer a {
+            text-decoration: none;
+        }
+        .custom-marker {
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+        }
+        /* Dark Mode Styles */
+        body.dark-mode {
+            background: #0f172a !important;
+            color: #e2e8f0 !important;
+        }
+        body.dark-mode * {
+            border-color: #334155 !important;
+        }
+        body.dark-mode .bg-gradient-to-br {
+            background: linear-gradient(to br, #1e293b, #0f172a) !important;
+        }
+        body.dark-mode header {
+            background: rgba(30, 41, 59, 0.95) !important;
+            border-bottom-color: #334155 !important;
+        }
+        body.dark-mode header a,
+        body.dark-mode header nav a {
+            color: #cbd5e1 !important;
+        }
+        body.dark-mode header a:hover,
+        body.dark-mode header nav a:hover {
+            color: #87ADD0 !important;
+        }
+        body.dark-mode header .text-gray-600 {
+            color: #cbd5e1 !important;
+        }
+        body.dark-mode header .text-gray-500 {
+            color: #94a3b8 !important;
+        }
+        /* Main Content Dark Mode - All Text */
+        body.dark-mode main,
+        body.dark-mode main * {
+            color: #e2e8f0 !important;
+        }
+        body.dark-mode main h1,
+        body.dark-mode main h2,
+        body.dark-mode main h3,
+        body.dark-mode main h4,
+        body.dark-mode main h5,
+        body.dark-mode main h6 {
+            color: #f1f5f9 !important;
+        }
+        body.dark-mode main p,
+        body.dark-mode main span,
+        body.dark-mode main li,
+        body.dark-mode main label,
+        body.dark-mode main div {
+            color: #cbd5e1 !important;
+        }
+        body.dark-mode main a {
+            color: #60a5fa !important;
+        }
+        body.dark-mode main a:hover {
+            color: #93c5fd !important;
+        }
+        body.dark-mode .contact-card,
+        body.dark-mode .form-container {
+            background: #1e293b !important;
+            border-color: #334155 !important;
+        }
+        body.dark-mode .contact-card h3,
+        body.dark-mode .form-container h2,
+        body.dark-mode .form-container h3 {
+            color: #f1f5f9 !important;
+        }
+        body.dark-mode .contact-card p,
+        body.dark-mode .contact-card a,
+        body.dark-mode .form-container label {
+            color: #cbd5e1 !important;
+        }
+        body.dark-mode input,
+        body.dark-mode textarea,
+        body.dark-mode select {
+            background: #1e293b !important;
+            border-color: #334155 !important;
+            color: #e2e8f0 !important;
+        }
+        body.dark-mode input:focus,
+        body.dark-mode textarea:focus,
+        body.dark-mode select:focus {
+            border-color: #87ADD0 !important;
+        }
+        body.dark-mode .mobile-menu-bg {
+            background: #1e293b !important;
+            border-top-color: #334155 !important;
+        }
+        body.dark-mode .mobile-menu-bg a {
+            color: #cbd5e1 !important;
+        }
+        body.dark-mode #tabletMenu {
+            background: #1e293b !important;
+            border-top-color: #334155 !important;
+        }
+        body.dark-mode #tabletMenu a {
+            color: #cbd5e1 !important;
+        }
+        body.dark-mode .footer {
+            background: #020617 !important;
+        }
+        body.dark-mode .footer h6 {
+            color: #ffffff !important;
+        }
+        body.dark-mode .footer a {
+            color: #94a3b8 !important;
+        }
+        body.dark-mode .footer a:hover {
+            color: #87ADD0 !important;
+        }
+        body.dark-mode .footer p,
+        body.dark-mode .footer span,
+        body.dark-mode .footer li {
+            color: #ffffff !important;
+        }
+        /* All Text Color Classes */
+        body.dark-mode .text-gray-800,
+        body.dark-mode .text-gray-700 {
+            color: #f1f5f9 !important;
+        }
+        body.dark-mode .text-gray-600,
+        body.dark-mode .text-gray-500 {
+            color: #94a3b8 !important;
+        }
+        body.dark-mode .text-gray-400,
+        body.dark-mode .text-gray-300 {
+            color: #9ca3af !important;
+        }
+        body.dark-mode .text-gray-200,
+        body.dark-mode .text-gray-100 {
+            color: #e5e7eb !important;
+        }
+        body.dark-mode .text-rose-500,
+        body.dark-mode .text-rose-600 {
+            color: #87ADD0 !important;
+        }
+        body.dark-mode .text-blue-600,
+        body.dark-mode .text-blue-500 {
+            color: #60a5fa !important;
+        }
+        body.dark-mode .text-emerald-600,
+        body.dark-mode .text-emerald-500 {
+            color: #34d399 !important;
+        }
+        body.dark-mode .text-amber-600,
+        body.dark-mode .text-amber-500 {
+            color: #fbbf24 !important;
+        }
+        body.dark-mode .text-purple-600,
+        body.dark-mode .text-purple-500 {
+            color: #a78bfa !important;
+        }
+        body.dark-mode .text-teal-600,
+        body.dark-mode .text-teal-500 {
+            color: #2dd4bf !important;
+        }
+        body.dark-mode .text-slate-600,
+        body.dark-mode .text-slate-500 {
+            color: #94a3b8 !important;
+        }
+        body.dark-mode .text-slate-800,
+        body.dark-mode .text-slate-700 {
+            color: #cbd5e1 !important;
+        }
+        body.dark-mode .text-indigo-600,
+        body.dark-mode .text-indigo-500 {
+            color: #818cf8 !important;
+        }
+        body.dark-mode .text-red-600,
+        body.dark-mode .text-red-500 {
+            color: #f87171 !important;
+        }
+        body.dark-mode .text-orange-600,
+        body.dark-mode .text-orange-500 {
+            color: #fb923c !important;
+        }
+        body.dark-mode .text-cyan-600,
+        body.dark-mode .text-cyan-500 {
+            color: #22d3ee !important;
+        }
+        body.dark-mode .text-pink-600,
+        body.dark-mode .text-pink-500 {
+            color: #87ADD0 !important;
+        }
+        body.dark-mode .text-yellow-600,
+        body.dark-mode .text-yellow-500 {
+            color: #facc15 !important;
+        }
+        body.dark-mode .text-green-600,
+        body.dark-mode .text-green-500 {
+            color: #4ade80 !important;
+        }
+        /* Background Classes */
+        body.dark-mode .bg-white {
+            background: #1e293b !important;
+        }
+        body.dark-mode .bg-gray-50,
+        body.dark-mode .bg-gray-100,
+        body.dark-mode .bg-gray-200 {
+            background: #1e293b !important;
+        }
+        body.dark-mode .border-gray-200,
+        body.dark-mode .border-gray-300 {
+            border-color: #334155 !important;
+        }
+        body.dark-mode .bg-rose-50,
+        body.dark-mode .bg-rose-100 {
+            background: rgba(244, 63, 94, 0.1) !important;
+        }
+        body.dark-mode .bg-blue-50,
+        body.dark-mode .bg-blue-100 {
+            background: rgba(59, 130, 246, 0.1) !important;
+        }
+        body.dark-mode .bg-emerald-50,
+        body.dark-mode .bg-emerald-100 {
+            background: rgba(16, 185, 129, 0.1) !important;
+        }
+        body.dark-mode .bg-amber-50,
+        body.dark-mode .bg-amber-100 {
+            background: rgba(245, 158, 11, 0.1) !important;
+        }
+        body.dark-mode .bg-purple-50,
+        body.dark-mode .bg-purple-100 {
+            background: rgba(139, 92, 246, 0.1) !important;
+        }
+        body.dark-mode .bg-teal-50,
+        body.dark-mode .bg-teal-100 {
+            background: rgba(20, 184, 166, 0.1) !important;
+        }
+        body.dark-mode .bg-indigo-50,
+        body.dark-mode .bg-indigo-100 {
+            background: rgba(99, 102, 241, 0.1) !important;
+        }
+        body.dark-mode .bg-slate-50,
+        body.dark-mode .bg-slate-100 {
+            background: #1e293b !important;
+        }
+        /* Dark Mode Toggle Button */
+        .dark-mode-toggle {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+        }
+        .dark-mode-toggle:hover {
+            background: #e2e8f0;
+            transform: scale(1.05);
+        }
+        body.dark-mode .dark-mode-toggle {
+            background: #334155;
+            border-color: #475569;
+            color: #fbbf24;
+        }
+        body.dark-mode .dark-mode-toggle:hover {
+            background: #475569;
+        }
+        .dark-mode-toggle i {
+            font-size: 1.1rem;
+            transition: transform 0.3s ease;
+        }
+        .dark-mode-toggle:hover i {
+            transform: rotate(15deg);
+        }
+        .dark-mode-toggle .moon-icon,
+        .dark-mode-toggle-mobile .moon-icon {
+            display: none;
+        }
+        body.dark-mode .dark-mode-toggle .sun-icon,
+        body.dark-mode .dark-mode-toggle-mobile .sun-icon {
+            display: none;
+        }
+        body.dark-mode .dark-mode-toggle .moon-icon,
+        body.dark-mode .dark-mode-toggle-mobile .moon-icon {
+            display: block;
+        }
+        /* Mobile Dark Mode Toggle */
+        .dark-mode-toggle-mobile {
+            border-radius: 10px;
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+        }
+        .dark-mode-toggle-mobile:hover {
+            background: #e2e8f0;
+        }
+        body.dark-mode .dark-mode-toggle-mobile {
+            background: #334155;
+            border-color: #475569;
+        }
+        body.dark-mode .dark-mode-toggle-mobile:hover {
+            background: #475569;
+        }
+        /* Page Loader */
+        .page-loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 99999;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+        .page-loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+        body.dark-mode .page-loader {
+            background: rgba(15, 23, 42, 0.95);
+        }
+        .loader {
+            --c:no-repeat linear-gradient(#164487 0 0);
+            background: 
+                var(--c),var(--c),var(--c),
+                var(--c),var(--c),var(--c),
+                var(--c),var(--c),var(--c);
+            background-size: 16px 16px;
+            animation: 
+                l32-1 1s infinite,
+                l32-2 1s infinite;
+        }
+        body.dark-mode .loader {
+            --c:no-repeat linear-gradient(#87ADD0 0 0);
+            background: 
+                var(--c),var(--c),var(--c),
+                var(--c),var(--c),var(--c),
+                var(--c),var(--c),var(--c);
+            background-size: 16px 16px;
+        }
+        @keyframes l32-1 {
+            0%,100% {width:45px;height: 45px}
+            35%,65% {width:65px;height: 65px}
+        }
+        @keyframes l32-2 {
+            0%,40%  {background-position: 0 0,0 50%, 0 100%,50% 100%,100% 100%,100% 50%,100% 0,50% 0,  50% 50% }
+            60%,100%{background-position: 0 50%, 0 100%,50% 100%,100% 100%,100% 50%,100% 0,50% 0,0 0,  50% 50% }
+        }
+
+        /* 404 specific animations */
+        .error-code {
+            font-size: 8rem;
+            line-height: 1;
+            background: linear-gradient(135deg, #164487 0%, #87ADD0 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        body.dark-mode .error-code {
+            background: linear-gradient(135deg, #87ADD0 0%, #cbd5e1 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+        }
+        .float-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .glow-hover {
+            transition: all 0.3s ease;
+        }
+        .glow-hover:hover {
+            box-shadow: 0 20px 35px -12px rgba(22,68,135,0.3);
+            transform: translateY(-4px);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-50 to-gray-100 antialiased">
+
+    <!-- Page Loader -->
+    <div class="page-loader" id="pageLoader">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Responsive Navbar (exactly same as original) -->
+    <header class="bg-white/95 backdrop-blur-md shadow-sm sticky top-0 z-50 border-b border-gray-200/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 lg:h-20">
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center gap-2 lg:gap-3">
+                    <img src="Assets/MTC%20LOGO.webp" alt="MTC Logo" class="h-9 sm:h-11 lg:h-14 w-auto object-contain">
+                    <div class="hidden sm:flex sm:flex-col">
+                        <span class="font-bold text-sm sm:text-base lg:text-xl tracking-tight leading-tight text-gray-800">Maria Theresa Commercial Inc.</span>
+                        <span class="text-[8px] sm:text-[9px] lg:text-[10px] text-gray-500 uppercase tracking-wider">Opto-Medicine Inc.</span>
+                    </div>
+                </a>
+                
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center gap-8">
+                    <a href="index.html" class="text-base font-medium text-gray-600 hover:text-[#164487] transition-colors">Home</a>
+                    <a href="about.html" class="text-base font-medium text-gray-600 hover:text-[#164487] transition-colors">About</a>
+                    <a href="partners.html" class="text-base font-medium text-gray-600 hover:text-[#164487] transition-colors">Partners</a>
+                    <a href="products.html" class="text-base font-medium text-gray-600 hover:text-[#164487] transition-colors">Products</a>
+                    <a href="location.html" class="text-base font-medium text-gray-600 hover:text-[#164487] transition-colors">Branches</a>
+                    <a href="contact_us.html" class="text-base font-medium text-gray-600 hover:text-[#164487] transition-colors">Contact</a>
+                </nav>
+
+                <!-- Tablet View: Hamburger Menu + Dark Mode Toggle -->
+                <div class="hidden md:flex lg:hidden items-center gap-2">
+                    <button class="dark-mode-toggle-mobile flex items-center justify-center w-10 h-10 text-gray-600 hover:text-[#164487] transition-colors" id="darkModeToggleTablet" title="Toggle Dark Mode">
+                        <i class="fas fa-sun sun-icon text-amber-500"></i>
+                        <i class="fas fa-moon moon-icon text-yellow-400"></i>
+                    </button>
+                    <button class="flex items-center justify-center w-10 h-10 text-gray-600 hover:text-[#164487] transition-colors" id="tabletMenuBtn" aria-label="Toggle menu">
+                        <i class="fas fa-bars text-xl" id="tabletMenuIcon"></i>
+                    </button>
+                </div>
+                
+                <!-- Mobile View -->
+                <div class="md:hidden flex items-center gap-2">
+                    <button class="dark-mode-toggle-mobile flex items-center justify-center w-10 h-10 text-gray-600 hover:text-[#164487] transition-colors" id="darkModeToggleMobile" title="Toggle Dark Mode">
+                        <i class="fas fa-sun sun-icon text-amber-500"></i>
+                        <i class="fas fa-moon moon-icon text-yellow-400"></i>
+                    </button>
+                    <button class="flex items-center justify-center h-10 text-gray-600 hover:text-[#164487] transition-colors text-sm font-medium" id="mobileMenuBtn" aria-label="Toggle menu">
+                        <i class="fas fa-bars text-xl" id="mobileMenuIcon"></i>
+                    </button>
+                </div>
+                
+                <!-- Desktop Dark Mode Toggle -->
+                <button class="dark-mode-toggle ml-2 hidden lg:block" id="darkModeToggle" title="Toggle Dark Mode">
+                    <i class="fas fa-sun sun-icon text-amber-500"></i>
+                    <i class="fas fa-moon moon-icon text-yellow-400"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Navigation Dropdown -->
+        <div class="md:hidden hidden bg-white border-t border-gray-100 shadow-lg mobile-menu-bg" id="mobileMenu">
+            <nav class="flex flex-col py-3 px-4 max-w-7xl mx-auto">
+                <a href="index.html" class="py-3 px-3 text-base font-medium text-gray-600 hover:text-[#164487] hover:bg-[#164487]/5 rounded-lg transition-colors">Home</a>
+                <a href="about.html" class="py-3 px-3 text-base font-medium text-gray-600 hover:text-[#164487] hover:bg-[#164487]/5 rounded-lg transition-colors">About</a>
+                <a href="products.html" class="py-3 px-3 text-base font-medium text-gray-600 hover:text-[#164487] hover:bg-[#164487]/5 rounded-lg transition-colors">Products</a>
+                <a href="location.html" class="py-3 px-3 text-base font-medium text-gray-600 hover:text-[#164487] hover:bg-[#164487]/5 rounded-lg transition-colors">Branches</a>
+                <a href="contact_us.html" class="py-3 px-3 text-base font-medium text-gray-600 hover:text-[#164487] hover:bg-[#164487]/5 rounded-lg transition-colors">Contact</a>
+            </nav>
+        </div>
+        
+        <!-- Tablet Navigation Dropdown -->
+        <div class="hidden lg:hidden bg-white border-t border-gray-100 shadow-lg" id="tabletMenu">
+            <nav class="flex flex-col py-3 px-4 max-w-7xl mx-auto">
+                <a href="index.html" class="py-3 px-3 text-base font-medium text-gray-600 hover:text-[#164487] hover:bg-[#164487]/5 rounded-lg transition-colors">Home</a>
+                <a href="about.html" class="py-3 px-3 text-base font-medium text-gray-600 hover:text-[#164487] hover:bg-[#164487]/5 rounded-lg transition-colors">About</a>
+                <a href="products.html" class="py-3 px-3 text-base font-medium text-gray-600 hover:text-[#164487] hover:bg-[#164487]/5 rounded-lg transition-colors">Products</a>
+                <a href="location.html" class="py-3 px-3 text-base font-medium text-gray-600 hover:text-[#164487] hover:bg-[#164487]/5 rounded-lg transition-colors">Branches</a>
+                <a href="contact_us.html" class="py-3 px-3 text-base font-medium text-gray-600 hover:text-[#164487] hover:bg-[#164487]/5 rounded-lg transition-colors">Contact</a>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- 404 MAIN CONTENT: Error Section with playful design -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+        <div class="flex flex-col items-center justify-center text-center">
+            <!-- Floating 404 graphic -->
+            <div class="float-animation mb-6 relative">
+                <div class="error-code font-extrabold tracking-tighter">404</div>
+                <div class="absolute -top-4 -right-6 opacity-20 text-7xl"><i class="fas fa-glasses"></i></div>
+                <div class="absolute -bottom-6 -left-8 opacity-10 text-6xl"><i class="fas fa-eye"></i></div>
+            </div>
+            
+            <!-- Error title -->
+            <h1 class="text-3xl md:text-5xl font-bold text-[#164487] mt-2 mb-4">Page not found</h1>
+            <div class="w-24 h-1 bg-gradient-to-r from-[#164487] to-[#87ADD0] rounded-full mb-6"></div>
+            
+            <p class="text-gray-600 text-lg md:text-xl max-w-2xl mx-auto mb-8">
+                Oops! The page you're looking for seems to have wandered off. It might have been moved, renamed, or doesn't exist.
+            </p>
+            
+            <!-- Suggestive illustration (optical/medical theme subtle) -->
+            <div class="flex flex-wrap justify-center gap-4 mb-10">
+                <div class="bg-white/60 backdrop-blur-sm rounded-full px-5 py-2 text-sm font-medium text-[#164487] shadow-sm border border-[#87ADD0]/30">
+                    <i class="fas fa-search mr-2"></i> Check the URL
+                </div>
+                <div class="bg-white/60 backdrop-blur-sm rounded-full px-5 py-2 text-sm font-medium text-[#164487] shadow-sm border border-[#87ADD0]/30">
+                    <i class="fas fa-compass mr-2"></i> Use navigation menu
+                </div>
+                <div class="bg-white/60 backdrop-blur-sm rounded-full px-5 py-2 text-sm font-medium text-[#164487] shadow-sm border border-[#87ADD0]/30">
+                    <i class="fas fa-headset mr-2"></i> Contact support
+                </div>
+            </div>
+            
+            <!-- Action Buttons: Home + Contact -->
+            <div class="flex flex-col sm:flex-row gap-5">
+                <a href="index.html" class="submit-btn inline-flex items-center gap-2 px-8 py-3 text-white font-semibold rounded-xl shadow-md transition-all hover:scale-105">
+                    <i class="fas fa-home"></i> Back to Homepage
+                </a>
+                <a href="contact_us.html" class="bg-white border-2 border-[#164487] text-[#164487] hover:bg-[#164487] hover:text-white transition-all duration-200 inline-flex items-center gap-2 px-8 py-3 font-semibold rounded-xl shadow-sm">
+                    <i class="fas fa-envelope"></i> Contact Our Team
+                </a>
+            </div>
+            
+            <!-- Quick help card (similar style to contact cards) -->
+            <div class="mt-16 max-w-lg w-full">
+                <div class="contact-card bg-white rounded-2xl shadow-lg border border-[#87ADD0]/30 p-6 text-left">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="bg-[#164487]/10 p-2 rounded-xl"><i class="fas fa-lightbulb text-[#164487]"></i></div>
+                        <h3 class="font-bold text-[#164487] text-lg">Lost your way?</h3>
+                    </div>
+                    <p class="text-[#164487]/80 text-sm leading-relaxed mb-4">
+                        Our most visited pages: <strong>Products, Branches, and About Us</strong>. Use the navigation above or reach out directly — we're here to help.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <a href="products.html" class="text-xs bg-[#87ADD0]/20 px-3 py-1.5 rounded-full text-[#164487] font-medium hover:bg-[#164487] hover:text-white transition"><i class="fas fa-cart-shopping mr-1"></i> Explore Products</a>
+                        <a href="location.html" class="text-xs bg-[#87ADD0]/20 px-3 py-1.5 rounded-full text-[#164487] font-medium hover:bg-[#164487] hover:text-white transition"><i class="fas fa-map-marker-alt mr-1"></i> Find Branches</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer (exactly same as original contact page) -->
+    <footer class="footer">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <a href="index.html" class="flex items-center gap-2 mb-4">
+                        <img src="Assets/MTC%20LOGO.webp" alt="MTC Logo" class="h-10 w-auto object-contain">
+                        <span class="font-bold text-lg text-white">Maria Theresa Commercial Inc.</span>
+                    </a>
+                    <p class="text-sm text-white/80 leading-relaxed">
+                        Your Partner for Better Vision. Serving healthcare providers since 1969 with quality optical and medical equipment.
+                    </p>
+                    <div class="flex gap-4 mt-4">
+                        <a href="https://www.facebook.com/mtcoptomedicinc" target="_blank" rel="noopener noreferrer" class="text-[#87ADD0] hover:text-white transition"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-[#87ADD0] hover:text-white transition"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="text-[#87ADD0] hover:text-white transition"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h6 class="text-white font-semibold mb-4">Quick Links</h6>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="index.html" class="text-white/70 hover:text-white transition">Home</a></li>
+                        <li><a href="about.html" class="text-white/70 hover:text-white transition">About Us</a></li>
+                        <li><a href="partners.html" class="text-white/70 hover:text-white transition">Partners</a></li>
+                        <li><a href="products.html" class="text-white/70 hover:text-white transition">Products</a></li>
+                        <li><a href="location.html" class="text-white/70 hover:text-white transition">Branches</a></li>
+                        <li><a href="contact_us.html" class="text-white/70 hover:text-white transition">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h6 class="text-white font-semibold mb-4">Products</h6>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="products.html#ophthalmology" class="text-white/70 hover:text-white transition">Ophthalmology Equipments</a></li>
+                        <li><a href="products.html#ent" class="text-white/70 hover:text-white transition">ENT Instruments</a></li>
+                        <li><a href="products.html#optical" class="text-white/70 hover:text-white transition">Optical Instruments</a></li>
+                        <li><a href="products.html#hospital" class="text-white/70 hover:text-white transition">Hospital Equipments</a></li>
+                        <li><a href="products.html#eyewear" class="text-white/70 hover:text-white transition">Lenses & Eyewear</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h6 class="text-white font-semibold mb-4">Contact Us</h6>
+                    <ul class="space-y-2 text-sm text-white/70">
+                        <li class="flex items-center gap-2"><i class="fas fa-phone text-[#87ADD0]"></i> +632 8 813 1351</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-envelope text-[#87ADD0]"></i> sales@mtcph.com</li>
+                        <li class="flex items-start gap-2"><i class="fas fa-map-marker-alt text-[#87ADD0] mt-1"></i> <span>OHI Bldg., 179 Yakal St., Makati City</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-white/10 mt-8 pt-6 text-center">
+                <p class="text-xs text-white/50">© 2026 MTC Opto-Medic Inc., All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AI ASSISTANT INTEGRATION (optional but kept for consistency) -->
+    <script src="AI/ai-assistant-loader.js"></script>
+
+    <script>
+        // Dark Mode Toggle (identical to original)
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const darkModeToggleMobile = document.getElementById('darkModeToggleMobile');
+        const darkModeToggleTablet = document.getElementById('darkModeToggleTablet');
+        const body = document.body;
+        
+        const savedDarkMode = localStorage.getItem('darkMode');
+        if (savedDarkMode === 'true') {
+            body.classList.add('dark-mode');
+        }
+        
+        function toggleDarkMode() {
+            body.classList.toggle('dark-mode');
+            const isDark = body.classList.contains('dark-mode');
+            localStorage.setItem('darkMode', isDark);
+            const aiFrame = document.getElementById('aiAssistantFrame');
+            if (aiFrame && aiFrame.contentWindow) {
+                aiFrame.contentWindow.postMessage({ type: 'darkMode', isDark: isDark }, '*');
+            }
+        }
+        
+        if (darkModeToggle) darkModeToggle.addEventListener('click', toggleDarkMode);
+        if (darkModeToggleMobile) darkModeToggleMobile.addEventListener('click', toggleDarkMode);
+        if (darkModeToggleTablet) darkModeToggleTablet.addEventListener('click', toggleDarkMode);
+        
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            });
+        }
+        
+        // Tablet menu toggle
+        const tabletMenuBtn = document.getElementById('tabletMenuBtn');
+        const tabletMenu = document.getElementById('tabletMenu');
+        const tabletMenuIcon = document.getElementById('tabletMenuIcon');
+        if (tabletMenuBtn && tabletMenu) {
+            tabletMenuBtn.addEventListener('click', () => {
+                tabletMenu.classList.toggle('hidden');
+                if (tabletMenu.classList.contains('hidden')) {
+                    tabletMenuIcon.classList.remove('fa-times');
+                    tabletMenuIcon.classList.add('fa-bars');
+                } else {
+                    tabletMenuIcon.classList.remove('fa-bars');
+                    tabletMenuIcon.classList.add('fa-times');
+                }
+            });
+            tabletMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    tabletMenu.classList.add('hidden');
+                    tabletMenuIcon.classList.remove('fa-times');
+                    tabletMenuIcon.classList.add('fa-bars');
+                });
+            });
+        }
+        
+        // Page loader hide
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                const loader = document.getElementById('pageLoader');
+                if (loader) loader.classList.add('hidden');
+            }, 400);
+        });
+    </script>
+    <style>
+        .input-focus-effect:focus { box-shadow: 0 0 0 3px rgba(22,68,135,0.15); border-color: #164487; }
+        .contact-card, .branch-card { cursor: default; }
+    </style>
+</body>
+</html>
